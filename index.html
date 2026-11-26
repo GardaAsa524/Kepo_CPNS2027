@@ -484,7 +484,7 @@ mark{background:color-mix(in srgb,var(--accent) 55%,transparent);color:inherit;b
 .shbtns .btn{font-size:13px;padding:12px 6px}
 .sht{width:100%;margin-top:10px;font:inherit;font-size:13px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:none}
 .mbox{max-height:92vh;overflow:auto}
-.mtabs{grid-template-columns:repeat(4,1fr)}
+.mtabs{grid-template-columns:repeat(5,1fr)}
 .mtab.mcep b{font-size:16px}
 @media (max-width:480px){.mtabs{grid-template-columns:repeat(2,1fr)}}
 .teaser{width:100%;text-align:left;background:var(--surface);border:2px solid var(--tiu);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
@@ -513,6 +513,22 @@ mark{background:color-mix(in srgb,var(--accent) 55%,transparent);color:inherit;b
 .tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;max-width:72ch}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:380px){.qtext{font-size:17px}.cards div{font-size:22px}.brand small{display:none}}
+.nbaru{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:1px 5px;vertical-align:2px}
+.jkl{font-weight:800;margin:14px 0 6px;font-size:14px}
+.jkpick{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.jkb{text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.jkb b{font-size:14px}.jkb small{color:var(--muted);font-size:12px}
+.jkb.on{border-color:var(--good);background:var(--good-bg)}
+.jkb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.jktab{width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}
+.jktab h3{font-size:15px;margin:0 0 8px}
+.jkr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+.jkr:first-of-type{border-top:0}
+.jkr b{display:block;font-size:14px}.jkr small{color:var(--muted);font-size:12px}
+.jkr.me b::after{content:' · targetmu';color:var(--accent-d);font-weight:800}
+.jkd{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:var(--bad)}
+.jkr.ok .jkd{background:var(--good)}.jkd svg{width:14px;height:14px}
+.jktab .foot-note{margin:6px 0 0}
 </style>
 </head><body>
 
@@ -1545,11 +1561,116 @@ ADD.antirad=ADD.antirad.concat([
 ["Remaja di lingkungan saya banyak yang menganggur dan mulai sering berkumpul dengan kelompok yang intoleran. Saya akan ...",["Melarang mereka berkumpul","Bersama pengurus RT mengadakan kegiatan positif seperti pelatihan kerja dan olahraga","Melaporkan semuanya ke polisi","Membiarkan","Menasihati mereka satu per satu"],[2,5,3,1,4],"Pencegahan terbaik adalah memberi ruang positif."]
 ]);
 
+/* ===== KepmenPANRB 674/2026: pool & generator baru ===== */
+const SEGS=['M12 12H52','M12 52H52','M12 12V52','M52 12V52','M12 12L52 52','M52 12L12 52','M12 32H52','M32 12V52'];
+const fSeg=(m,s=52)=>SV(SEGS.map((d,i)=>m>>i&1?`<path d="${d}" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/>`:'').join(''),s);
+const bitc=m=>{let c=0;while(m){c+=m&1;m>>=1}return c};
+G.figMat=()=>{const rule=pick(['xor','or','xor']),f=rule==='xor'?(a,b)=>a^b:(a,b)=>a|b;
+ const rnd=()=>shuffle([0,1,2,3,4,5,6,7]).slice(0,R(2,3)).reduce((a,i)=>a|1<<i,0);
+ for(;;){const rows=[0,1,2].map(()=>{let a,b;do{a=rnd();b=rnd()}while(a===b||!(a&b)||!(a&~b)||!(b&~a));return [a,b,f(a,b)]});
+  const [a2,b2,ans]=rows[2];const seen=new Set([ans]),o=[ans];
+  const cand=[rule==='xor'?a2|b2:a2^b2,a2&b2,a2,b2,...shuffle([0,1,2,3,4,5,6,7]).map(i=>ans^1<<i)];
+  for(const m of cand){if(m&&!seen.has(m)&&o.length<5){seen.add(m);o.push(m)}}
+  if(o.length<5)continue;let g='';for(let r=0;r<3;r++)for(let c=0;c<3;c++)g+=r===2&&c===2?'<div class="nq">?</div>':`<div>${fSeg(rows[r][c])}</div>`;
+  return {fig:`<div class="nine">${g}</div>`,q:'Gambar yang tepat untuk mengisi kotak bertanda tanya adalah ...',o:o.map(m=>fSeg(m)),a:0,html:true,
+   ex:rule==='xor'?'Baca <b>per baris</b>: gambar ketiga = gambar pertama ditumpuk gambar kedua, tetapi <b>garis yang ada di keduanya dihapus</b>. Garis yang hanya ada di salah satu gambar tetap muncul. Cek pola ini di baris 1 dan 2, lalu terapkan ke baris 3.':'Baca <b>per baris</b>: gambar ketiga = <b>gabungan semua garis</b> gambar pertama dan kedua. Garis yang sama cukup digambar sekali. Cek di baris 1 dan 2, lalu terapkan ke baris 3. Opsi yang kehilangan satu garis adalah jebakan.'}}};
+
+ADD.induktif=[
+["Di lima kabupaten yang menerapkan layanan izin usaha daring, waktu pengurusan izin turun rata-rata 60%. Di tiga kabupaten yang belum menerapkannya, waktu pengurusan tidak berubah. Kesimpulan yang paling berpeluang benar adalah ...",["Layanan izin daring kemungkinan besar mempercepat pengurusan izin usaha","Semua kabupaten di Indonesia sudah menerapkan layanan daring","Layanan daring pasti mempercepat semua jenis layanan publik","Kabupaten tanpa layanan daring tidak memiliki pengusaha","Waktu pengurusan izin tidak dipengaruhi apa pun"],0,"Penalaran induktif mencari kesimpulan yang <b>paling berpeluang benar</b> dari data, bukan yang pasti. Data mendukung bahwa layanan daring mempercepat izin usaha. Opsi \"pasti ... semua jenis layanan\" terlalu luas melampaui data."],
+["Setiap kali harga cabai segar naik tajam, penjualan cabai bubuk kemasan di Pasar Sentral ikut meningkat. Penjelasan yang paling mungkin adalah ...",["Cabai bubuk dibuat dari bahan selain cabai","Sebagian pembeli beralih ke cabai bubuk yang lebih murah atau tahan lama saat cabai segar mahal","Pembeli tidak menyukai cabai segar","Penjual cabai bubuk menaikkan harga","Harga cabai tidak berpengaruh terhadap pembeli"],1,"Cari penjelasan yang <b>menghubungkan kedua kejadian</b> secara masuk akal: harga cabai segar naik → pembeli mencari pengganti → cabai bubuk lebih laku."],
+["Jumlah pengunjung perpustakaan daerah: 2021 sebanyak 12.000, 2022 sebanyak 15.000, 2023 sebanyak 18.000, dan 2024 sebanyak 21.000. Jika tren berlanjut, perkiraan pengunjung tahun 2025 yang paling berpeluang benar adalah ...",["21.000","22.000","24.000","27.000","30.000"],2,"Trennya naik <b>3.000 per tahun</b>. Jadi 21.000 + 3.000 = <b>24.000</b>. Soal prediksi tren = temukan pola kenaikannya, lalu teruskan satu langkah."],
+["Padi di petak A, B, dan C yang diberi pupuk organik menghasilkan panen lebih banyak daripada petak D, E, dan F tanpa pupuk organik. Jenis tanah, benih, dan pengairan keenam petak sama. Kesimpulan yang paling tepat adalah ...",["Pupuk organik pasti meningkatkan hasil semua jenis tanaman","Jenis tanah menentukan hasil panen","Pupuk organik kemungkinan meningkatkan hasil panen padi pada kondisi tersebut","Petak D, E, dan F kekurangan air","Pupuk kimia lebih baik daripada pupuk organik"],2,"Tanah, benih, dan air dibuat sama, jadi perbedaan hasil paling mungkin karena <b>pupuk organik</b>. Tetapi data hanya tentang padi, sehingga jangan digeneralisasi ke \"semua jenis tanaman\"."],
+["Kepala Dinas X menyimpulkan bahwa program senam pagi membuat pegawainya lebih jarang sakit, karena izin sakit turun 40% setelah program dimulai. Fakta yang paling memperlemah kesimpulan tersebut adalah ...",["Sebagian besar pegawai mengikuti senam pagi","Senam pagi dilakukan tiga kali seminggu","Pada periode yang sama, wabah flu yang melanda kota sudah berakhir","Pegawai merasa lebih bugar setelah senam","Dinas lain juga ingin mengadakan senam pagi"],2,"Cara memperlemah kesimpulan sebab-akibat: tunjukkan <b>penyebab lain</b> yang bisa menjelaskan data. Berakhirnya wabah flu bisa jadi alasan turunnya izin sakit, bukan senamnya."],
+["Seorang peneliti menyimpulkan bahwa lampu jalan yang terang mengurangi tindak kejahatan, karena kejahatan di Jalan Melati turun setelah lampu baru dipasang. Fakta yang paling memperkuat kesimpulan tersebut adalah ...",["Lampu baru lebih hemat listrik","Di jalan-jalan sekitar yang lampunya tidak diganti, angka kejahatan tidak berubah","Warga Jalan Melati senang dengan lampu baru","Pemasangan lampu dilakukan pada malam hari","Jumlah polisi di kota ditambah pada periode yang sama"],1,"Kesimpulan makin kuat jika ada <b>pembanding</b>: jalan tanpa lampu baru tidak mengalami penurunan. Opsi penambahan polisi justru memperlemah karena menjadi penyebab lain."],
+["Sebuah mesin sandi mengubah kata KAPAL menjadi LBQBM dan kata BUKU menjadi CVLV. Dengan aturan yang sama, kata MEJA diubah menjadi ...",["LDIZ","NFKB","NEKB","OGLC","NFJB"],1,"Dari dua contoh, setiap huruf <b>maju satu</b> (K→L, A→B, P→Q). Maka M→N, E→F, J→K, A→B = <b>NFKB</b>."],
+["Data lima tahun terakhir menunjukkan bahwa setiap kali curah hujan bulanan di Kota Y melebihi 300 mm, wilayah bantaran sungai selalu banjir. Bulan depan curah hujan diperkirakan 350 mm. Perkiraan yang paling berpeluang benar adalah ...",["Seluruh Kota Y pasti tenggelam","Tidak akan terjadi banjir karena sudah diperkirakan","Wilayah bantaran sungai kemungkinan besar akan banjir","Banjir hanya terjadi jika curah hujan di bawah 300 mm","Curah hujan tidak berhubungan dengan banjir"],2,"Pola historis: hujan &gt; 300 mm → bantaran banjir. Prediksi paling berpeluang mengikuti pola itu, tetapi tetap pada wilayah yang sama (bantaran), bukan \"seluruh kota\"."],
+["Survei di sebuah kafe di pusat kota menemukan 90% responden membayar dengan dompet digital. Kesimpulan yang paling tepat berdasarkan survei itu adalah ...",["90% warga Indonesia memakai dompet digital","Sebagian besar pengunjung kafe tersebut terbiasa memakai dompet digital","Uang tunai sudah tidak berlaku","Kafe tersebut menolak pembayaran tunai","Hanya 10% warga kota yang memiliki rekening bank"],1,"Sampelnya hanya pengunjung satu kafe, jadi kesimpulan harus <b>sebatas kelompok itu</b>. Menggeneralisasi ke seluruh warga Indonesia adalah jebakan sampel yang tidak mewakili."],
+["Perhatikan: 3 × 7 = 21, 13 × 7 = 91, 23 × 7 = 161, 33 × 7 = 231. Pola angka satuan hasil perkalian bilangan berakhiran 3 dengan 7 adalah ...",["Selalu 7","Selalu 3","Selalu 1","Bergantian 1 dan 7","Tidak dapat ditentukan"],2,"Dari semua contoh, angka satuan hasilnya <b>1</b>. Ini juga bisa dibuktikan: 3 × 7 = 21, jadi digit satuannya selalu 1."],
+["Puskesmas mencatat kasus diare meningkat tajam hanya di RW 05, tepat setelah pipa air bersih di RW itu bocor dan bercampur air selokan. Penjelasan yang paling mungkin adalah ...",["Warga RW 05 tidak menyukai air","Puskesmas salah mencatat data","Diare menular lewat udara ke seluruh kota","Air bersih yang tercemar akibat pipa bocor menyebabkan meningkatnya diare di RW 05","Pipa bocor membuat warga lebih sering berobat"],3,"Kejadiannya <b>terbatas di satu RW</b> dan <b>terjadi setelah pipa bocor</b>. Dua petunjuk itu menunjuk ke air yang tercemar sebagai penjelasan paling masuk akal."],
+["Selama empat tahun terakhir, penjualan payung di Toko Sinar selalu naik pada November–Februari dan turun pada Juni–Agustus. Perkiraan yang paling berpeluang benar adalah ...",["Penjualan payung pada Desember tahun ini kemungkinan tinggi","Penjualan payung pada Juli tahun ini pasti paling tinggi","Toko Sinar akan berhenti menjual payung","Penjualan payung tidak dipengaruhi musim","Penjualan payung pada Desember pasti nol"],0,"Pola musiman yang berulang empat tahun memberi dasar kuat: Desember termasuk masa penjualan tinggi. Kata \"kemungkinan\" tepat untuk kesimpulan induktif."],
+["Kota P dan Kota Q sama-sama kota pesisir dengan iklim, jenis pantai, dan pola permukiman yang mirip. Setelah Kota P menanam hutan mangrove di sepanjang pantai, abrasi di Kota P berkurang drastis. Jika Kota Q melakukan hal yang sama, perkiraan yang paling berpeluang benar adalah ...",["Penduduk Kota Q pasti bertambah","Abrasi di Kota Q kemungkinan juga berkurang","Kota Q pasti menjadi kota wisata","Abrasi di Kota Q pasti hilang sepenuhnya","Kota P akan mengalami abrasi lagi"],1,"Ini <b>analogi induktif</b>: dua hal yang mirip dalam ciri penting kemungkinan memberi hasil serupa. Kata \"pasti hilang sepenuhnya\" berlebihan."],
+["Sebuah laporan menyatakan: \"Semua lulusan pelatihan menjahit di BLK Mekar langsung mendapat pekerjaan.\" Data mana yang membantah pernyataan tersebut?",["35 lulusan bekerja di pabrik garmen","Pelatihan berlangsung tiga bulan","Sebagian lulusan membuka usaha jahit sendiri","Ada 3 dari 40 lulusan yang hingga kini belum bekerja","BLK Mekar membuka pelatihan setiap tahun"],3,"Generalisasi \"semua\" cukup dibantah dengan <b>satu contoh kontra</b>. Tiga lulusan yang belum bekerja langsung mematahkan klaim \"semua langsung bekerja\"."],
+["Perhatikan pola: 1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3², 1 + 3 + 5 + 7 = 4². Berdasarkan pola itu, 1 + 3 + 5 + ... + 19 sama dengan ...",["81","99","100","121","190"],2,"Jumlah n bilangan ganjil pertama = <b>n²</b>. Bilangan 1 sampai 19 adalah 10 bilangan ganjil, jadi hasilnya 10² = <b>100</b>."],
+["Printer di lantai 2 kantor selalu macet setiap Senin pagi, tetapi jarang macet pada hari lain. Senin pagi adalah waktu semua bagian mencetak laporan mingguan. Penjelasan yang paling mungkin adalah ...",["Printer rusak hanya karena hari Senin","Pegawai lantai 2 tidak bisa memakai printer","Beban cetak yang menumpuk pada Senin pagi membuat printer kewalahan","Kertas hanya tersedia pada hari Senin","Printer lantai lain lebih mahal"],2,"Cari hal yang <b>khas</b> pada Senin pagi: semua bagian mencetak bersamaan. Itu penjelasan paling masuk akal untuk macetnya printer."],
+["Dari 200 bibit durian yang ditanam di lereng berketinggian 800 meter, hanya 20 yang tumbuh baik. Dari 200 bibit sejenis yang ditanam di dataran 200 meter, 170 tumbuh baik. Kesimpulan yang paling berpeluang benar adalah ...",["Durian tidak bisa tumbuh di mana pun","Semua tanaman buah tidak cocok di dataran tinggi","Bibit di lereng tidak disiram","Bibit durian tersebut lebih cocok ditanam di dataran rendah daripada di ketinggian 800 meter","Ketinggian tidak memengaruhi pertumbuhan durian"],3,"10% tumbuh baik di 800 m vs 85% di 200 m. Kesimpulan aman: bibit <b>itu</b> lebih cocok di dataran rendah. \"Semua tanaman buah\" terlalu luas, dan soal penyiraman tidak ada datanya."],
+["Jumlah pengguna aplikasi layanan kependudukan: Januari 1.000, Februari 2.000, Maret 4.000, April 8.000. Jika pola berlanjut, jumlah pengguna pada Mei diperkirakan ...",["10.000","12.000","14.000","16.000","24.000"],3,"Pengguna <b>berlipat dua</b> tiap bulan. 8.000 × 2 = <b>16.000</b>. Hati-hati: polanya perkalian, bukan penjumlahan tetap."],
+["Nilai ulangan siswa SD Mawar naik setelah sekolah mengadakan program sarapan bersama. Kepala sekolah menyimpulkan sarapan meningkatkan konsentrasi siswa. Fakta yang paling memperkuat kesimpulan itu adalah ...",["Menu sarapan berganti setiap hari","Orang tua senang dengan program sarapan","Di SD lain dengan kondisi serupa yang belum memiliki program sarapan, nilai siswa tidak naik","Pada periode yang sama SD Mawar mengganti kurikulum dan seluruh guru","Program sarapan dibiayai pemerintah daerah"],2,"Pembanding yang mirip tetapi tanpa sarapan dan nilainya tidak naik membuat sarapan makin kuat sebagai penyebab. Pergantian guru dan kurikulum justru memperlemah karena menjadi penyebab lain."],
+["Semua kucing yang pernah dipelihara Bu Sari tidak suka mandi. Bu Sari baru saja mengadopsi seekor kucing. Pernyataan yang paling tepat adalah ...",["Kucing baru itu pasti tidak suka mandi","Kucing baru itu mungkin tidak suka mandi, tetapi belum pasti","Semua kucing di dunia tidak suka mandi","Kucing baru itu pasti suka mandi","Bu Sari tidak pernah memandikan kucing"],1,"Pengalaman masa lalu hanya memberi <b>peluang</b>, bukan kepastian. Inilah beda induktif dengan silogisme: induktif menghasilkan kesimpulan yang <b>paling mungkin</b>, bukan pasti benar."],
+["Kunjungan wisatawan ke Pantai Indah turun 70% pada tahun jembatan utama menuju pantai ditutup untuk perbaikan, lalu naik lagi setelah jembatan dibuka. Penjelasan yang paling mungkin adalah ...",["Wisatawan tidak menyukai pantai","Akses yang terputus akibat penutupan jembatan menurunkan kunjungan wisatawan","Pantai Indah sedang tercemar","Harga tiket masuk naik 70%","Wisatawan lebih suka berkunjung saat jembatan diperbaiki"],1,"Turun saat jembatan ditutup, naik lagi saat dibuka. Perubahan kunjungan <b>mengikuti</b> status jembatan, jadi akses adalah penjelasan terkuat. Opsi lain tidak didukung data."],
+["Rapat koordinasi diadakan pada 3 Januari, 17 Januari, 31 Januari, dan 14 Februari. Jika pola tetap, rapat berikutnya diadakan pada ...",["21 Februari","27 Februari","28 Februari","1 Maret","7 Maret"],2,"Jaraknya selalu <b>14 hari</b>. 14 Februari + 14 hari = <b>28 Februari</b>."],
+["Pemilik Toko Rapi menyimpulkan penjualannya naik pada bulan Maret karena ia mulai beriklan di media sosial. Fakta yang paling memperlemah kesimpulan tersebut adalah ...",["Iklan dilihat oleh 10.000 akun","Toko Rapi menjual pakaian","Toko-toko sejenis di sekitarnya yang tidak beriklan juga mengalami kenaikan penjualan pada Maret menjelang Lebaran","Pemilik toko puas dengan iklan","Iklan dipasang selama dua minggu"],2,"Jika toko yang <b>tidak beriklan</b> juga naik, kenaikan kemungkinan disebabkan musim Lebaran, bukan iklan. Itu memperlemah kesimpulan pemilik toko."],
+["Pengamatan: besi memuai saat dipanaskan, tembaga memuai saat dipanaskan, dan aluminium memuai saat dipanaskan. Generalisasi yang dapat ditarik adalah ...",["Semua benda menyusut jika dipanaskan","Hanya besi yang memuai","Logam pada umumnya memuai jika dipanaskan","Logam tidak terpengaruh panas","Benda yang memuai pasti logam"],2,"Dari beberapa contoh logam, ditarik prinsip umum: <b>logam memuai jika dipanaskan</b>. Opsi \"benda yang memuai pasti logam\" membalik arah hubungan, dan itu tidak didukung data."],
+["Petugas loket mencatat rata-rata waktu tunggu warga: datang sebelum pukul 09.00 menunggu 10 menit, pukul 09.00–11.00 menunggu 45 menit, dan setelah pukul 13.00 menunggu 15 menit. Saran yang paling didukung data bagi warga yang ingin cepat dilayani adalah ...",["Datang pukul 10.00","Datang sebelum pukul 09.00","Datang pukul 11.00","Datang kapan saja karena waktu tunggunya sama","Tidak perlu datang ke kantor"],1,"Waktu tunggu terpendek (10 menit) ada pada kedatangan <b>sebelum pukul 09.00</b>. Saran induktif yang baik langsung mengikuti pola data."],
+["Lima siswa yang tidur kurang dari 5 jam sebelum ujian semuanya mendapat nilai di bawah rata-rata kelas. Kesimpulan yang paling hati-hati adalah ...",["Semua siswa yang tidur cukup pasti mendapat nilai tinggi","Kurang tidur pasti satu-satunya penyebab nilai rendah","Tidur tidak berpengaruh pada nilai","Kurang tidur mungkin berkaitan dengan nilai rendah, tetapi perlu data lebih banyak untuk memastikannya","Nilai rendah menyebabkan siswa kurang tidur"],3,"Lima orang adalah sampel kecil. Kesimpulan induktif yang baik mengakui <b>keterkaitan</b> tanpa mengklaim kepastian atau penyebab tunggal."],
+["Kantor arsip mencatat jumlah dokumen yang didigitalkan: minggu 1 sebanyak 50, minggu 2 sebanyak 65, minggu 3 sebanyak 85, dan minggu 4 sebanyak 110. Jika pola kenaikan berlanjut, jumlah pada minggu 5 diperkirakan ...",["130","135","140","145","160"],2,"Kenaikannya 15, 20, 25, jadi berikutnya <b>30</b>. 110 + 30 = <b>140</b>."],
+["Kata mendengar, melihat, meraba, dan mencium memiliki kesamaan, yaitu ...",["Kegiatan yang memakai tangan","Kegiatan yang menggunakan pancaindra","Kata sifat","Kegiatan berpikir","Kegiatan bergerak cepat"],1,"Cari <b>ciri yang dimiliki semua contoh</b>: telinga, mata, kulit, hidung. Semuanya pancaindra. Opsi \"memakai tangan\" hanya cocok untuk meraba."],
+["Dalam tiga tahun berturut-turut, formasi analis data di Instansi K selalu diisi pelamar lulusan statistika dan informatika. Tahun ini Instansi K kembali membuka formasi yang sama. Perkiraan yang paling berpeluang benar adalah ...",["Tidak akan ada pelamar","Semua pelamar pasti lulusan hukum","Pelamar formasi itu kemungkinan besar didominasi lulusan statistika dan informatika","Formasi itu pasti ditutup","Semua pelamar lulusan statistika pasti lulus"],2,"Pola tiga tahun berturut-turut memberi dasar prediksi: kemungkinan besar pelamar didominasi bidang yang sama. Kata \"pasti\" di opsi lain berlebihan."],
+["Ani, Budi, dan Cici rajin sarapan dan jarang sakit. Dodi jarang sarapan dan sering sakit. Generalisasi yang paling tepat adalah ...",["Sarapan pasti mencegah semua penyakit","Dodi sakit karena tidak punya uang","Ani, Budi, dan Cici tidak pernah sakit","Kebiasaan sarapan tampaknya berhubungan dengan jarang sakit pada kelompok tersebut","Orang yang sering sakit pasti tidak sarapan"],3,"Generalisasi yang baik <b>tidak melebihi data</b>: ada hubungan pada kelompok itu. \"Mencegah semua penyakit\" atau \"pasti\" terlalu jauh."],
+["Untuk menguji dugaan bahwa pupuk X menaikkan hasil panen jagung, cara yang paling tepat adalah ...",["Memberi pupuk X ke semua lahan lalu melihat hasilnya","Bertanya kepada penjual pupuk X","Membandingkan lahan yang diberi pupuk X dengan lahan tanpa pupuk X, dengan kondisi lain dibuat sama","Memakai pupuk X hanya di lahan yang paling subur","Menghitung jumlah petani yang membeli pupuk X"],2,"Uji induktif yang adil butuh <b>kelompok pembanding</b> dan kondisi lain yang sama. Tanpa pembanding, kita tidak tahu apakah kenaikan karena pupuk atau faktor lain."],
+["Andi memperhatikan bahwa setiap kali ia memakai rute tol pada pukul 06.00, perjalanannya ke kantor memakan 30 menit, sedangkan pukul 07.00 memakan 70 menit. Besok ia harus tiba sebelum pukul 07.00. Keputusan yang paling didukung pengalamannya adalah ...",["Berangkat pukul 07.00 lewat tol","Berangkat pukul 06.00 lewat tol","Berangkat pukul 06.45 lewat tol","Tidak berangkat ke kantor","Berangkat pukul 06.40 karena waktu tempuh selalu sama"],1,"Pola pengalaman: pukul 06.00 → 30 menit, tiba sekitar 06.30. Berangkat 06.40 atau 06.45 berisiko terkena pola macet yang lebih lama. Pilihan paling aman: <b>06.00</b>."]
+];
+
+const LIT_SAMPAH='Sejak awal tahun, Pemerintah Kota Arunika mewajibkan warga memilah sampah menjadi tiga jenis: organik, anorganik, dan residu. Sampah organik diolah menjadi kompos di tingkat kelurahan, sedangkan sampah anorganik disalurkan melalui bank sampah. Dalam enam bulan, volume sampah yang dibuang ke TPA turun 35%. Meski begitu, petugas masih menemukan banyak kantong sampah campuran di permukiman padat. Menurut survei kelurahan, sebagian warga di sana mengaku belum memahami cara memilah dan tidak memiliki tempat sampah terpisah.';
+const LIT_BUKU='Sebagian orang berpendapat bahwa membaca buku cetak sudah tidak relevan karena semua informasi tersedia di internet. Pendapat ini kurang tepat. Sejumlah penelitian tentang kebiasaan membaca menunjukkan bahwa pembaca teks panjang di layar cenderung membaca sekilas dan melompati bagian tertentu, sedangkan pembaca teks cetak lebih sering membaca secara utuh. Selain itu, tidak semua informasi di internet telah melalui proses penyuntingan dan pemeriksaan fakta. Karena itu, buku cetak dan sumber digital sebaiknya dipandang saling melengkapi, bukan saling menggantikan.';
+const LIT_KTP='<b>PENGUMUMAN</b><br>Pelayanan perekaman KTP-el di Kantor Kecamatan Sukamaju dibuka Senin–Jumat pukul 08.00–14.00 dan Sabtu pukul 08.00–11.00. Kuota harian 60 orang pada hari kerja dan 30 orang pada hari Sabtu. Warga wajib membawa fotokopi kartu keluarga dan mengambil nomor antrean melalui aplikasi Sukamaju Melayani paling lambat satu hari sebelum kedatangan. Warga lansia dan penyandang disabilitas dapat dilayani tanpa nomor antrean daring di loket prioritas.';
+const LIT_DESA='Di Desa Tanjung Harapan, warga dari suku Bugis, Jawa, dan Bajo hidup berdampingan. Setiap tahun mereka menggelar Pesta Laut yang diisi lomba perahu, pentas tari dari setiap suku, dan makan bersama. Kepala desa menyebut tradisi ini sebagai "perekat warga". Ketika beberapa tahun lalu terjadi perselisihan antarnelayan soal batas wilayah tangkapan, tokoh dari ketiga suku duduk bersama dan menyepakati aturan baru yang dipatuhi hingga kini.';
+const LIT_LALIN='Berdasarkan data dinas perhubungan, jumlah kecelakaan lalu lintas di Kabupaten Sentosa turun dari 420 kasus pada 2023 menjadi 315 kasus pada 2024. Penurunan terbesar terjadi di ruas jalan yang dipasangi kamera tilang elektronik. Namun, kecelakaan yang melibatkan pengendara di bawah umur justru naik dari 40 menjadi 52 kasus.';
+const LIT_HOAKS='Menjelang musim haji, beredar pesan berantai yang menyebut pendaftaran haji kini bisa dipercepat dengan membayar biaya tambahan ke nomor rekening tertentu. Pesan itu mencantumkan logo kementerian dan meminta penerima segera menyebarkannya. Kementerian terkait telah membantah pesan tersebut melalui situs resminya dan menegaskan bahwa tidak ada biaya percepatan antrean. Masyarakat diminta memeriksa informasi melalui kanal resmi sebelum mentransfer uang atau meneruskan pesan.';
+ADD.literasi=[
+ {ctx:LIT_SAMPAH,q:'Gagasan utama bacaan tersebut adalah ...',o:['Sampah organik diolah menjadi kompos di kelurahan','Kebijakan pemilahan sampah di Kota Arunika mulai berhasil, tetapi penerapannya di permukiman padat masih terkendala','Warga permukiman padat menolak memilah sampah','Volume sampah ke TPA meningkat 35%','Bank sampah menjadi sumber penghasilan utama warga'],a:1,ex:'Gagasan utama merangkum <b>seluruh</b> bacaan: ada keberhasilan (sampah ke TPA turun) dan ada kendala (permukiman padat). Opsi lain hanya detail atau tidak sesuai bacaan.'},
+ {ctx:LIT_SAMPAH,q:'Pernyataan yang sesuai dengan isi bacaan adalah ...',o:['Sampah residu diolah menjadi kompos','Volume sampah ke TPA turun 53%','Sampah anorganik disalurkan melalui bank sampah','Seluruh warga sudah memilah sampah dengan benar','Kebijakan pemilahan berlaku sejak tahun lalu'],a:2,ex:'Bacaan menyebut "sampah anorganik <b>disalurkan melalui bank sampah</b>". Yang dikompos adalah sampah organik, penurunannya 35%, dan kebijakannya sejak awal tahun ini.'},
+ {ctx:LIT_SAMPAH,q:'Langkah yang paling tepat untuk mengatasi masalah dalam bacaan adalah ...',o:['Menghentikan kebijakan pemilahan sampah','Menutup bank sampah','Mendenda seluruh warga kota tanpa pemberitahuan','Memberi sosialisasi cara memilah dan menyediakan tempat sampah terpisah di permukiman padat','Menambah jumlah TPA'],a:3,ex:'Penyebab masalah ada di akhir bacaan: warga <b>belum paham</b> dan <b>tidak punya tempat sampah terpisah</b>. Solusi yang tepat menjawab kedua penyebab itu.'},
+ {ctx:LIT_SAMPAH,q:'Data yang paling mendukung klaim bahwa kebijakan pemilahan sampah berdampak positif adalah ...',o:['Volume sampah yang dibuang ke TPA turun 35% dalam enam bulan','Petugas menemukan kantong sampah campuran','Sebagian warga belum memahami cara memilah','Kebijakan dimulai sejak awal tahun','Sampah dibagi menjadi tiga jenis'],a:0,ex:'Klaim "berdampak positif" butuh <b>bukti hasil</b>. Satu-satunya data hasil adalah penurunan 35% sampah ke TPA.'},
+ {ctx:LIT_SAMPAH,q:'Sikap yang paling sesuai sebagai warga Kota Arunika setelah membaca informasi tersebut adalah ...',o:['Menunggu petugas memilahkan sampah','Mulai memilah sampah di rumah dan membantu tetangga yang belum memahami caranya','Membuang sampah campuran agar cepat','Mengkritik pemerintah di media sosial','Membakar sampah sendiri di halaman'],a:1,ex:'Soal <b>merefleksi</b> menanyakan bagaimana isi bacaan diterapkan dalam hidup kita. Sikap terbaik ikut menjalankan kebijakan sekaligus membantu mengatasi kendalanya.'},
+ {ctx:LIT_BUKU,q:'Tujuan penulis paragraf tersebut adalah ...',o:['Mengajak pembaca berhenti memakai internet','Menjelaskan cara mencetak buku','Membantah anggapan bahwa buku cetak tidak relevan dan mengajak memandang buku cetak serta sumber digital saling melengkapi','Mempromosikan penerbit tertentu','Menceritakan sejarah internet'],a:2,ex:'Penulis menyebut pendapat orang lain, lalu berkata "<b>Pendapat ini kurang tepat</b>" dan menutup dengan ajakan. Jadi tujuannya membantah sekaligus menawarkan cara pandang baru.'},
+ {ctx:LIT_BUKU,q:'Kalimat yang merupakan opini penulis adalah ...',o:['Pembaca teks panjang di layar cenderung membaca sekilas','Tidak semua informasi di internet telah melalui proses penyuntingan','Sebagian orang berpendapat bahwa buku cetak tidak relevan','Buku cetak dan sumber digital sebaiknya dipandang saling melengkapi','Pembaca teks cetak lebih sering membaca secara utuh'],a:3,ex:'Kata <b>"sebaiknya"</b> menandai saran atau pendapat penulis. Opsi lain berupa temuan atau keadaan yang bisa diperiksa kebenarannya.'},
+ {ctx:LIT_BUKU,q:'Pernyataan berikut yang paling memperlemah argumen penulis adalah ...',o:['Banyak perpustakaan menyediakan buku cetak','Penelitian terbaru menunjukkan pembaca yang terlatih memahami teks di layar sama baiknya dengan teks cetak','Beberapa buku cetak juga tersedia dalam versi digital','Penerbit menyunting naskah sebelum dicetak','Internet dapat diakses melalui ponsel'],a:1,ex:'Salah satu alasan utama penulis adalah teks cetak lebih mendorong membaca utuh. Temuan bahwa pembaca layar terlatih sama baiknya <b>menyerang alasan itu langsung</b>.'},
+ {ctx:LIT_BUKU,q:'Menurut penulis, alasan buku cetak masih relevan adalah ...',o:['Harganya lebih murah daripada internet','Teks cetak lebih mendorong membaca utuh, dan isinya umumnya telah disunting','Buku cetak lebih ringan dibawa','Internet sering mati listrik','Buku cetak tidak bisa dibajak'],a:1,ex:'Ada dua alasan di bacaan: pembaca cetak <b>lebih sering membaca utuh</b>, dan informasi internet <b>belum tentu disunting</b>. Opsi lain tidak disebut.'},
+ {ctx:LIT_KTP,q:'Pak Darto (45 tahun) ingin merekam KTP-el pada hari Sabtu. Hal yang harus ia lakukan adalah ...',o:['Datang Sabtu pukul 13.00 tanpa antrean','Langsung menuju loket prioritas','Mengambil nomor antrean di aplikasi pada Sabtu pagi','Mengambil nomor antrean di aplikasi paling lambat Jumat dan membawa fotokopi kartu keluarga','Membawa fotokopi ijazah'],a:3,ex:'Antrean diambil <b>paling lambat satu hari sebelumnya</b> (Jumat) dan wajib membawa <b>fotokopi KK</b>. Layanan Sabtu tutup pukul 11.00, dan loket prioritas khusus lansia serta penyandang disabilitas.'},
+ {ctx:LIT_KTP,q:'Berdasarkan kuota harian, jumlah maksimal warga yang dapat dilayani dalam satu minggu (Senin–Sabtu) adalah ...',o:['300 orang','330 orang','360 orang','390 orang','420 orang'],a:1,ex:'Hari kerja: 5 × 60 = 300. Sabtu: 30. Total <b>330 orang</b>. Soal literasi sering meminta kita <b>menggunakan</b> angka dalam teks.'},
+ {ctx:LIT_KTP,q:'Ibu Rahmi, pengguna kursi roda, datang hari Rabu pukul 10.00 tanpa nomor antrean daring. Pernyataan yang tepat adalah ...',o:['Ia harus pulang dan mendaftar di aplikasi','Ia hanya bisa dilayani hari Sabtu','Ia dapat dilayani di loket prioritas','Ia tidak dapat dilayani karena layanan sudah tutup','Ia harus menunggu kuota hari berikutnya'],a:2,ex:'Penyandang disabilitas <b>dapat dilayani tanpa antrean daring di loket prioritas</b>, dan Rabu pukul 10.00 masih dalam jam layanan.'},
+ {ctx:LIT_KTP,q:'Informasi yang TIDAK terdapat dalam pengumuman tersebut adalah ...',o:['Jam layanan hari Sabtu','Dokumen yang wajib dibawa','Cara mengambil nomor antrean','Biaya perekaman KTP-el','Layanan bagi warga lansia'],a:3,ex:'Pengumuman tidak menyebut <b>biaya</b> sama sekali. Untuk soal "tidak terdapat", centang satu per satu opsi yang ada di teks.'},
+ {ctx:LIT_DESA,q:'Makna ungkapan "perekat warga" dalam bacaan tersebut adalah ...',o:['Lem untuk memperbaiki perahu','Sesuatu yang mempererat hubungan antarwarga','Aturan yang memaksa warga','Pemisah antarkelompok warga','Hadiah lomba perahu'],a:1,ex:'"Perekat" di sini bermakna kias: tradisi yang <b>menyatukan dan mempererat</b> hubungan warga yang berbeda suku.'},
+ {ctx:LIT_DESA,q:'Nilai yang paling menonjol dalam bacaan tersebut adalah ...',o:['Persaingan antarsuku','Persatuan dalam keberagaman dan musyawarah untuk menyelesaikan masalah','Keunggulan satu suku atas suku lain','Kepatuhan pada kepala desa semata','Kebebasan menangkap ikan tanpa aturan'],a:1,ex:'Ada dua hal utama: tiga suku hidup rukun lewat tradisi bersama (<b>Bhinneka Tunggal Ika</b>), dan perselisihan diselesaikan dengan <b>musyawarah</b>.'},
+ {ctx:LIT_DESA,q:'Simpulan yang tepat dari bacaan tersebut adalah ...',o:['Pesta Laut hanya diikuti suku Bugis','Perselisihan nelayan belum terselesaikan','Tradisi bersama dan musyawarah antartokoh membantu warga yang beragam hidup rukun','Lomba perahu menimbulkan perselisihan','Warga Desa Tanjung Harapan tidak memiliki aturan'],a:2,ex:'Simpulan menggabungkan semua informasi penting. Opsi lain bertentangan dengan bacaan: semua suku ikut, dan perselisihan sudah disepakati penyelesaiannya.'},
+ {ctx:LIT_DESA,q:'Jika di lingkunganmu terjadi perselisihan antarkelompok warga, tindakan yang sejalan dengan isi bacaan adalah ...',o:['Membela kelompok sendiri apa pun alasannya','Menghindari kelompok lain','Mengajak perwakilan setiap kelompok bermusyawarah mencari kesepakatan bersama','Melaporkan semua warga ke polisi','Membiarkan perselisihan selesai sendiri'],a:2,ex:'Soal <b>merefleksi</b>: terapkan pelajaran bacaan ke situasimu. Bacaan mencontohkan tokoh dari semua pihak <b>duduk bersama</b> lalu bersepakat.'},
+ {ctx:LIT_LALIN,q:'Persentase penurunan jumlah kecelakaan dari 2023 ke 2024 adalah ...',o:['20%','25%','30%','33%','75%'],a:1,ex:'Turun 420 − 315 = 105 kasus. 105 ÷ 420 = <b>25%</b>. Persentase selalu dibagi data <b>awal</b>.'},
+ {ctx:LIT_LALIN,q:'Pernyataan yang paling sesuai dengan data adalah ...',o:['Kecelakaan pengendara di bawah umur turun 12 kasus','Kamera tilang elektronik dipasang di semua ruas jalan','Kecelakaan naik 105 kasus','Secara umum kecelakaan menurun, tetapi kecelakaan yang melibatkan pengendara di bawah umur meningkat','Semua jenis kecelakaan menurun'],a:3,ex:'Data menunjukkan dua arah: total <b>turun</b>, tetapi pengendara di bawah umur <b>naik</b> dari 40 ke 52 kasus.'},
+ {ctx:LIT_LALIN,q:'Klaim berikut yang TIDAK dapat dibuktikan dengan data dalam bacaan adalah ...',o:['Jumlah kecelakaan 2024 lebih sedikit daripada 2023','Ada ruas jalan yang dipasangi kamera tilang elektronik','Kamera tilang elektronik adalah satu-satunya penyebab turunnya kecelakaan','Kecelakaan pengendara di bawah umur pada 2024 sebanyak 52 kasus','Kecelakaan pengendara di bawah umur bertambah 12 kasus'],a:2,ex:'Bacaan hanya menyebut penurunan <b>terbesar</b> terjadi di ruas berkamera. Itu tidak membuktikan kamera adalah <b>satu-satunya</b> penyebab. Soal <b>mengevaluasi</b> melatih kita membedakan data dan tafsiran berlebihan.'},
+ {ctx:LIT_LALIN,q:'Program tambahan yang paling tepat berdasarkan data tersebut adalah ...',o:['Mencabut semua kamera tilang elektronik','Edukasi keselamatan berlalu lintas dan pengawasan agar anak di bawah umur tidak mengendarai kendaraan bermotor','Menutup jalan raya pada malam hari','Menaikkan harga bahan bakar','Menghapus data kecelakaan'],a:1,ex:'Masalah yang masih naik adalah kecelakaan <b>pengendara di bawah umur</b>. Program yang tepat menyasar kelompok itu.'},
+ {ctx:LIT_HOAKS,q:'Ciri yang paling menunjukkan bahwa pesan berantai tersebut patut dicurigai adalah ...',o:['Pesan dikirim menjelang musim haji','Pesan meminta transfer biaya ke rekening tertentu dan meminta segera disebarkan','Pesan memakai bahasa Indonesia','Pesan membahas pendaftaran haji','Pesan diterima banyak orang'],a:1,ex:'Ciri khas penipuan: <b>minta uang</b> ke rekening tertentu dan <b>desakan menyebarkan</b>. Logo resmi saja tidak membuktikan keaslian.'},
+ {ctx:LIT_HOAKS,q:'Tindakan yang paling tepat setelah menerima pesan tersebut adalah ...',o:['Segera mentransfer agar antrean cepat','Meneruskan pesan ke grup keluarga','Memeriksa informasi di situs resmi kementerian dan tidak meneruskan pesan','Membalas pesan dengan marah','Menelepon nomor rekening yang tertera'],a:2,ex:'Bacaan menutup dengan imbauan: periksa lewat <b>kanal resmi</b> sebelum mentransfer atau meneruskan. Itulah literasi yang diterapkan.'},
+ {ctx:LIT_HOAKS,q:'Kalimat yang paling tepat untuk meringkas bacaan tersebut adalah ...',o:['Pendaftaran haji kini bisa dipercepat dengan biaya tambahan','Kementerian membantah pesan berantai tentang biaya percepatan haji dan meminta masyarakat memeriksa kanal resmi','Musim haji selalu diwarnai antrean panjang','Logo kementerian tidak boleh dipakai','Masyarakat dilarang menerima pesan berantai'],a:1,ex:'Ringkasan memuat <b>inti peristiwa</b> (pesan berantai dibantah) dan <b>pesan utama</b> (periksa kanal resmi). Opsi A justru isi hoaksnya.'}
+];
+
+ADD.konsensus=[
+["Empat konsensus kebangsaan terdiri atas ...",["Pancasila, Sumpah Pemuda, Proklamasi, dan UUD 1945","Pancasila, UUD NRI Tahun 1945, NKRI, dan Bhinneka Tunggal Ika","Pancasila, NKRI, Garuda Pancasila, dan Bendera Merah Putih","UUD 1945, Tap MPR, undang-undang, dan peraturan presiden","Pancasila, UUD 1945, Bhinneka Tunggal Ika, dan Wawasan Nusantara"],1,"Kisi-kisi TWK 2026 menyebut empat konsensus: <b>Pancasila</b> (dasar dan ideologi negara), <b>UUD NRI 1945</b> (hukum dasar tertulis), <b>NKRI</b> (bentuk negara), dan <b>Bhinneka Tunggal Ika</b> (semboyan negara)."],
+["Dalam empat konsensus kebangsaan, UUD NRI Tahun 1945 berkedudukan sebagai ...",["Dasar negara","Bentuk negara","Hukum dasar tertulis","Semboyan negara","Lambang negara"],2,"Pembagiannya: Pancasila = dasar negara, <b>UUD 1945 = hukum dasar tertulis</b>, NKRI = bentuk negara, Bhinneka Tunggal Ika = semboyan."],
+["Dalam empat konsensus kebangsaan, Pancasila berkedudukan sebagai ...",["Semboyan negara","Bentuk negara","Dasar negara dan ideologi negara","Hukum dasar tertulis","Lagu kebangsaan"],2,"Pancasila adalah <b>dasar negara sekaligus ideologi negara</b>. Kedudukannya menjadi landasan bagi tiga konsensus lainnya."],
+["Semboyan Bhinneka Tunggal Ika berasal dari kitab ...",["Negarakertagama karya Mpu Prapanca","Sutasoma karya Mpu Tantular","Arjunawiwaha karya Mpu Kanwa","Pararaton","Bharatayuddha karya Mpu Sedah"],1,"Bhinneka Tunggal Ika diambil dari <b>kakawin Sutasoma karya Mpu Tantular</b> pada masa Majapahit. Negarakertagama karya Mpu Prapanca, kitab yang berbeda."],
+["Arti semboyan Bhinneka Tunggal Ika adalah ...",["Bersatu kita teguh, bercerai kita runtuh","Berbeda-beda tetapi tetap satu","Satu nusa, satu bangsa, satu bahasa","Bekerja bersama untuk negara","Bersatu dalam satu keyakinan"],1,"Bhinneka = beraneka, tunggal = satu, ika = itu. Artinya <b>berbeda-beda tetapi tetap satu</b>."],
+["Ketentuan bahwa lambang negara Garuda Pancasila memuat semboyan Bhinneka Tunggal Ika tercantum dalam UUD 1945 ...",["Pasal 35","Pasal 36","Pasal 36A","Pasal 36B","Pasal 37"],2,"<b>Pasal 36A</b>: lambang negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika. Pasal 35 bendera, 36 bahasa, 36B lagu kebangsaan."],
+["Ketentuan bahwa bentuk Negara Kesatuan Republik Indonesia tidak dapat diubah tercantum dalam ...",["Pasal 1 ayat (1)","Pasal 18 ayat (1)","Pasal 25A","Pasal 37 ayat (5)","Pasal 37 ayat (1)"],3,"<b>Pasal 37 ayat (5)</b>: khusus mengenai bentuk NKRI tidak dapat dilakukan perubahan. Pasal 1 ayat (1) menyebut Indonesia negara kesatuan berbentuk republik."],
+["Mahkamah Konstitusi melalui Putusan Nomor 100/PUU-XI/2013 menilai Pancasila tidak tepat disebut sebagai salah satu \"pilar\". Alasannya adalah ...",["Pancasila sudah tidak berlaku","Pancasila berkedudukan sebagai dasar negara yang menjadi landasan bagi pilar-pilar lainnya","Pancasila hanya berlaku bagi pegawai negeri","Pancasila setara dengan undang-undang biasa","Pancasila adalah semboyan negara"],1,"MK menegaskan <b>Pancasila adalah dasar negara</b>, sehingga tidak tepat disejajarkan dengan UUD 1945, NKRI, dan Bhinneka Tunggal Ika sebagai \"pilar\". Karena itu, kini lebih sering dipakai istilah <b>empat konsensus kebangsaan</b>."],
+["Salah satu kesepakatan dasar MPR sebelum mengamendemen UUD 1945 adalah ...",["Mengubah Pembukaan UUD 1945","Mengganti bentuk negara menjadi federal","Mempertegas sistem pemerintahan presidensial","Mengubah sistem pemerintahan menjadi parlementer","Menghapus Pancasila dari Pembukaan"],2,"Lima kesepakatan dasar MPR: tidak mengubah Pembukaan, tetap mempertahankan NKRI, <b>mempertegas sistem presidensial</b>, Penjelasan ditiadakan dan isi normatifnya dimasukkan ke pasal, serta perubahan dilakukan dengan adendum."],
+["MPR sepakat tidak mengubah Pembukaan UUD 1945 dalam amendemen. Alasan yang paling tepat adalah ...",["Pembukaan terlalu pendek untuk diubah","Pembukaan memuat dasar negara dan tujuan negara yang menjadi landasan seluruh pasal","Pembukaan hanya berisi sejarah","Pembukaan ditulis dalam bahasa lama","Pembukaan tidak memiliki kekuatan hukum"],1,"Pembukaan memuat <b>Pancasila dan tujuan negara</b>. Mengubahnya sama saja mengubah dasar berdirinya negara."],
+["Hubungan Pancasila dengan UUD 1945 yang paling tepat adalah ...",["Keduanya tidak berhubungan","UUD 1945 lebih tinggi daripada Pancasila","Pokok-pokok pikiran dalam Pembukaan yang memuat Pancasila dijabarkan dalam pasal-pasal UUD 1945","Pancasila hanya disebut dalam Penjelasan UUD 1945","Pancasila adalah salah satu pasal UUD 1945"],2,"Pancasila tercantum di <b>Pembukaan</b> alinea keempat, lalu nilai-nilainya <b>dijabarkan</b> dalam pasal-pasal UUD 1945."],
+["Contoh sikap yang mencerminkan UUD 1945 sebagai hukum dasar tertulis adalah ...",["Menyusun peraturan daerah yang tidak bertentangan dengan UUD 1945","Membuat aturan desa yang mengalahkan UUD 1945","Mengabaikan putusan Mahkamah Konstitusi","Menganggap UUD 1945 hanya dokumen sejarah","Mengubah UUD 1945 melalui demonstrasi"],0,"Sebagai hukum dasar, UUD 1945 menjadi <b>acuan tertinggi</b> peraturan di bawahnya. Peraturan daerah wajib selaras dengannya."],
+["Menurut Pasal 18 ayat (1) UUD 1945, Negara Kesatuan Republik Indonesia dibagi atas ...",["Negara-negara bagian","Daerah-daerah provinsi, dan daerah provinsi dibagi atas kabupaten dan kota","Kecamatan dan desa saja","Wilayah adat","Daerah otonomi khusus saja"],1,"Pasal 18 ayat (1): NKRI dibagi atas <b>daerah-daerah provinsi</b>, dan provinsi dibagi atas <b>kabupaten dan kota</b>. Ini ciri negara kesatuan, bukan federasi."],
+["Sebuah daerah merasa pembangunan di wilayahnya tertinggal, lalu muncul seruan untuk memisahkan diri. Sikap yang paling sesuai dengan konsensus NKRI adalah ...",["Mendukung pemisahan agar daerah lebih maju","Memperjuangkan pemerataan pembangunan melalui jalur konstitusional tanpa memisahkan diri dari NKRI","Membiarkan karena bukan urusan daerah lain","Menolak semua aspirasi warga daerah itu","Melakukan aksi kekerasan agar didengar"],1,"NKRI adalah bentuk negara yang final. Aspirasi tetap sah disalurkan, tetapi lewat <b>jalur konstitusional</b>, misalnya DPRD, DPD, dan otonomi daerah."],
+["Di sebuah grup media sosial beredar ajakan memboikot usaha milik warga dari kelompok agama tertentu. Sikap yang paling sesuai dengan Bhinneka Tunggal Ika adalah ...",["Ikut memboikot agar dianggap setia kawan","Diam saja dan membaca pesan berikutnya","Tidak ikut menyebarkan ajakan itu dan mengingatkan bahwa diskriminasi memecah persatuan","Membuat ajakan tandingan untuk memboikot kelompok lain","Keluar dari semua grup media sosial"],2,"Bhinneka Tunggal Ika menuntut <b>menolak diskriminasi</b>. Tidak menyebarkan sekaligus mengingatkan dengan santun adalah sikap aktif menjaga persatuan."],
+["Contoh penerapan Bhinneka Tunggal Ika di lingkungan kerja ASN adalah ...",["Membagi tugas berdasarkan kompetensi tanpa memandang suku dan agama","Membentuk kelompok kerja berdasarkan daerah asal","Mengutamakan rekan yang seagama","Melarang penggunaan bahasa daerah di luar kedinasan","Menolak bekerja sama dengan rekan dari daerah lain"],0,"Keberagaman dihargai dengan <b>perlakuan yang adil</b>: tugas dibagi berdasarkan kompetensi, bukan suku atau agama."],
+["Deklarasi Djuanda tahun 1957 penting bagi konsensus NKRI karena ...",["Menetapkan Pancasila sebagai dasar negara","Menyatakan laut di antara pulau-pulau Indonesia sebagai satu kesatuan wilayah NKRI","Membentuk Republik Indonesia Serikat","Menetapkan bahasa Indonesia sebagai bahasa negara","Mengakhiri Agresi Militer Belanda"],1,"Deklarasi Djuanda menegaskan Indonesia sebagai <b>negara kepulauan</b>: laut di antara pulau menyatukan, bukan memisahkan. Prinsip ini kemudian diakui dalam UNCLOS 1982."],
+["Pernyataan yang paling tepat tentang hubungan keempat konsensus kebangsaan adalah ...",["Keempatnya berdiri sendiri dan tidak saling berkaitan","Pancasila menjadi dasar, UUD 1945 menjabarkannya dalam hukum, NKRI menjadi wadahnya, dan Bhinneka Tunggal Ika merekatkan keberagaman di dalamnya","Bhinneka Tunggal Ika lebih tinggi daripada Pancasila","NKRI dapat diubah jika UUD 1945 diamendemen","UUD 1945 menjadi dasar bagi Pancasila"],1,"Keempatnya saling terkait: <b>dasar</b> (Pancasila), <b>aturan main</b> (UUD 1945), <b>wadah</b> (NKRI), dan <b>perekat</b> (Bhinneka Tunggal Ika)."],
+["Kata \"tunggal ika\" dalam semboyan Bhinneka Tunggal Ika berarti ...",["Beraneka ragam","Itu satu atau tetap satu","Bersatu kita teguh","Berbeda-beda","Tanah air"],1,"<b>Tunggal</b> = satu, <b>ika</b> = itu. \"Tunggal ika\" = itu satu atau tetap satu. Bagian \"bhinneka\" yang berarti beraneka."],
+["Seorang pegawai menolak melayani warga karena perbedaan bahasa daerah dan logat. Tindakan tersebut paling bertentangan dengan ...",["Bhinneka Tunggal Ika dan prinsip pelayanan publik yang adil","Asas desentralisasi","Ketentuan tentang APBN","Sistem pemerintahan presidensial","Pasal tentang lagu kebangsaan"],0,"Menolak melayani karena perbedaan budaya berarti <b>tidak menghargai keberagaman</b> dan melanggar prinsip pelayanan yang adil bagi semua warga."]
+];
+
 for(const [k,arr] of Object.entries(ADD)){P[k]=(P[k]||[]).concat(arr.map(x=>{if(!Array.isArray(x))return x;const q={q:x[0],o:x[1],ex:x[3]};if(Array.isArray(x[2]))q.p=x[2];else q.a=x[2];return q}))}
 /* ================= STRUKTUR UNIT ================= */
 const LV=['Dasar','Menengah','Sulit (HOTS)'];
 const UNITS=[
- {id:'twk',tag:'UNIT 1 · TWK',name:'Wawasan Kebangsaan',desc:'Pancasila, UUD, sejarah, bahasa, nasionalisme, integritas, bela negara',exam:'30 soal',c:'twk',lessons:[
+ {id:'twk',tag:'UNIT 1 · TWK',name:'Wawasan Kebangsaan',desc:'Nasionalisme, integritas, bela negara, empat konsensus kebangsaan, bahasa Indonesia',exam:'30 soal',c:'twk',lessons:[
   {k:'pancasila',lv:1,title:'Pancasila',sub:'Implementasi sila',pool:'pancasila'},
   {k:'uud',lv:1,title:'UUD 1945',sub:'Pasal & lembaga',pool:'uud'},
   {k:'sejarah',lv:1,title:'Sejarah',sub:'Pergerakan & proklamasi',pool:'sejarah'},
@@ -1559,24 +1680,28 @@ const UNITS=[
   {k:'integritas',lv:2,title:'Integritas',sub:'Antikorupsi & BerAKHLAK',pool:'integritas'},
   {k:'belanegara',lv:2,title:'Bela Negara',sub:'Ancaman & wawasan nusantara',pool:'belanegara'},
   {k:'nkri',lv:2,title:'Pilar NKRI',sub:'Negara hukum & demokrasi',pool:'nkri'},
+  {k:'konsensus',lv:2,baru:1,title:'Empat Konsensus',sub:'Pancasila, UUD, NKRI, Bhinneka',pool:'konsensus'},
+  {k:'literasi',lv:2,baru:1,title:'Literasi Bacaan',sub:'Memahami sampai merefleksi',pool:'literasi'},
   {k:'hots',lv:3,title:'Kasus HOTS',sub:'Analisis berita',pool:'hotsTWK'}]},
- {id:'tiu',tag:'UNIT 2 · TIU',name:'Intelegensia Umum',desc:'Verbal, numerik, figural, analitis',exam:'35 soal',c:'tiu',lessons:[
-  {k:'sinant',lv:1,title:'Sinonim & Antonim',sub:'Verbal',pool:'sinant'},
-  {k:'kosakata',lv:1,extra:1,title:'Kosakata Kilat',sub:'Bank sinonim & antonim',gen:()=>G.vocab()},
-  {k:'analogi',lv:1,title:'Analogi Kata',sub:'Verbal',pool:'analogi'},
+ {id:'tiu',tag:'UNIT 2 · TIU',name:'Intelegensia Umum',desc:'Verbal (silogisme, induktif, analitis), numerik, figural (serial, analogi, matriks)',exam:'35 soal',c:'tiu',lessons:[
+  {k:'silog',lv:1,title:'Silogisme',sub:'Penalaran deduktif',pool:'silog'},
   {k:'deret1',lv:1,title:'Deret Dasar',sub:'Pola bilangan',gen:()=>G.deret(1)},
   {k:'hitung',lv:1,title:'Hitung Cepat',sub:'Persen, pecahan, desimal',gen:G.hitung},
-  {k:'fig1',lv:1,title:'Figural Dasar',sub:'Rotasi & jumlah',gen:()=>Math.random()<.5?G.figRot(1):G.figCount()},
-  {k:'silog',lv:2,title:'Silogisme',sub:'Penalaran logis',pool:'silog'},
+  {k:'fig1',lv:1,title:'Figural Serial',sub:'Rotasi, jumlah, pergeseran',gen:()=>{const r=Math.random();return r<.3?G.figRot(1):r<.5?G.figCount():r<.7?G.figCells():r<.85?G.figAlt():G.figRot(2)}},
+  {k:'sinant',lv:1,extra:1,title:'Sinonim & Antonim',sub:'Pemanasan · di luar kisi-kisi 2026',pool:'sinant'},
+  {k:'kosakata',lv:1,extra:1,title:'Kosakata Kilat',sub:'Pemanasan · di luar kisi-kisi 2026',gen:()=>G.vocab()},
+  {k:'induktif',lv:2,baru:1,title:'Penalaran Induktif',sub:'Generalisasi, penjelasan, prediksi',pool:'induktif'},
   {k:'xy',lv:2,title:'Hubungan X dan Y',sub:'Perbandingan kuantitatif',gen:()=>G.xy(2)},
   {k:'kilat',lv:2,extra:1,title:'Hitung Kilat',sub:'Trik ×25, ×11, kuadrat, digit',gen:()=>G.kilat()},
   {k:'aritsos',lv:2,title:'Aritmetika Sosial',sub:'Diskon, untung, perbandingan',gen:G.aritsos},
   {k:'deret2',lv:2,title:'Deret Lanjut',sub:'Bertingkat & 2 larik',gen:()=>G.deret(2)},
-  {k:'fig2',lv:2,title:'Figural Analogi',sub:'Cermin, analogi, pergeseran',gen:()=>pick([G.figOdd,G.figAna,G.figCells,()=>G.figRot(2)])()},
+  {k:'fig2',lv:2,title:'Figural Analogi',sub:'A : B = C : ?',gen:G.figAna},
+  {k:'analogi',lv:2,extra:1,title:'Analogi Kata',sub:'Pemanasan · di luar kisi-kisi 2026',pool:'analogi'},
+  {k:'figodd',lv:2,extra:1,title:'Ketidaksamaan Gambar',sub:'Pemanasan · di luar kisi-kisi 2026',gen:G.figOdd},
   {k:'analitis',lv:3,title:'Penalaran Analitis',sub:'Urutan & jadwal',pool:'analitis'},
   {k:'cerita',lv:3,title:'Soal Cerita',sub:'Kecepatan, kerja, KPK',gen:G.cerita},
   {k:'deret3',lv:3,title:'Deret HOTS',sub:'Fibonacci & bertingkat dua',gen:()=>G.deret(3)},
-  {k:'fig3',lv:3,title:'Figural 9 Kotak',sub:'Matriks & dua aturan',gen:()=>Math.random()<.65?G.figNine():G.figAlt()},
+  {k:'fig3',lv:3,title:'Penalaran Matriks',sub:'9 kotak, gabung & hapus',gen:()=>Math.random()<.5?G.figNine():G.figMat()},
   {k:'tabel',lv:3,title:'Tabel Data',sub:'Interpretasi & persentase',gen:()=>Math.random()<.7?G.tabel():G.xy(3)}]},
  {id:'tkp',tag:'UNIT 3 · TKP',name:'Karakteristik Pribadi',desc:'Enam aspek TKP, dari pelayanan sampai anti-radikalisme',exam:'45 soal',c:'tkp',lessons:[
   {k:'pelayanan',lv:1,title:'Pelayanan Publik',sub:'Melayani warga',pool:'pelayanan',tkp:1},
@@ -1605,7 +1730,7 @@ function regen(){if(S.hearts>=MAXH){S.hts=Date.now();return}
  const n=Math.floor((Date.now()-S.hts)/HEART_MS);if(n>0){S.hearts=Math.min(MAXH,S.hearts+n);S.hts+=n*HEART_MS;if(S.hearts>=MAXH)S.hts=Date.now();save()}}
 function streak(){let n=0,d=new Date();if(!S.met[dk(d)])d.setDate(d.getDate()-1);while(S.met[dk(d)]){n++;d.setDate(d.getDate()-1)}return n}
 const lid=(U,L)=>U.id+'-'+L.k;
-function lvOpen(U,lv){if(lv===1)return true;return U.lessons.filter(L=>L.lv===lv-1&&!L.extra).every(L=>S.done[lid(U,L)])}
+function lvOpen(U,lv){if(lv===1)return true;return U.lessons.filter(L=>L.lv===lv-1&&!L.extra&&!L.baru).every(L=>S.done[lid(U,L)])}
 function curNode(){for(const U of UNITS)for(const L of U.lessons){if(lvOpen(U,L.lv)&&!S.done[lid(U,L)])return lid(U,L)}return null}
 const totalDone=()=>UNITS.reduce((a,U)=>a+U.lessons.filter(L=>S.done[lid(U,L)]).length,0);
 const totalLessons=UNITS.reduce((a,U)=>a+U.lessons.length,0);
@@ -1683,7 +1808,7 @@ function home(){onCat=false;scrReset();
    ls.forEach((L,i)=>{const id=lid(U,L),dn=S.done[id],isCur=cur===id,off=[0,56,0,-56][i%4]*(innerWidth>=900?1.7:1);
     path+=`<div class="nwrap" style="transform:translateX(${off}px)">${isCur?'<div class="bubble">MULAI</div>':''}
     <button class="node ${open?'':'locked'} ${isCur?'cur':''} ${lv===3?'hard':''}" data-u="${u}" data-k="${L.k}" aria-label="${esc(L.title)}${open?'':' (terkunci)'}">${dn?I.check:open?I.star:I.lock}${dn>1?`<span class="reps tnum">×${dn}</span>`:''}</button>
-    <div class="nlabel"><b>${L.title}</b>${L.sub}</div></div>`});
+    <div class="nlabel"><b>${L.title}${L.baru?' <em class="nbaru">BARU</em>':''}</b>${L.sub}</div></div>`});
    path+='</div>'});
   path+='</section>'});
  app.innerHTML=topbar()+`<main class="screen home"><aside class="side">
@@ -1699,15 +1824,15 @@ function home(){onCat=false;scrReset();
   ${materiCardHTML()}
   ${achCardHTML()}
   <div class="prog-all"><span>Progres materi</span><span class="tnum">${totalDone()}/${totalLessons} pelajaran</span><div class="track"><i style="width:${totalDone()/totalLessons*100}%"></i></div></div>
-  <div class="info">${I.info}<div><strong>Format SKD (acuan seleksi 2024)</strong>: 110 soal dalam 100 menit.
+  <div class="info">${I.info}<div><strong>Format SKD (KepmenPAN-RB 674/2026)</strong>: 110 soal dalam 100 menit.
    <table><tr><td>TWK</td><td>30 soal</td><td>ambang 65</td></tr><tr><td>TIU</td><td>35 soal</td><td>ambang 80</td></tr><tr><td>TKP</td><td>45 soal</td><td>ambang 166</td></tr></table>
-   Ketentuan CPNS 2027 bisa berubah, pantau pengumuman resmi di SSCASN BKN.</div></div>
+   Ambang khusus: <i>cum laude</i> dan diaspora total 311 dan TIU 85; disabilitas dan putra/putri Papua total 286 dan TIU 60. Ketentuan seleksi berikutnya bisa berubah, pantau SSCASN BKN. <button class="linkbtn" id="bAturan" style="padding:0;margin-top:6px">Baca aturan lengkap →</button></div></div>
   </aside><div class="pathcol">${path}
-  <p class="foot-note">Bank soal berisi sekitar 600 soal tetap ditambah generator soal numerik dan figural. Tiap pelajaran mengambil 5 soal acak, jadi bisa diulang dengan soal berbeda. TKP tidak ada jawaban salah: tiap opsi bernilai 1–5, dan opsi bernilai 5 dihitung "benar". Semua soal ditulis baru mengikuti pola soal SKD.</p></div></main>`;
+  <p class="foot-note">Bank soal berisi lebih dari 750 soal tetap ditambah generator soal numerik dan figural. Tiap pelajaran mengambil 5 soal acak, jadi bisa diulang dengan soal berbeda. TKP tidak ada jawaban salah: tiap opsi bernilai 1–5, dan opsi bernilai 5 dihitung "benar". Semua soal ditulis baru mengikuti pola soal SKD.</p></div></main>`;
  requestAnimationFrame(()=>{const r=document.getElementById('ringVal');if(r)r.style.strokeDashoffset=C*(1-pct)});
  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const U=UNITS[+b.dataset.u],L=U.lessons.find(l=>l.k===b.dataset.k);
   if(!lvOpen(U,L.lv)){sfx.tap();toast(`Selesaikan semua pelajaran Level ${L.lv-1} dulu ya`);return}startLesson(U,L)});
- document.getElementById('bQuick').onclick=startQuick;bindTO();document.getElementById('bAch').onclick=()=>{showAch();window.scrollTo(0,0)};document.getElementById('bMateri').onclick=()=>{MV.q='';showMateri();window.scrollTo(0,0)};bind()}
+ document.getElementById('bQuick').onclick=startQuick;bindTO();document.getElementById('bAch').onclick=()=>{showAch();window.scrollTo(0,0)};document.getElementById('bMateri').onclick=()=>{MV.q='';showMateri();window.scrollTo(0,0)};document.getElementById('bAturan').onclick=()=>{MV.q='';showMateri('aturan');window.scrollTo(0,0)};bind()}
 function bind(){const g=id=>document.getElementById(id);
  g('bGoal')&&(g('bGoal').onclick=()=>goalModal());
  g('bSound').onclick=()=>{S.sound=!S.sound;save();g('bSound').innerHTML=S.sound?I.sound:I.mute;sfx.tap()};
@@ -2591,8 +2716,168 @@ ${CSG(G.figRot(2),'contoh berganti tiap dibuka')}`}
 /* ================= LAMAN MATERI ================= */
 I.book='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M9 7h7M9 10.5h5"/></svg>';
 I.search='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
-const MSUB=[['twk','TWK','Wawasan Kebangsaan'],['tiu','TIU','Intelegensia Umum'],['tkp','TKP','Karakteristik Pribadi'],['cepat','Cara Cepat','Trik kilat TIU']];
-const MCOL=k=>k==='cepat'?'tiu':k;
+/* ===== Materi KepmenPANRB 674/2026 ===== */
+const KEPREF='KepmenPAN-RB Nomor 674 Tahun 2026';
+(function(){
+ const F=(arr,id)=>arr.find(t=>t.id===id);
+ const setK=(arr,id,k)=>{const t=F(arr,id);if(t)t.kisi=k};
+ /* kisi-kisi resmi untuk topik lama */
+ setK(MATERI.twk,'nasionalisme','Kisi-kisi 2026: memahami, menghayati, dan mewujudkan nasionalisme lewat cinta tanah air, kesadaran berbangsa dan bernegara, penghargaan terhadap keberagaman, serta komitmen menjaga persatuan, dengan tetap mempertahankan identitas nasional.');
+ setK(MATERI.twk,'integritas','Kisi-kisi 2026: keselarasan pikiran, perkataan, sikap, dan tindakan berdasarkan kejujuran, tanggung jawab, konsistensi, keteguhan moral, serta komitmen pada kepentingan bangsa dan negara.');
+ setK(MATERI.twk,'belanegara','Kisi-kisi 2026: nilai dasar bela negara, yaitu cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban, dan kemampuan awal bela negara, untuk menjaga kedaulatan, keutuhan wilayah, dan keselamatan bangsa.');
+ setK(MATERI.twk,'pancasila','Kisi-kisi 2026 (empat konsensus kebangsaan): Pancasila sebagai dasar negara dan ideologi negara. Soal menuntut memahami, menganalisis, dan menerapkan nilainya dalam kehidupan.');
+ setK(MATERI.twk,'uud','Kisi-kisi 2026 (empat konsensus kebangsaan): UUD NRI Tahun 1945 sebagai hukum dasar tertulis. Hafalkan pasal kunci, lalu latih penerapannya pada kasus.');
+ setK(MATERI.twk,'nkri','Kisi-kisi 2026 (empat konsensus kebangsaan): NKRI sebagai bentuk negara dan Bhinneka Tunggal Ika sebagai semboyan yang menegaskan persatuan dalam keberagaman.');
+ for(const id of ['sejarah','sejarah2']){const t=F(MATERI.twk,id);if(t)t.kisi='Catatan 2026: sejarah tidak lagi disebut sebagai aspek tersendiri. Materi ini tetap berguna karena sering muncul di soal nasionalisme (identitas nasional) dan empat konsensus (perumusan Pancasila dan UUD). '+t.kisi}
+ for(const id of ['gagasan','kalimat']){const t=F(MATERI.twk,id);if(t)t.kisi='Kisi-kisi 2026 (Bahasa Indonesia): pengetahuan kebahasaan dan kemampuan berbahasa dengan baik dan benar. '+t.kisi}
+ setK(MATERI.tiu,'silog','Kisi-kisi 2026 (verbal): bernalar deduktif dengan menghubungkan premis-premis untuk menarik satu kesimpulan yang pasti benar, tanpa menambahkan asumsi di luar informasi.');
+ setK(MATERI.tiu,'analitis','Kisi-kisi 2026 (verbal): mengurai informasi kompleks, memetakan hubungan antarvariabel, serta menyusun atau mengevaluasi kombinasi keputusan yang valid berdasarkan syarat dan batasan.');
+ setK(MATERI.tiu,'bilangan','Kisi-kisi 2026 (numerik, berhitung): kemampuan hitung sederhana, yaitu pecahan, desimal, persen, akar, dan pangkat.');
+ setK(MATERI.tiu,'deret','Kisi-kisi 2026 (numerik, deret angka): melihat pola hubungan angka.');
+ setK(MATERI.tiu,'xy','Kisi-kisi 2026 (numerik, perbandingan kuantitatif): menarik kesimpulan dari dua atau tiga data kuantitatif.');
+ setK(MATERI.tiu,'cerita','Kisi-kisi 2026 (numerik, soal cerita): melakukan analisis kuantitatif dari informasi yang diberikan.');
+ for(const id of ['sinant','analogi','pola']){const t=F(MATERI.tiu,id);if(t)t.kisi='Catatan 2026: sinonim, antonim, dan analogi kata tidak lagi disebut dalam kisi-kisi TIU. Kosakata tetap membantu memahami soal literasi TWK dan silogisme, tetapi jangan prioritaskan topik ini. '+t.kisi}
+ const fg=F(MATERI.tiu,'figural');if(fg){fg.t='Figural: Serial & Analogi';fg.kisi='Kisi-kisi 2026 (figural): serial = melihat pola hubungan dalam deret gambar; analogi = menemukan hubungan dua gambar lalu menerapkannya pada situasi lain. Ketidaksamaan gambar tidak lagi disebut, tetapi trik cek cermin di sini tetap terpakai.';fg.lesson='fig1'}
+ const f9=F(MATERI.tiu,'figural9');if(f9){f9.t='Penalaran Matriks (9 Kotak)';f9.kisi='Kisi-kisi 2026 (figural): memahami pola dari berbagai perspektif, yaitu baris, kolom, diagonal, dan operasi gabungan, lalu menentukan gambar yang menyelesaikan matriks.';
+  f9.body+=`<h4>Operasi tumpuk (gabung dan hapus)</h4>
+<p>Jenis matriks yang sering muncul: gambar ke-3 di tiap baris adalah hasil <b>menumpuk</b> gambar ke-1 dan ke-2. Ada dua variasi:</p>
+<ul><li><b>Gabung (OR)</b>: semua garis dari kedua gambar muncul.</li><li><b>Hapus yang sama (XOR)</b>: garis yang ada di kedua gambar <b>hilang</b>, sisanya muncul.</li></ul>
+<p>Cara cepat: pilih satu garis yang ada di gambar 1 <b>dan</b> gambar 2 di baris pertama. Kalau di gambar 3 garis itu hilang, berarti XOR. Kalau tetap ada, berarti OR.</p>
+${CSG(G.figMat(),'matriks tumpuk')}`}
+ const tkpK={pelayanan:'Kisi-kisi 2026: memberi pelayanan terbaik sesuai tugas melalui sikap ramah, respons cekatan, pelayanan tanpa pamrih, dan perbaikan kualitas layanan secara berkesinambungan.',
+  jejaring:'Kisi-kisi 2026: membangun dan memelihara kolaborasi internal dan eksternal yang mendorong peran aktif berbagai pihak untuk mencapai tujuan organisasi.',
+  sosbud:'Kisi-kisi 2026: membangun hubungan sosial yang positif dengan menghargai keragaman latar belakang sosial budaya demi komunitas yang harmonis dan terintegrasi.',
+  tik:'Kisi-kisi 2026: menyesuaikan diri dengan perkembangan TIK, menerima dan memanfaatkannya secara bijak untuk mempermudah tugas, dengan tetap mematuhi prinsip etis.',
+  profesional:'Kisi-kisi 2026: menampilkan keahlian di bidangnya, mengedepankan akuntabilitas dan integritas, serta berkomitmen dalam bekerja dan berkontribusi pada organisasi.',
+  antirad:'Kisi-kisi 2026: berpikir dan bertindak bijak, menolak kekerasan dan pemaksaan kehendak atas keyakinan pribadi (agama, politik, aliran), serta menerima perbedaan ideologi yang tidak bertentangan dengan ideologi bangsa.'};
+ for(const [k,v] of Object.entries(tkpK))setK(MATERI.tkp,k,v);
+
+ /* topik baru TWK */
+ const iN=MATERI.twk.findIndex(t=>t.id==='nkri');
+ MATERI.twk.splice(iN+1,0,{id:'konsensus',t:'Empat Konsensus Kebangsaan',lesson:'konsensus',kisi:'Kisi-kisi 2026: memahami, menganalisis, dan menerapkan nilai Pancasila (dasar dan ideologi negara), UUD NRI 1945 (hukum dasar tertulis), NKRI (bentuk negara), dan Bhinneka Tunggal Ika (semboyan negara).',body:`
+<h4>Peta empat konsensus</h4>
+<div class="tw"><table><tr><th>Konsensus</th><th>Kedudukan</th><th>Dasar hukum kunci</th></tr>
+<tr><td>Pancasila</td><td>Dasar negara dan ideologi negara</td><td>Pembukaan UUD 1945 alinea IV</td></tr>
+<tr><td>UUD NRI 1945</td><td>Hukum dasar tertulis (konstitusi)</td><td>Pasal 3 ayat (1), Pasal 37</td></tr>
+<tr><td>NKRI</td><td>Bentuk negara</td><td>Pasal 1 ayat (1), Pasal 18, Pasal 25A, Pasal 37 ayat (5)</td></tr>
+<tr><td>Bhinneka Tunggal Ika</td><td>Semboyan negara</td><td>Pasal 36A</td></tr></table></div>
+<p>Cara mengingat: Pancasila = <b>dasar</b>, UUD = <b>aturan main</b>, NKRI = <b>wadah</b>, Bhinneka Tunggal Ika = <b>perekat</b>.</p>
+<h4>Kenapa "konsensus", bukan "pilar"?</h4>
+<p>Putusan MK Nomor 100/PUU-XI/2013 menilai Pancasila tidak tepat disejajarkan sebagai salah satu "pilar", karena Pancasila adalah <b>dasar negara</b> yang menjadi landasan bagi yang lain. Kisi-kisi 2026 memakai istilah <b>empat konsensus kebangsaan</b>.</p>
+<h4>Fakta yang sering keluar</h4>
+<ul><li>Bhinneka Tunggal Ika berasal dari <b>kakawin Sutasoma</b> karya <b>Mpu Tantular</b> (Majapahit). Artinya "berbeda-beda tetapi tetap satu".</li>
+<li>Bentuk NKRI <b>tidak dapat diubah</b> (Pasal 37 ayat (5)).</li>
+<li>Lima kesepakatan dasar MPR saat amendemen: tidak mengubah Pembukaan, tetap NKRI, mempertegas presidensial, Penjelasan ditiadakan (isinya masuk pasal), perubahan dengan adendum.</li>
+<li>Deklarasi Djuanda 1957: laut di antara pulau menyatukan wilayah, sehingga Indonesia menjadi negara kepulauan.</li></ul>
+<h4>Pola soal 2026</h4>
+<p>Kata kerja di kisi-kisi adalah <b>memahami, menganalisis, dan menerapkan</b>. Jadi selain hafalan pasal, siapkan soal kasus: diskriminasi, separatisme, perda yang bertentangan dengan UUD, atau konflik antarkelompok.</p>
+${CS('Sebuah daerah merasa pembangunan di wilayahnya tertinggal, lalu muncul seruan untuk memisahkan diri. Sikap yang paling sesuai dengan konsensus NKRI adalah ...',['Mendukung pemisahan agar daerah lebih maju','Memperjuangkan pemerataan pembangunan lewat jalur konstitusional tanpa memisahkan diri','Membiarkan karena bukan urusan daerah lain','Menolak semua aspirasi warga daerah itu','Melakukan aksi kekerasan agar didengar'],1,'<p>NKRI adalah bentuk negara yang final, tetapi aspirasi warga tetap sah. Cari opsi yang <b>menyelesaikan masalah</b> (pemerataan) dan <b>tetap dalam bingkai NKRI</b>. Opsi B memenuhi keduanya; opsi D mengabaikan aspirasi, opsi A dan E melanggar konsensus.</p>',{tag:'kasus NKRI'})}
+<div class="trik"><b>Trik cepat</b>Untuk soal kasus empat konsensus, pilih opsi yang <b>menjaga persatuan dan tetap menghargai hak</b>. Opsi yang menindas aspirasi sama salahnya dengan opsi yang memecah belah.</div>`});
+ const iK=MATERI.twk.findIndex(t=>t.id==='kalimat');
+ MATERI.twk.splice(iK+1,0,{id:'literasi',t:'Bahasa: Literasi Membaca',lesson:'literasi',kisi:'Kisi-kisi 2026: menggunakan bahasa Indonesia untuk memahami, menggunakan, mengevaluasi, dan merefleksi informasi dalam berbagai bidang kehidupan bermasyarakat, berbangsa, dan bernegara.',body:`
+<h4>Empat kemampuan yang diuji</h4>
+<div class="tw"><table><tr><th>Kemampuan</th><th>Bentuk pertanyaan</th></tr>
+<tr><td><b>Memahami</b></td><td>Gagasan utama, informasi tersurat, makna kata atau ungkapan, ringkasan</td></tr>
+<tr><td><b>Menggunakan</b></td><td>Menerapkan informasi teks: membaca pengumuman, menghitung dari data, memilih langkah yang tepat</td></tr>
+<tr><td><b>Mengevaluasi</b></td><td>Fakta atau opini, data pendukung klaim, pernyataan yang memperlemah argumen, klaim berlebihan</td></tr>
+<tr><td><b>Merefleksi</b></td><td>Sikap atau tindakan yang sejalan dengan isi bacaan dalam kehidupanmu</td></tr></table></div>
+<h4>Langkah mengerjakan</h4>
+<ol><li><b>Baca pertanyaan dulu</b>, baru bacaan. Kamu jadi tahu informasi apa yang dicari.</li>
+<li>Tandai kata kunci di bacaan: angka, kata sebab-akibat (karena, sehingga), dan kata pertentangan (namun, meski begitu). Bagian setelah "namun" sering menjadi inti.</li>
+<li>Untuk soal <b>mengevaluasi</b>, pisahkan apa yang <b>tertulis</b> dari apa yang <b>ditafsirkan</b>. Opsi dengan kata "satu-satunya", "pasti", atau "semua" sering melebihi data.</li>
+<li>Untuk soal <b>merefleksi</b>, pilih tindakan yang aktif, konstruktif, dan sejalan dengan pesan bacaan.</li></ol>
+<div class="awas"><b>Awas jebakan</b>Opsi yang benar menurut pengetahuan umum belum tentu benar menurut bacaan. Jawab berdasarkan teks.</div>
+${CS('Berdasarkan bacaan, klaim berikut yang TIDAK dapat dibuktikan adalah ...',['Jumlah kecelakaan 2024 lebih sedikit daripada 2023','Ada ruas jalan yang dipasangi kamera tilang elektronik','Kamera tilang elektronik adalah satu-satunya penyebab turunnya kecelakaan','Kecelakaan pengendara di bawah umur pada 2024 sebanyak 52 kasus','Kecelakaan pengendara di bawah umur bertambah 12 kasus'],2,'<p>Bacaan hanya menyebut penurunan <b>terbesar</b> terjadi di ruas berkamera. Itu menunjukkan keterkaitan, bukan bukti bahwa kamera adalah <b>satu-satunya</b> penyebab. Opsi lain tertulis langsung atau bisa dihitung dari data (52 − 40 = 12).</p>',{ctx:LIT_LALIN,tag:'mengevaluasi'})}`});
+
+ /* topik baru TIU */
+ const iS=MATERI.tiu.findIndex(t=>t.id==='silog');
+ MATERI.tiu.splice(iS+1,0,{id:'induktif',t:'Penalaran Induktif',lesson:'induktif',kisi:'Kisi-kisi 2026 (verbal): mengidentifikasi pola hubungan, tren, atau prinsip umum dari serangkaian informasi terpisah untuk merumuskan generalisasi, penjelasan, atau perkiraan yang paling berpeluang benar.',body:`
+<h4>Bedanya dengan silogisme</h4>
+<div class="tw"><table><tr><th></th><th>Silogisme (deduktif)</th><th>Induktif</th></tr>
+<tr><td>Arah</td><td>Umum → khusus</td><td>Khusus (beberapa contoh) → umum</td></tr>
+<tr><td>Hasil</td><td>Kesimpulan <b>pasti benar</b></td><td>Kesimpulan <b>paling berpeluang benar</b></td></tr>
+<tr><td>Kata kunci soal</td><td>"pasti benar", "kesimpulan yang tepat"</td><td>"paling mungkin", "paling berpeluang", "perkiraan", "memperkuat/memperlemah"</td></tr></table></div>
+<h4>Lima jenis soal</h4>
+<ol><li><b>Generalisasi</b>: dari beberapa contoh, tarik prinsip umum. Jangan melebihi data, misalnya dari data padi lalu menyimpulkan "semua tanaman".</li>
+<li><b>Penjelasan terbaik</b>: cari sebab yang menjelaskan <b>semua</b> petunjuk, terutama yang khas (hanya di satu RW, hanya hari Senin).</li>
+<li><b>Prediksi tren</b>: temukan polanya (tambah tetap, kali tetap, musiman), lalu teruskan satu langkah.</li>
+<li><b>Memperkuat atau memperlemah</b>: memperkuat = ada pembanding yang menunjukkan perbedaan karena faktor itu. Memperlemah = ada <b>penyebab lain</b> atau contoh kontra.</li>
+<li><b>Analogi induktif</b>: dua hal mirip dalam ciri penting kemungkinan memberi hasil serupa.</li></ol>
+<div class="awas"><b>Awas jebakan</b><ul><li>Kata <b>pasti, semua, satu-satunya</b> biasanya terlalu kuat untuk kesimpulan induktif.</li><li>Sampel tidak mewakili: survei di satu kafe tidak bisa disimpulkan untuk seluruh warga.</li><li>Membalik arah: "logam memuai" tidak sama dengan "yang memuai pasti logam".</li></ul></div>
+${CS('Puskesmas mencatat kasus diare meningkat tajam hanya di RW 05, tepat setelah pipa air bersih di RW itu bocor dan bercampur air selokan. Penjelasan yang paling mungkin adalah ...',['Warga RW 05 tidak menyukai air','Puskesmas salah mencatat data','Diare menular lewat udara ke seluruh kota','Air bersih yang tercemar akibat pipa bocor menyebabkan meningkatnya diare di RW 05','Pipa bocor membuat warga lebih sering berobat'],3,'<p>Kumpulkan petunjuk: (1) hanya terjadi di <b>RW 05</b>, (2) terjadi <b>setelah</b> pipa bocor, (3) pipa <b>bercampur air selokan</b>. Penjelasan terbaik harus cocok dengan ketiganya, yaitu air tercemar. Opsi C bertentangan dengan petunjuk "hanya di RW 05".</p>',{tag:'penjelasan terbaik',keep:true})}
+${CS('Kepala Dinas X menyimpulkan program senam pagi membuat pegawai lebih jarang sakit, karena izin sakit turun 40% setelah program dimulai. Fakta yang paling memperlemah kesimpulan tersebut adalah ...',['Sebagian besar pegawai ikut senam pagi','Senam dilakukan tiga kali seminggu','Pada periode yang sama, wabah flu di kota sudah berakhir','Pegawai merasa lebih bugar','Dinas lain ingin mengadakan senam'],2,'<p>Kesimpulannya berbentuk sebab-akibat: senam → jarang sakit. Cara memperlemahnya adalah menunjukkan <b>penyebab lain</b> yang juga bisa menurunkan izin sakit. Berakhirnya wabah flu adalah penyebab lain itu. Opsi A dan D justru sedikit memperkuat.</p>',{tag:'memperlemah',keep:true})}
+${CS('Jumlah pengguna aplikasi: Januari 1.000, Februari 2.000, Maret 4.000, April 8.000. Jika pola berlanjut, jumlah pengguna pada Mei diperkirakan ...',['10.000','12.000','14.000','16.000','24.000'],3,'<p>Cek dulu apakah polanya tambah tetap: +1.000, +2.000, +4.000, jadi bukan. Cek kali tetap: ×2, ×2, ×2. Jadi Mei = 8.000 × 2 = <b>16.000</b>.</p>',{tag:'prediksi tren',keep:true})}
+<div class="trik"><b>Trik cepat</b>Untuk soal "paling berpeluang", coret dulu opsi yang memakai kata mutlak (pasti, semua, selalu, satu-satunya) atau yang tidak berhubungan dengan data. Biasanya tersisa satu atau dua opsi.</div>`});
+
+ /* tab Aturan 2026 */
+ MATERI.aturan=[
+ {id:'kisi26',t:'Kisi-kisi Resmi SKD 2026',lesson:null,kisi:`Ringkasan materi SKD menurut ${KEPREF} Lampiran I huruf F, beserta pelajaran Kepo CPNS untuk melatihnya.`,body:`
+<h4>TWK: 30 soal, 5 aspek</h4>
+<div class="tw"><table><tr><th>Aspek</th><th>Inti yang diukur</th><th>Latihan di Kepo</th></tr>
+<tr><td>Nasionalisme</td><td>Cinta tanah air, kesadaran berbangsa, menghargai keberagaman, menjaga persatuan, identitas nasional</td><td>Nasionalisme, Sejarah</td></tr>
+<tr><td>Integritas</td><td>Selaras pikiran, perkataan, dan tindakan; jujur, bertanggung jawab, konsisten</td><td>Integritas</td></tr>
+<tr><td>Bela negara</td><td>Lima nilai dasar bela negara dan kemampuan awal bela negara</td><td>Bela Negara</td></tr>
+<tr><td>Empat konsensus kebangsaan</td><td>Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika</td><td>Pancasila, UUD 1945, Pilar NKRI, Empat Konsensus</td></tr>
+<tr><td>Bahasa Indonesia</td><td>Kebahasaan, serta memahami, menggunakan, mengevaluasi, dan merefleksi informasi</td><td>Bahasa Negara, Literasi Bacaan</td></tr></table></div>
+<h4>TIU: 35 soal, 3 kemampuan</h4>
+<div class="tw"><table><tr><th>Kemampuan</th><th>Sub-aspek</th><th>Latihan di Kepo</th></tr>
+<tr><td>Verbal</td><td>Silogisme, <b>penalaran induktif</b>, analitis</td><td>Silogisme, Penalaran Induktif, Penalaran Analitis</td></tr>
+<tr><td>Numerik</td><td>Berhitung, deret angka, perbandingan kuantitatif, soal cerita</td><td>Hitung Cepat, Hitung Kilat, Deret, Hubungan X dan Y, Soal Cerita, Aritmetika Sosial, Tabel Data</td></tr>
+<tr><td>Figural</td><td>Serial, analogi, <b>penalaran matriks</b></td><td>Figural Serial, Figural Analogi, Penalaran Matriks</td></tr></table></div>
+<div class="awas"><b>Yang berubah dibanding kebiasaan lama</b>Sinonim, antonim, analogi kata, dan ketidaksamaan gambar <b>tidak disebut</b> dalam kisi-kisi 2026. Penalaran induktif dan penalaran matriks <b>disebut eksplisit</b>. Di Kepo, pelajaran lama tetap tersedia sebagai pemanasan, tetapi tidak lagi masuk Try Out.</div>
+<h4>TKP: 45 soal, 6 aspek</h4>
+<p>Pelayanan publik, jejaring kerja, sosial budaya, adaptasi teknologi informasi dan komunikasi, profesionalisme, dan anti-radikalisme. Definisi tiap aspek ada di kotak kisi-kisi tiap topik TKP.</p>
+<p class="foot-note">Pembagian jumlah soal per aspek tidak diatur dalam kepmen. Try Out Kepo membaginya kira-kira merata menurut aspek di atas.</p>`},
+ {id:'nilai26',t:'Format, Waktu & Nilai Ambang Batas',lesson:null,kisi:`${KEPREF} Lampiran I huruf F angka 2–5 dan Lampiran II.`,body:`
+<h4>Format SKD</h4>
+<div class="tw"><table><tr><th>Subtes</th><th>Soal</th><th>Skor per soal</th><th>Maksimal</th></tr>
+<tr><td>TWK</td><td>30</td><td>Benar 5, salah atau kosong 0</td><td>150</td></tr>
+<tr><td>TIU</td><td>35</td><td>Benar 5, salah atau kosong 0</td><td>175</td></tr>
+<tr><td>TKP</td><td>45</td><td>1 sampai 5, kosong 0</td><td>225</td></tr>
+<tr><td><b>Total</b></td><td><b>110</b></td><td></td><td><b>550</b></td></tr></table></div>
+<p>Durasi <b>100 menit</b>, atau <b>130 menit</b> bagi pelamar disabilitas sensorik netra pada kebutuhan khusus disabilitas. Tidak ada nilai minus, jadi <b>jangan biarkan soal kosong</b>.</p>
+<h4>Nilai ambang batas kebutuhan umum</h4>
+<p>TWK <b>65</b>, TIU <b>80</b>, TKP <b>166</b>. Ketiganya harus terpenuhi sekaligus. Artinya minimal 13 soal TWK benar, 16 soal TIU benar, dan rata-rata TKP sekitar 3,7 per soal.</p>
+<h4>Nilai ambang batas kebutuhan khusus</h4>
+<div class="tw"><table><tr><th>Kebutuhan khusus</th><th>Syarat nilai</th></tr>
+<tr><td>Lulusan terbaik <i>cum laude</i> dan diaspora</td><td>Total SKD ≥ <b>311</b> dan TIU ≥ <b>85</b></td></tr>
+<tr><td>Penyandang disabilitas dan putra/putri Papua</td><td>Total SKD ≥ <b>286</b> dan TIU ≥ <b>60</b></td></tr>
+<tr><td>Olahragawan berprestasi</td><td>Mengikuti nilai terendah pelamar pada kebutuhan tersebut</td></tr></table></div>
+<p>Di Try Out Kepo, kamu bisa memilih jenis kebutuhan sebelum mulai. Hasilnya menampilkan status kelulusan untuk ketiga kelompok.</p>
+<div class="trik"><b>Strategi</b>Lolos ambang batas baru tiket masuk. Peserta yang lanjut ke SKB paling banyak <b>3 kali jumlah kebutuhan jabatan</b> dengan peringkat terbaik, jadi targetkan total nilai setinggi mungkin, bukan sekadar lolos.</div>`},
+ {id:'syarat26',t:'Persyaratan Pelamaran & Kebutuhan Khusus',lesson:null,kisi:`${KEPREF} Lampiran I huruf C sampai E.`,body:`
+<h4>Syarat umum pelamar</h4>
+<ul><li>Usia <b>18 sampai 35 tahun</b> saat melamar. Batas 40 tahun berlaku untuk dokter atau dokter gigi spesialis, dokter pendidik klinis, serta dosen, peneliti, dan perekayasa berkualifikasi doktor.</li>
+<li>Tidak pernah dipidana penjara 2 tahun atau lebih berdasarkan putusan berkekuatan hukum tetap.</li>
+<li>Tidak sedang berstatus CPNS, PNS, prajurit TNI, atau anggota Polri, dan tidak pernah diberhentikan tidak atas permintaan sendiri atau tidak dengan hormat.</li>
+<li>Bukan anggota atau pengurus partai politik dan tidak terlibat politik praktis.</li>
+<li>Ijazah sesuai jabatan; lulusan dalam negeri dari prodi atau PT terakreditasi pada tanggal kelulusan. Lulusan luar negeri wajib memiliki penyetaraan ijazah.</li>
+<li>Tidak melakukan pelanggaran seleksi dalam 3 tahun terakhir, tidak sedang mengikuti seleksi ASN lain, dan bersedia ditempatkan di seluruh wilayah NKRI atau negara lain yang ditentukan.</li></ul>
+<h4>Kebutuhan khusus</h4>
+<div class="tw"><table><tr><th>Jenis</th><th>Ketentuan penting</th></tr>
+<tr><td><i>Cum laude</i></td><td>Minimal S1/D4, predikat dengan pujian, PT <b>dan</b> prodi terakreditasi A/unggul saat lulus</td></tr>
+<tr><td>Disabilitas</td><td>Instansi wajib mengalokasikan minimal <b>2%</b>. Melampirkan surat keterangan dokter RS pemerintah atau puskesmas dan video kegiatan sehari-hari</td></tr>
+<tr><td>Diaspora</td><td>Jabatan dosen, peneliti, atau perekayasa (minimal S2), atau dokter (minimal spesialis). Bekerja profesional di luar negeri minimal 2 tahun</td></tr>
+<tr><td>Putra/putri Papua</td><td>Hanya instansi pusat. Melampirkan akta atau surat keterangan lahir dan surat keterangan kepala desa atau kepala suku</td></tr>
+<tr><td>Olahragawan berprestasi</td><td>Hanya di Kementerian Pemuda dan Olahraga</td></tr></table></div>
+<h4>Formasi guru</h4>
+<p>Minimal S1/D4 dan wajib memiliki <b>sertifikat pendidik</b> yang linier dengan mata pelajaran dan terdaftar di pangkalan data kementerian pendidikan dasar dan menengah.</p>`},
+ {id:'skd24',t:'Memakai Nilai SKD 2024 & Ketentuan SKB',lesson:null,kisi:`${KEPREF} Lampiran I huruf F angka 6–7 dan huruf G.`,body:`
+<h4>Nilai SKD tahun anggaran 2024 boleh dipakai lagi, jika:</h4>
+<ol><li>Melamar dengan <b>NIK yang sama</b> dan pada <b>jenjang pendidikan yang sama</b> seperti seleksi 2024. Jabatan dan instansinya boleh berbeda.</li>
+<li>Nilainya memenuhi ambang batas 2026 untuk jenis kebutuhan yang dilamar.</li>
+<li>Lulus seleksi administrasi 2026.</li></ol>
+<div class="awas"><b>Pilih salah satu</b>Pelamar yang memakai nilai SKD 2024 <b>tidak bisa ikut SKD 2026</b>. Kalau memilih ikut SKD 2026, yang dipakai adalah nilai 2026. Nilai SKD 2026 bisa dipakai di pengadaan berikutnya, tetapi gugur jika kamu memilih ikut SKD lagi.</div>
+<h4>SKB</h4>
+<ul><li>Diikuti paling banyak <b>3 kali jumlah kebutuhan jabatan</b>, berdasarkan peringkat terbaik yang lolos ambang batas.</li>
+<li>Durasi <b>90 menit</b> (120 menit bagi disabilitas netra pada kebutuhan khusus disabilitas).</li>
+<li><b>80 soal</b> untuk jabatan yang dominan hitungan, atau <b>100 soal</b> untuk yang tidak. Benar 5, salah atau kosong 0.</li>
+<li>Peserta seleksi SDM Koperasi Desa/Kelurahan Merah Putih dan Kampung Nelayan Merah Putih dengan nilai TPK ≥ 120 mendapat tambahan <b>10% dari nilai maksimal SKB</b>, dengan nilai akhir tidak melebihi nilai maksimal.</li></ul>
+<p class="foot-note">Ketentuan ini untuk pengadaan PNS tahun anggaran 2026. Aturan seleksi berikutnya bisa berubah, jadi pantau pengumuman resmi di SSCASN BKN.</p>`}];
+})();
+
+const MSUB=[['twk','TWK','Wawasan Kebangsaan'],['tiu','TIU','Intelegensia Umum'],['tkp','TKP','Karakteristik Pribadi'],['cepat','Cara Cepat','Trik kilat TIU'],['aturan','Aturan 2026','Kisi-kisi & ambang resmi']];
+const MCOL=k=>k==='cepat'?'tiu':k==='aturan'?'good':k;
 let MV={sub:'twk',q:''};
 function materiCardHTML(){const tot=MSUB.reduce((a,[k])=>a+MATERI[k].length,0),rd=Object.keys(S.read||{}).length;
  return `<button class="mcard" id="bMateri"><span class="qi">${I.book}</span><span><b>Materi & Kisi-kisi</b><small>${tot} topik ringkas TWK, TIU, TKP · ${rd} sudah dibaca</small></span></button>`}
@@ -2605,14 +2890,14 @@ function showMateri(sub,focus){onCat=false;scrReset();LS=null;if(sub)MV.sub=sub;
  const U=k=>UNITS.find(u=>u.id===k);
  const card=t=>{const done=S.read&&S.read[t.id],us=t.u||t._s,UU=U(us),L=t.lesson&&UU&&UU.lessons.find(l=>l.k===t.lesson);
   return `<article class="mt" id="m-${t.id}" style="--c:var(--${MCOL(t._s)});--cbg:var(--${MCOL(t._s)}-bg)">
-  <header><span class="chip">${t._s==="cepat"?"CARA CEPAT TIU":t._s.toUpperCase()}</span><h3>${hl('>'+esc(t.t)+'<',q).slice(1,-1)}</h3></header>
+  <header><span class="chip">${t._s==="cepat"?"CARA CEPAT TIU":t._s==="aturan"?"ATURAN 2026":t._s.toUpperCase()}</span><h3>${hl('>'+esc(t.t)+'<',q).slice(1,-1)}</h3></header>
   <div class="kisi"><b>Kisi-kisi</b>${hl('>'+esc(t.kisi)+'<',q).slice(1,-1)}</div>
   <div class="mbody">${hl(t.body,q)}</div>
   <footer><button class="rd ${done?'on':''}" data-id="${t.id}">${done?I.check+' Sudah dibaca':'Tandai sudah dibaca'}</button>${L?`<button class="go" data-s="${us}" data-k="${L.k}">Latihan: ${esc(L.title)} →</button>`:''}</footer></article>`};
  const nav=list.map(t=>`<a href="#m-${t.id}" class="mnav-i ${S.read&&S.read[t.id]?'done':''}" data-id="${t.id}">${esc(t.t)}</a>`).join('');
  app.innerHTML=topbar()+`<main class="screen materi">
- <div class="mhead"><div class="mtitle"><button class="x" id="mBack" aria-label="Kembali ke beranda">${I.x}</button><div><h1>Materi & Kisi-kisi SKD</h1><p>Rangkuman ringan per topik sesuai kisi-kisi KepmenPAN-RB 321/2024.</p></div></div>
- <div class="mtabs" role="tablist">${MSUB.map(([k,s,n])=>`<button role="tab" aria-selected="${!q&&MV.sub===k}" class="mtab ${!q&&MV.sub===k?'on':''} ${k==='cepat'?'mcep':''}" data-s="${k}" style="--c:var(--${k==='cepat'?'accent-d':k})"><b>${s}</b><small>${n}</small></button>`).join('')}</div>
+ <div class="mhead"><div class="mtitle"><button class="x" id="mBack" aria-label="Kembali ke beranda">${I.x}</button><div><h1>Materi & Kisi-kisi SKD</h1><p>Rangkuman ringan per topik sesuai kisi-kisi KepmenPAN-RB 674/2026.</p></div></div>
+ <div class="mtabs" role="tablist">${MSUB.map(([k,s,n])=>`<button role="tab" aria-selected="${!q&&MV.sub===k}" class="mtab ${!q&&MV.sub===k?'on':''} ${k==='cepat'||k==='aturan'?'mcep':''}" data-s="${k}" style="--c:var(--${k==='cepat'?'accent-d':k==='aturan'?'good':k})"><b>${s}</b><small>${n}</small></button>`).join('')}</div>
  <label class="msearch">${I.search}<input id="mq" type="search" placeholder="Cari materi, misalnya: pasal 33, deret, gratifikasi" value="${esc(MV.q)}" autocomplete="off"></label></div>
  <div class="mgrid"><nav class="mnav" aria-label="Daftar topik">${q?`<p class="mres">${list.length} topik cocok</p>`:''}${nav}</nav>
  <div class="mlist">${list.length?list.map(card).join(''):'<p class="foot-note">Tidak ada materi yang cocok. Coba kata kunci lain.</p>'}</div></div></main>`;
@@ -2633,10 +2918,14 @@ function showMateri(sub,focus){onCat=false;scrReset();LS=null;if(sub)MV.sub=sub;
 
 /* ================= TRY OUT CAT ================= */
 const TO_KEY='kepo-cpns-to',TO_MIN=100,TO_N=110,PG={twk:65,tiu:80,tkp:166},MAXS={twk:150,tiu:175,tkp:225},SUBN={twk:'TWK',tiu:'TIU',tkp:'TKP'};
+const JK={umum:{n:'Kebutuhan umum',d:'TWK ≥ 65, TIU ≥ 80, TKP ≥ 166',ok:r=>r.sc.twk>=PG.twk&&r.sc.tiu>=PG.tiu&&r.sc.tkp>=PG.tkp,gap:r=>['twk','tiu','tkp'].filter(s=>r.sc[s]<PG[s]).map(s=>`${SUBN[s]} kurang ${PG[s]-r.sc[s]}`)},
+ cum:{n:'Cum laude & diaspora',d:'Total ≥ 311 dan TIU ≥ 85',ok:r=>r.tot>=311&&r.sc.tiu>=85,gap:r=>[r.tot<311?`total kurang ${311-r.tot}`:'',r.sc.tiu<85?`TIU kurang ${85-r.sc.tiu}`:''].filter(Boolean)},
+ dis:{n:'Disabilitas & putra/putri Papua',d:'Total ≥ 286 dan TIU ≥ 60',ok:r=>r.tot>=286&&r.sc.tiu>=60,gap:r=>[r.tot<286?`total kurang ${286-r.tot}`:'',r.sc.tiu<60?`TIU kurang ${60-r.sc.tiu}`:''].filter(Boolean)}};
+const jkOf=t=>JK[(t&&t.jk)||'umum']||JK.umum;
 const TO_PLAN={
- twk:[['pancasila',3],['uud',4],['sejarah',2],['sejarah2',2],['bahasa',3],['nasionalisme',3],['integritas',4],['belanegara',3],['nkri',3],['hots',3]],
- tiu:[['sinant',2],['kosakata',2],['analogi',4],['silog',4],['analitis',3],['deret1',2],['deret2',2],['deret3',1],['hitung',1],['kilat',1],['xy',2],['aritsos',3],['cerita',2],['tabel',1],['fig1',1],['fig2',2],['fig3',2]],
- tkp:[['pelayanan',7],['profesional',7],['jejaring',6],['sosbud',6],['tik',6],['antirad',7],['hots',6]]};
+ twk:[['nasionalisme',3],['sejarah',1],['sejarah2',1],['integritas',5],['belanegara',4],['pancasila',3],['uud',3],['nkri',2],['konsensus',2],['bahasa',2],['literasi',3],['hots',1]],
+ tiu:[['silog',4],['induktif',3],['analitis',3],['hitung',2],['kilat',1],['deret1',2],['deret2',2],['deret3',1],['xy',3],['cerita',2],['aritsos',1],['tabel',1],['fig1',4],['fig2',3],['fig3',3]],
+ tkp:[['pelayanan',8],['jejaring',7],['sosbud',7],['tik',7],['profesional',8],['antirad',8]]};
 I.clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
 I.grid='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
 let TO=null,onCat=false;
@@ -2652,10 +2941,11 @@ function toCardHTML(){const H=S.toHist||[],best=H.reduce((m,h)=>Math.max(m,h.tot
 function bindTO(){const c=document.getElementById('toCard');c&&(c.onclick=startTO);const l=document.getElementById('toLast');l&&(l.onclick=showResult)}
 function startTO(){if(TO&&!TO.done){sfx.tap();return openCat()}
  mbox.innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">${kepo(60,'idle')}<h2>Try Out SKD</h2></div>
- <ul class="rules"><li><b>${TO_N} soal</b>: TWK 30, TIU 35, TKP 45, berurutan seperti tes CAT.</li><li>Waktu <b>${TO_MIN} menit</b>. Waktu tetap berjalan walaupun kamu keluar dari halaman ini.</li><li>Bebas pindah soal. Tandai <b>Ragu-ragu</b> untuk dicek ulang.</li><li>Nilai dan pembahasan baru muncul setelah selesai.</li><li>Ambang batas: TWK ${PG.twk}, TIU ${PG.tiu}, TKP ${PG.tkp}. Nilai maksimal 550.</li></ul>
+ <ul class="rules"><li><b>${TO_N} soal</b>: TWK 30, TIU 35, TKP 45, berurutan seperti tes CAT.</li><li>Waktu <b>${TO_MIN} menit</b>. Waktu tetap berjalan walaupun kamu keluar dari halaman ini.</li><li>Bebas pindah soal. Tandai <b>Ragu-ragu</b> untuk dicek ulang.</li><li>Nilai dan pembahasan baru muncul setelah selesai.</li><li>Nilai maksimal 550. Format dan ambang batas mengikuti KepmenPAN-RB 674/2026.</li></ul>
+ <p class="jkl">Jenis kebutuhan yang kamu incar</p><div class="jkpick" role="radiogroup">${Object.entries(JK).map(([k,v])=>`<button role="radio" aria-checked="${(S.jk||'umum')===k}" class="jkb ${(S.jk||'umum')===k?'on':''}" data-k="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
  <div style="display:flex;flex-direction:column;gap:10px"><button class="btn" id="toGo" style="--b:var(--ink);--bd:var(--muted);color:var(--bg)">Mulai sekarang</button><button class="btn ghost" id="toNo">Nanti saja</button></div>`;
- modal.hidden=false;document.getElementById('toNo').onclick=()=>modal.hidden=true;document.getElementById('toGo').onclick=()=>{modal.hidden=true;beginTO()}}
-function beginTO(){scrReset();const qs=buildTO();TO={qs,ord:qs.map(()=>shuffle([0,1,2,3,4])),ans:qs.map(()=>null),flag:qs.map(()=>false),cur:0,start:Date.now(),end:Date.now()+TO_MIN*60000,done:false};toSave();sfx.win();openCat()}
+ modal.hidden=false;mbox.querySelectorAll('.jkb').forEach(b=>b.onclick=()=>{S.jk=b.dataset.k;save();sfx.tap();mbox.querySelectorAll('.jkb').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})});document.getElementById('toNo').onclick=()=>modal.hidden=true;document.getElementById('toGo').onclick=()=>{modal.hidden=true;beginTO()}}
+function beginTO(){scrReset();const qs=buildTO();TO={qs,ord:qs.map(()=>shuffle([0,1,2,3,4])),ans:qs.map(()=>null),flag:qs.map(()=>false),cur:0,start:Date.now(),end:Date.now()+TO_MIN*60000,done:false,jk:S.jk||'umum'};toSave();sfx.win();openCat()}
 function openCat(){if(!TO||TO.done)return home();if(Date.now()>=TO.end){onCat=true;return finishTO()}LS=null;onCat=true;renderCat()}
 function renderCat(){toFlush();TO._cur=TO.cur;TO._t0=Date.now();const i=TO.cur,q=TO.qs[i],ord=TO.ord[i],sel=TO.ans[i],n=TO.ans.filter(a=>a!=null).length,left=TO.end-Date.now();
  app.innerHTML=`<main class="lesson cat screen" style="--c:var(--${q._sub});--cbg:var(--${q._sub}-bg)">
@@ -2696,22 +2986,23 @@ function exitModal(){mbox.innerHTML=`<h2>Keluar dari Try Out?</h2><p>Seperti tes
  modal.hidden=false;document.getElementById('eStay').onclick=()=>modal.hidden=true;document.getElementById('eOut').onclick=()=>{modal.hidden=true;toFlush();toSave();home()};document.getElementById('eEnd').onclick=()=>{modal.hidden=true;confirmFinish()}}
 function scoreTO(t){const sc={twk:0,tiu:0,tkp:0},ok={twk:0,tiu:0,tkp:0},nn={twk:0,tiu:0,tkp:0};
  t.qs.forEach((q,i)=>{const a=t.ans[i];nn[q._sub]++;if(a==null)return;if(q._tkp){sc.tkp+=q.p[a];if(q.p[a]===5)ok.tkp++}else if(a===q.a){sc[q._sub]+=5;ok[q._sub]++}});
- const tot=sc.twk+sc.tiu+sc.tkp;return {sc,ok,n:nn,tot,lulus:sc.twk>=PG.twk&&sc.tiu>=PG.tiu&&sc.tkp>=PG.tkp}}
+ const tot=sc.twk+sc.tiu+sc.tkp,r={sc,ok,n:nn,tot};r.lulus=jkOf(t).ok(r);return r}
 function finishTO(){if(!TO||TO.done)return;toFlush();scrReset();TO.done=true;TO.fin=Math.min(Date.now(),TO.end);const r=scoreTO(TO);TO.res=r;
  const gain=20+Math.round(r.tot/25),before=todayXP();TO.gain=gain;S.xp+=gain;S.days[today()]=before+gain;TO.justMet=before<(S.goal||20)&&before+gain>=(S.goal||20);if(before+gain>=(S.goal||20))S.met[today()]=1;
  S.toHist=[{d:Date.now(),twk:r.sc.twk,tiu:r.sc.tiu,tkp:r.sc.tkp,tot:r.tot,lulus:r.lulus,dur:TO.fin-TO.start}].concat(S.toHist||[]).slice(0,20);stt().toCount=(stt().toCount||0)+1;if(r.lulus)stt().pgCount=(stt().pgCount||0)+1;save();toSave();achCheck();
  if(onCat)showResult();else{toast('Waktu Try Out habis. Nilai kamu sudah tersimpan.');if(document.getElementById('toCard'))home()}}
 function showResult(){if(!TO||!TO.res)return home();onCat=false;LS=null;const r=TO.res,dur=TO.fin-TO.start,timeout=TO.fin>=TO.end;
- const short=['twk','tiu','tkp'].filter(s=>r.sc[s]<PG[s]);
+ const short=['twk','tiu','tkp'].filter(s=>r.sc[s]<PG[s]),jk=jkOf(TO);
  const bar=s=>{const v=r.sc[s],pass=v>=PG[s];return `<div class="sbar ${pass?'pass':'fail'}" style="--c:var(--${s})"><div class="row"><b>${SUBN[s]}</b><span class="tnum"><b>${v}</b> / ${MAXS[s]}</span></div>
   <div class="track"><i data-w="${v/MAXS[s]*100}"></i><s style="left:${PG[s]/MAXS[s]*100}%" title="Ambang batas"></s></div>
-  <div class="row sm"><span>${s==='tkp'?`${r.ok.tkp} jawaban bernilai 5`:`${r.ok[s]} benar dari ${r.n[s]} soal`}</span><span>${pass?'Lolos':'Kurang '+(PG[s]-v)} · ambang ${PG[s]}</span></div></div>`};
+  <div class="row sm"><span>${s==='tkp'?`${r.ok.tkp} jawaban bernilai 5`:`${r.ok[s]} benar dari ${r.n[s]} soal`}</span><span>${pass?'Lolos':'Kurang '+(PG[s]-v)} · ambang umum ${PG[s]}</span></div></div>`};
  const best=Math.max(...(S.toHist||[]).map(h=>h.tot));
  app.innerHTML=`<main class="res screen tores">${kepo(100,r.lulus?'happy':'sad')}
  <h1 style="color:var(--${r.lulus?'good':'bad'})">${r.lulus?'Lolos passing grade!':'Belum lolos passing grade'}</h1>
- <p class="sub">${timeout?'Waktu habis, jawaban dikumpulkan otomatis. ':''}${r.lulus?'Ketiga subtes melewati ambang batas. Pertahankan!':`Yang perlu dikejar: ${short.map(s=>`${SUBN[s]} (kurang ${PG[s]-r.sc[s]} poin)`).join(', ')}.`}</p>
+ <p class="sub">${timeout?'Waktu habis, jawaban dikumpulkan otomatis. ':''}${jk===JK.umum?(r.lulus?'Ketiga subtes melewati ambang batas. Pertahankan!':`Yang perlu dikejar: ${short.map(s=>`${SUBN[s]} (kurang ${PG[s]-r.sc[s]} poin)`).join(', ')}.`):`Target: ${jk.n} (${jk.d}). ${r.lulus?'Syarat nilai terpenuhi. Pertahankan!':'Yang perlu dikejar: '+jk.gap(r).join(', ')+'.'}`}</p>
  <div class="totbox"><span>Total nilai</span><b class="tnum" id="tTot">0</b><small>/ 550</small></div>
  ${['twk','tiu','tkp'].map(bar).join('')}
+ <div class="jktab"><h3>Status per jenis kebutuhan</h3>${Object.entries(JK).map(([k,v])=>{const ok=v.ok(r);return `<div class="jkr ${ok?'ok':'no'} ${v===jk?'me':''}"><span class="jkd">${ok?I.check:'✕'}</span><span><b>${v.n}</b><small>${v.d}${ok?'':' · '+v.gap(r).join(', ')}</small></span></div>`}).join('')}<p class="foot-note">Sesuai Lampiran II KepmenPAN-RB 674/2026.</p></div>
  ${analysisTeaser()}
  <div class="cards"><div class="card" style="--c:var(--tiu)"><h3>WAKTU</h3><div class="tnum">${Math.floor(dur/60000)}:${pad(Math.floor(dur/1000)%60)}</div></div>
  <div class="card" style="--c:var(--accent-d)"><h3>XP</h3><div class="tnum">+${TO.gain}</div></div>
@@ -2748,12 +3039,13 @@ if(TO&&!TO.done&&Date.now()>=TO.end){finishTO()}
 /* ================= ANALISIS HASIL TRY OUT ================= */
 const TGT={twk:45,tiu:75,tkp:35};
 const METODE=[
- {id:'hafal',n:'Materi hafalan',sub:'twk',keys:['pancasila','uud','sejarah','sejarah2','bahasa'],how:'Pakai <b>ingat aktif</b>: baca satu topik 10 menit, tutup, lalu tulis ulang 5 poin terpenting dari ingatan. Ulangi besok, 3 hari lagi, dan seminggu lagi (<b>jeda berulang</b>). Membaca ulang saja tanpa mengingat jauh kurang efektif.'},
+ {id:'hafal',n:'Materi hafalan',sub:'twk',keys:['pancasila','uud','sejarah','sejarah2','bahasa','konsensus'],how:'Pakai <b>ingat aktif</b>: baca satu topik 10 menit, tutup, lalu tulis ulang 5 poin terpenting dari ingatan. Ulangi besok, 3 hari lagi, dan seminggu lagi (<b>jeda berulang</b>). Membaca ulang saja tanpa mengingat jauh kurang efektif.'},
  {id:'kasus',n:'Soal kasus TWK',sub:'twk',keys:['nasionalisme','integritas','belanegara','nkri','hots'],how:'Latih cara membaca kasus: garis bawahi masalah intinya, hubungkan ke sila, pasal, atau nilai, lalu cocokkan dengan pembahasan. Fokus pada <b>alasan opsi lain salah</b>, karena opsi pengecoh di soal kasus biasanya terdengar benar.'},
- {id:'verbal',n:'Verbal',sub:'tiu',keys:['sinant','kosakata','analogi'],how:'Kumpulkan 10 kata sulit per hari, pelajari imbuhan asing di tab Cara Cepat, dan ulangi kosakata kemarin sebelum menambah yang baru. Untuk analogi, biasakan membuat kalimat penghubung.'},
- {id:'logika',n:'Logika',sub:'tiu',keys:['silog','analitis'],how:'Selalu <b>gambar</b>: panah untuk silogisme, kotak atau tabel untuk analitis. Kerjakan tanpa timer sampai konsisten benar, baru tambahkan batas waktu.'},
+ {id:'literasi',n:'Literasi bacaan',sub:'twk',keys:['literasi'],how:'Latih <b>membaca aktif</b>: baca pertanyaan dulu, tandai kata kunci (angka, "namun", "karena"), lalu cari buktinya di teks. Setiap salah, tulis jenis soalnya (memahami, menggunakan, mengevaluasi, merefleksi) agar ketahuan pola kelemahanmu.'},
+ {id:'verbal',n:'Verbal',sub:'tiu',keys:['sinant','kosakata','analogi'],how:'Topik ini di luar kisi-kisi 2026, jadi jangan dijadikan prioritas. Kumpulkan 10 kata sulit per hari, pelajari imbuhan asing di tab Cara Cepat, dan ulangi kosakata kemarin sebelum menambah yang baru. Untuk analogi, biasakan membuat kalimat penghubung.'},
+ {id:'logika',n:'Logika',sub:'tiu',keys:['silog','analitis','induktif'],how:'Selalu <b>gambar</b>: panah untuk silogisme, kotak atau tabel untuk analitis. Untuk induktif, coret opsi bermakna mutlak (pasti, semua, satu-satunya) lalu cari yang paling didukung data. Kerjakan tanpa timer sampai konsisten benar, baru tambahkan batas waktu.'},
  {id:'numerik',n:'Numerik',sub:'tiu',keys:['deret1','deret2','deret3','hitung','kilat','xy','aritsos','cerita','tabel'],how:'Latihan singkat bertimer: 5 soal dengan target 60–75 detik per soal. Pelajari trik di tab Cara Cepat, dan tulis rumus yang sering lupa di kertas kecil untuk dibaca setiap pagi.'},
- {id:'figural',n:'Figural',sub:'tiu',keys:['fig1','fig2','fig3'],how:'Pakai daftar periksa 6 atribut (rotasi, cermin, jumlah, posisi, warna, gabungan) dan fokus pada satu elemen paling mencolok. Latih 10 soal singkat per hari agar mata terbiasa.'},
+ {id:'figural',n:'Figural',sub:'tiu',keys:['fig1','fig2','fig3','figodd'],how:'Pakai daftar periksa 6 atribut (rotasi, cermin, jumlah, posisi, warna, gabungan) dan fokus pada satu elemen paling mencolok. Latih 10 soal singkat per hari agar mata terbiasa.'},
  {id:'tkp',n:'TKP',sub:'tkp',keys:null,how:'Baca ulang ciri opsi bernilai 5, lalu setiap soal tanyakan: opsi mana yang <b>paling proaktif, menyelesaikan akar masalah, dan tetap sesuai aturan</b>? Bandingkan pilihanmu dengan pembahasan, terutama soal yang hanya dapat 3–4 poin.'}];
 const metodeOf=(sub,k)=>METODE.find(m=>m.sub===sub&&(!m.keys||m.keys.includes(k)))||METODE[0];
 function lessonKey(q){if(q._k)return q._k;const U=UNITS.find(u=>u.id===q._sub),L=U&&U.lessons.find(l=>l.title===q._lt);return L?L.k:'?'}
