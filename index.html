@@ -529,6 +529,7 @@ mark{background:color-mix(in srgb,var(--accent) 55%,transparent);color:inherit;b
 .jkd{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:var(--bad)}
 .jkr.ok .jkd{background:var(--good)}.jkd svg{width:14px;height:14px}
 .jktab .foot-note{margin:6px 0 0}
+.tosubs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tosub{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--cbg);color:var(--ink);font:inherit;cursor:pointer;text-align:left}.tosub b{color:var(--c);font-size:16px}.tosub small{color:var(--muted);font-size:12px}.tosub:hover{border-color:var(--c)}
 </style>
 </head><body>
 
@@ -3096,55 +3097,60 @@ const JK={umum:{n:'Kebutuhan umum',d:'TWK ≥ 65, TIU ≥ 80, TKP ≥ 166',ok:r=
  dis:{n:'Disabilitas & putra/putri Papua',d:'Total ≥ 286 dan TIU ≥ 60',ok:r=>r.tot>=286&&r.sc.tiu>=60,gap:r=>[r.tot<286?`total kurang ${286-r.tot}`:'',r.sc.tiu<60?`TIU kurang ${60-r.sc.tiu}`:''].filter(Boolean)}};
 const jkOf=t=>JK[(t&&t.jk)||'umum']||JK.umum;
 const TO_PLAN={
- twk:[['nasionalisme',3],['sejarah',1],['sejarah2',1],['integritas',5],['belanegara',4],['pancasila',3],['uud',3],['nkri',2],['konsensus',2],['bahasa',2],['literasi',3],['hots',1]],
- tiu:[['silog',4],['induktif',3],['analitis',3],['hitung',2],['kilat',1],['deret1',2],['deret2',2],['deret3',1],['xy',3],['cerita',2],['aritsos',1],['tabel',1],['fig1',4],['fig2',3],['fig3',3]],
+ twk:[['nasionalisme',3],['integritas',5],['belanegara',4],['pancasila',3],['uud',3],['nkri',2],['konsensus',2],['sejarah',1],['bahasa',1],['kalimat',1],['literasi',3],['hots',2]],
+ tiu:[['silog',4],['induktif',3],['analitis',3],['hitung',2],['akar',1],['deret1',2],['deret2',2],['deret3',1],['xy',2],['cukup',1],['cerita',2],['aritsos',1],['geostat',1],['tabel',1],['fig1',4],['fig2',3],['fig3',2]],
  tkp:[['pelayanan',8],['jejaring',7],['sosbud',7],['tik',7],['profesional',8],['antirad',8]]};
+/* TO per subtes: jumlah soal resmi, waktu proporsional 100 menit / 110 soal */
+const SUBT={twk:27,tiu:32,tkp:41};
+const TN=()=>TO&&TO.qs?TO.qs.length:TO_N;
 I.clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
 I.grid='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
 let TO=null,onCat=false;
 try{TO=JSON.parse(localStorage.getItem(TO_KEY)||'null')}catch(e){TO=null}
 function toSave(){try{TO?localStorage.setItem(TO_KEY,JSON.stringify(TO)):localStorage.removeItem(TO_KEY)}catch(e){}}
 function fmtT(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+pad(m):pad(m))+':'+pad(x)}
-function buildTO(){const qs=[];for(const sub of ['twk','tiu','tkp']){const U=UNITS.find(u=>u.id===sub);
- for(const [k,n] of TO_PLAN[sub]){const L=U.lessons.find(l=>l.k===k);for(const q of makeQs(L,n))qs.push(Object.assign({},q,{_sub:sub,_tkp:!!L.tkp,_lt:L.title,_k:L.k}))}}return qs}
+function buildTO(only){const qs=[];for(const sub of (only?[only]:['twk','tiu','tkp'])){const U=UNITS.find(u=>u.id===sub),part=[];
+ for(const [k,n] of TO_PLAN[sub]){const L=U.lessons.find(l=>l.k===k);for(const q of makeQs(L,n))part.push(Object.assign({},q,{_sub:sub,_tkp:!!L.tkp,_lt:L.title,_k:L.k}))}
+ qs.push(...shuffle(part))}return qs}
 function toCardHTML(){const H=S.toHist||[],best=H.reduce((m,h)=>Math.max(m,h.tot),0),last=H[0];
  if(TO&&!TO.done){const n=TO.ans.filter(a=>a!=null).length;
-  return `<button class="tocard live" id="toCard"><span class="qi">${I.clock}</span><span><b>Lanjutkan Try Out</b><small>${n}/${TO_N} terjawab · sisa waktu <span class="tnum" id="toLeft">${fmtT(TO.end-Date.now())}</span></small></span></button>`}
+  return `<button class="tocard live" id="toCard"><span class="qi">${I.clock}</span><span><b>Lanjutkan Try Out${TO.sub?' '+SUBN[TO.sub]:''}</b><small>${n}/${TN()} terjawab · sisa waktu <span class="tnum" id="toLeft">${fmtT(TO.end-Date.now())}</span></small></span></button>`}
  return `<button class="tocard" id="toCard"><span class="qi">${I.clock}</span><span><b>Try Out SKD</b><small>${TO_N} soal · ${TO_MIN} menit · format CAT${last?` · terakhir ${last.tot}, terbaik ${best}`:''}</small></span></button>${TO&&TO.done&&TO.res?'<button class="linkbtn" id="toLast">Lihat hasil dan pembahasan Try Out terakhir</button>':''}`}
 function bindTO(){const c=document.getElementById('toCard');c&&(c.onclick=startTO);const l=document.getElementById('toLast');l&&(l.onclick=showResult)}
 function startTO(){if(TO&&!TO.done){sfx.tap();return openCat()}
  mbox.innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">${kepo(60,'idle')}<h2>Try Out SKD</h2></div>
- <ul class="rules"><li><b>${TO_N} soal</b>: TWK 30, TIU 35, TKP 45, berurutan seperti tes CAT.</li><li>Waktu <b>${TO_MIN} menit</b>. Waktu tetap berjalan walaupun kamu keluar dari halaman ini.</li><li>Bebas pindah soal. Tandai <b>Ragu-ragu</b> untuk dicek ulang.</li><li>Nilai dan pembahasan baru muncul setelah selesai.</li><li>Nilai maksimal 550. Format dan ambang batas mengikuti KepmenPAN-RB 674/2026.</li></ul>
+ <ul class="rules"><li><b>${TO_N} soal</b>: TWK 30, TIU 35, TKP 45, berurutan seperti tes CAT. Topik di dalam tiap subtes diacak.</li><li>Waktu <b>${TO_MIN} menit</b>. Waktu tetap berjalan walaupun kamu keluar dari halaman ini.</li><li>Bebas pindah soal. Tandai <b>Ragu-ragu</b> untuk dicek ulang.</li><li>Nilai dan pembahasan baru muncul setelah selesai.</li><li>Nilai maksimal 550. Format dan ambang batas mengikuti KepmenPAN-RB 674/2026.</li></ul>
  <p class="jkl">Jenis kebutuhan yang kamu incar</p><div class="jkpick" role="radiogroup">${Object.entries(JK).map(([k,v])=>`<button role="radio" aria-checked="${(S.jk||'umum')===k}" class="jkb ${(S.jk||'umum')===k?'on':''}" data-k="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
- <div style="display:flex;flex-direction:column;gap:10px"><button class="btn" id="toGo" style="--b:var(--ink);--bd:var(--muted);color:var(--bg)">Mulai sekarang</button><button class="btn ghost" id="toNo">Nanti saja</button></div>`;
- modal.hidden=false;mbox.querySelectorAll('.jkb').forEach(b=>b.onclick=()=>{S.jk=b.dataset.k;save();sfx.tap();mbox.querySelectorAll('.jkb').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})});document.getElementById('toNo').onclick=()=>modal.hidden=true;document.getElementById('toGo').onclick=()=>{modal.hidden=true;beginTO()}}
-function beginTO(){scrReset();const qs=buildTO();TO={qs,ord:qs.map(()=>shuffle([0,1,2,3,4])),ans:qs.map(()=>null),flag:qs.map(()=>false),cur:0,start:Date.now(),end:Date.now()+TO_MIN*60000,done:false,jk:S.jk||'umum'};toSave();sfx.win();openCat()}
+ <div style="display:flex;flex-direction:column;gap:10px"><button class="btn" id="toGo" style="--b:var(--ink);--bd:var(--muted);color:var(--bg)">Mulai sekarang</button><button class="btn ghost" id="toNo">Nanti saja</button></div>
+ <p class="jkl" style="margin-top:18px">Atau Try Out per subtes</p><div class="tosubs">${['twk','tiu','tkp'].map(k=>`<button class="tosub" data-s="${k}" style="--c:var(--${k});--cbg:var(--${k}-bg)"><b>${SUBN[k]}</b><small>${TO_PLAN[k].reduce((a,[,n])=>a+n,0)} soal</small><small>${SUBT[k]} menit</small></button>`).join('')}</div>`;
+ modal.hidden=false;mbox.querySelectorAll('.jkb').forEach(b=>b.onclick=()=>{S.jk=b.dataset.k;save();sfx.tap();mbox.querySelectorAll('.jkb').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})});document.getElementById('toNo').onclick=()=>modal.hidden=true;document.getElementById('toGo').onclick=()=>{modal.hidden=true;beginTO()};mbox.querySelectorAll('.tosub').forEach(b=>b.onclick=()=>{modal.hidden=true;beginTO(b.dataset.s)})}
+function beginTO(sub){scrReset();const qs=buildTO(sub);TO={sub:sub||null,qs,ord:qs.map(()=>shuffle([0,1,2,3,4])),ans:qs.map(()=>null),flag:qs.map(()=>false),cur:0,start:Date.now(),end:Date.now()+(sub?SUBT[sub]:TO_MIN)*60000,done:false,jk:S.jk||'umum'};toSave();sfx.win();openCat()}
 function openCat(){if(!TO||TO.done)return home();if(Date.now()>=TO.end){onCat=true;return finishTO()}LS=null;onCat=true;renderCat()}
 function renderCat(){toFlush();TO._cur=TO.cur;TO._t0=Date.now();const i=TO.cur,q=TO.qs[i],ord=TO.ord[i],sel=TO.ans[i],n=TO.ans.filter(a=>a!=null).length,left=TO.end-Date.now();
  app.innerHTML=`<main class="lesson cat screen" style="--c:var(--${q._sub});--cbg:var(--${q._sub}-bg)">
- <div class="catbar"><button class="x" id="cx" aria-label="Keluar">${I.x}</button><div class="cat-t"><b>Try Out SKD</b><small class="tnum">${n}/${TO_N} terjawab</small></div><div class="timer tnum ${left<5*60000?'low':''}" id="tmr" aria-label="Sisa waktu">${fmtT(left)}</div></div>
- <div class="prog"><i style="width:${n/TO_N*100}%"></i></div>
- <div class="catmeta"><span class="chip">${SUBN[q._sub]}</span><span class="qno tnum">Soal ${i+1}<small> / ${TO_N}</small></span><button class="gridbtn" id="cg">${I.grid}Daftar soal</button></div>
+ <div class="catbar"><button class="x" id="cx" aria-label="Keluar">${I.x}</button><div class="cat-t"><b>Try Out SKD</b><small class="tnum">${n}/${TN()} terjawab</small></div><div class="timer tnum ${left<5*60000?'low':''}" id="tmr" aria-label="Sisa waktu">${fmtT(left)}</div></div>
+ <div class="prog"><i style="width:${n/TN()*100}%"></i></div>
+ <div class="catmeta"><span class="chip">${SUBN[q._sub]}</span><span class="qno tnum">Soal ${i+1}<small> / ${TN()}</small></span><button class="gridbtn" id="cg">${I.grid}Daftar soal</button></div>
  <div class="qbody">${q.ctx?`<div class="ctx"><b>Bacaan</b>${q.ctx}</div>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}
  <p class="qtext">${q.q}</p>
  <div class="opts ${q.html?'figopts':''}">${ord.map((k,m)=>`<button class="opt ${k===sel?'sel':''}" data-k="${k}" aria-label="Opsi ${'ABCDE'[m]}"><span class="k">${'ABCDE'[m]}</span><span>${q.html||q.rich?q.o[k]:esc(q.o[k])}</span></button>`).join('')}</div></div>
- ${q._sub==='tiu'?scrBtnHTML():''}<div class="foot catfoot"><button class="btn ghost" id="cp" ${i===0?'disabled':''}>Sebelumnya</button><button class="btn rg ${TO.flag[i]?'on':''}" id="cr">Ragu-ragu</button><button class="btn" id="cn">${i===TO_N-1?'Selesai':'Berikutnya'}</button></div><aside class="catside" id="catside">${catSideHTML()}</aside></main>`;
+ ${q._sub==='tiu'?scrBtnHTML():''}<div class="foot catfoot"><button class="btn ghost" id="cp" ${i===0?'disabled':''}>Sebelumnya</button><button class="btn rg ${TO.flag[i]?'on':''}" id="cr">Ragu-ragu</button><button class="btn" id="cn">${i===TN()-1?'Selesai':'Berikutnya'}</button></div><aside class="catside" id="catside">${catSideHTML()}</aside></main>`;
  window.scrollTo(0,0);if(q._sub==='tiu')scrAttach('T'+i);else scrClose(false);
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{TO.ans[i]=+b.dataset.k;toSave();sfx.tap();document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));
-  const m=TO.ans.filter(a=>a!=null).length;document.querySelector('.cat-t small').textContent=`${m}/${TO_N} terjawab`;document.querySelector('.cat .prog i').style.width=(m/TO_N*100)+'%';refreshCatSide()});
+  const m=TO.ans.filter(a=>a!=null).length;document.querySelector('.cat-t small').textContent=`${m}/${TN()} terjawab`;document.querySelector('.cat .prog i').style.width=(m/TN()*100)+'%';refreshCatSide()});
  document.getElementById('cp').onclick=()=>{if(TO.cur>0){TO.cur--;toSave();renderCat()}};
- document.getElementById('cn').onclick=()=>{if(TO.cur<TO_N-1){TO.cur++;toSave();renderCat()}else confirmFinish()};
+ document.getElementById('cn').onclick=()=>{if(TO.cur<TN()-1){TO.cur++;toSave();renderCat()}else confirmFinish()};
  document.getElementById('cr').onclick=e=>{TO.flag[i]=!TO.flag[i];toSave();e.currentTarget.classList.toggle('on',TO.flag[i]);sfx.tap();refreshCatSide()};
  document.getElementById('cg').onclick=gridModal;document.getElementById('cx').onclick=exitModal;bindCatSide()}
 function catSideHTML(){const n=TO.ans.filter(a=>a!=null).length,f=TO.flag.filter(Boolean).length;
- return `<h3>Daftar soal</h3><p class="cs-stat tnum">${n} terjawab · ${TO_N-n} belum · ${f} ragu</p>`+['twk','tiu','tkp'].map(sub=>{const idx=TO.qs.map((q,i)=>q._sub===sub?i:-1).filter(i=>i>=0);
+ return `<h3>Daftar soal</h3><p class="cs-stat tnum">${n} terjawab · ${TN()-n} belum · ${f} ragu</p>`+['twk','tiu','tkp'].map(sub=>{const idx=TO.qs.map((q,i)=>q._sub===sub?i:-1).filter(i=>i>=0);if(!idx.length)return '';
  return `<div class="gsec">${SUBN[sub]} <small>${idx[0]+1}–${idx[idx.length-1]+1}</small></div><div class="qgrid">${idx.map(i=>`<button class="qn tnum ${TO.ans[i]!=null?'ans':''} ${TO.flag[i]?'flag':''} ${i===TO.cur?'cur':''}" data-i="${i}">${i+1}</button>`).join('')}</div>`}).join('')+`<button class="btn good" id="csFin">Selesai ujian</button>`}
 function bindCatSide(){const el=document.getElementById('catside');if(!el)return;el.querySelectorAll('.qn').forEach(b=>b.onclick=()=>{TO.cur=+b.dataset.i;toSave();renderCat()});const f=document.getElementById('csFin');f&&(f.onclick=confirmFinish)}
 function refreshCatSide(){const el=document.getElementById('catside');if(el){el.innerHTML=catSideHTML();bindCatSide()}}
-function gridModal(){const sec=['twk','tiu','tkp'].map(sub=>{const idx=TO.qs.map((q,i)=>q._sub===sub?i:-1).filter(i=>i>=0);
+function gridModal(){const sec=['twk','tiu','tkp'].map(sub=>{const idx=TO.qs.map((q,i)=>q._sub===sub?i:-1).filter(i=>i>=0);if(!idx.length)return '';
   return `<h3 class="gsec">${SUBN[sub]} <small>soal ${idx[0]+1}–${idx[idx.length-1]+1}</small></h3><div class="qgrid">${idx.map(i=>`<button class="qn tnum ${TO.ans[i]!=null?'ans':''} ${TO.flag[i]?'flag':''} ${i===TO.cur?'cur':''}" data-i="${i}">${i+1}</button>`).join('')}</div>`}).join('');
  const n=TO.ans.filter(a=>a!=null).length;
- mbox.innerHTML=`<h2>Daftar soal</h2><p>${n} terjawab · ${TO_N-n} belum · ${TO.flag.filter(Boolean).length} ragu-ragu</p>
+ mbox.innerHTML=`<h2>Daftar soal</h2><p>${n} terjawab · ${TN()-n} belum · ${TO.flag.filter(Boolean).length} ragu-ragu</p>
  <div class="legend"><span><i style="background:var(--good)"></i>Terjawab</span><span><i style="background:var(--accent)"></i>Ragu-ragu</span><span><i style="border:2px solid var(--line)"></i>Belum</span></div>
  <div class="gscroll">${sec}</div><button class="btn good" id="gFin">Selesai ujian</button>`;
  modal.hidden=false;mbox.querySelectorAll('.qn').forEach(b=>b.onclick=()=>{TO.cur=+b.dataset.i;toSave();modal.hidden=true;renderCat()});
@@ -3159,12 +3165,12 @@ function exitModal(){mbox.innerHTML=`<h2>Keluar dari Try Out?</h2><p>Seperti tes
  modal.hidden=false;document.getElementById('eStay').onclick=()=>modal.hidden=true;document.getElementById('eOut').onclick=()=>{modal.hidden=true;toFlush();toSave();home()};document.getElementById('eEnd').onclick=()=>{modal.hidden=true;confirmFinish()}}
 function scoreTO(t){const sc={twk:0,tiu:0,tkp:0},ok={twk:0,tiu:0,tkp:0},nn={twk:0,tiu:0,tkp:0};
  t.qs.forEach((q,i)=>{const a=t.ans[i];nn[q._sub]++;if(a==null)return;if(q._tkp){sc.tkp+=q.p[a];if(q.p[a]===5)ok.tkp++}else if(a===q.a){sc[q._sub]+=5;ok[q._sub]++}});
- const tot=sc.twk+sc.tiu+sc.tkp,r={sc,ok,n:nn,tot};r.lulus=jkOf(t).ok(r);return r}
+ const tot=sc.twk+sc.tiu+sc.tkp,r={sc,ok,n:nn,tot};r.lulus=t.sub?r.sc[t.sub]>=PG[t.sub]:jkOf(t).ok(r);return r}
 function finishTO(){if(!TO||TO.done)return;toFlush();scrReset();TO.done=true;TO.fin=Math.min(Date.now(),TO.end);const r=scoreTO(TO);TO.res=r;
- const gain=20+Math.round(r.tot/25),before=todayXP();TO.gain=gain;S.xp+=gain;S.days[today()]=before+gain;TO.justMet=before<(S.goal||20)&&before+gain>=(S.goal||20);if(before+gain>=(S.goal||20))S.met[today()]=1;
- S.toHist=[{d:Date.now(),twk:r.sc.twk,tiu:r.sc.tiu,tkp:r.sc.tkp,tot:r.tot,lulus:r.lulus,dur:TO.fin-TO.start}].concat(S.toHist||[]).slice(0,20);stt().toCount=(stt().toCount||0)+1;if(r.lulus)stt().pgCount=(stt().pgCount||0)+1;save();toSave();achCheck();
+ const gain=(TO.sub?8:20)+Math.round(r.tot/25),before=todayXP();TO.gain=gain;S.xp+=gain;S.days[today()]=before+gain;TO.justMet=before<(S.goal||20)&&before+gain>=(S.goal||20);if(before+gain>=(S.goal||20))S.met[today()]=1;
+ if(TO.sub)S.toSubHist=[{d:Date.now(),sub:TO.sub,sc:r.sc[TO.sub],lulus:r.lulus,dur:TO.fin-TO.start}].concat(S.toSubHist||[]).slice(0,30);else{S.toHist=[{d:Date.now(),twk:r.sc.twk,tiu:r.sc.tiu,tkp:r.sc.tkp,tot:r.tot,lulus:r.lulus,dur:TO.fin-TO.start}].concat(S.toHist||[]).slice(0,20);stt().toCount=(stt().toCount||0)+1;if(r.lulus)stt().pgCount=(stt().pgCount||0)+1}save();toSave();achCheck();
  if(onCat)showResult();else{toast('Waktu Try Out habis. Nilai kamu sudah tersimpan.');if(document.getElementById('toCard'))home()}}
-function showResult(){if(!TO||!TO.res)return home();onCat=false;LS=null;const r=TO.res,dur=TO.fin-TO.start,timeout=TO.fin>=TO.end;
+function showResult(){if(!TO||!TO.res)return home();if(TO.sub)return showSubResult();onCat=false;LS=null;const r=TO.res,dur=TO.fin-TO.start,timeout=TO.fin>=TO.end;
  const short=['twk','tiu','tkp'].filter(s=>r.sc[s]<PG[s]),jk=jkOf(TO);
  const bar=s=>{const v=r.sc[s],pass=v>=PG[s];return `<div class="sbar ${pass?'pass':'fail'}" style="--c:var(--${s})"><div class="row"><b>${SUBN[s]}</b><span class="tnum"><b>${v}</b> / ${MAXS[s]}</span></div>
   <div class="track"><i data-w="${v/MAXS[s]*100}"></i><s style="left:${PG[s]/MAXS[s]*100}%" title="Ambang batas"></s></div>
@@ -3186,16 +3192,34 @@ function showResult(){if(!TO||!TO.res)return home();onCat=false;LS=null;const r=
  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.sbar .track i').forEach(e=>e.style.width=e.dataset.w+'%'),80));
  if(r.lulus){sfx.win();setTimeout(()=>confetti(200),300)}
  document.getElementById('tRev').onclick=()=>showReview('all');document.getElementById('tShare').onclick=()=>shareModal('to');document.getElementById('tAnal').onclick=showAnalysis;document.getElementById('tHome').onclick=home}
+function showSubResult(){onCat=false;LS=null;const r=TO.res,s=TO.sub,v=r.sc[s],pass=v>=PG[s],dur=TO.fin-TO.start,timeout=TO.fin>=TO.end,H=(S.toSubHist||[]).filter(h=>h.sub===s),best=Math.max(v,...H.map(h=>h.sc));
+ app.innerHTML=`<main class="res screen tores">${kepo(100,pass?'happy':'sad')}
+ <h1 style="color:var(--${pass?'good':'bad'})">${pass?'Lolos ambang '+SUBN[s]+'!':'Belum lolos ambang '+SUBN[s]}</h1>
+ <p class="sub">${timeout?'Waktu habis, jawaban dikumpulkan otomatis. ':''}${pass?'Pertahankan, lalu coba Try Out SKD lengkap.':`Kurang ${PG[s]-v} poin dari ambang umum ${PG[s]}.`}</p>
+ <div class="totbox"><span>Nilai ${SUBN[s]}</span><b class="tnum" id="tTot">0</b><small>/ ${MAXS[s]}</small></div>
+ <div class="sbar ${pass?'pass':'fail'}" style="--c:var(--${s})"><div class="row"><b>${SUBN[s]}</b><span class="tnum"><b>${v}</b> / ${MAXS[s]}</span></div>
+  <div class="track"><i data-w="${v/MAXS[s]*100}"></i><s style="left:${PG[s]/MAXS[s]*100}%" title="Ambang batas"></s></div>
+  <div class="row sm"><span>${s==='tkp'?`${r.ok.tkp} jawaban bernilai 5`:`${r.ok[s]} benar dari ${r.n[s]} soal`}</span><span>ambang umum ${PG[s]}</span></div></div>
+ ${analysisTeaser()}
+ <div class="cards"><div class="card" style="--c:var(--tiu)"><h3>WAKTU</h3><div class="tnum">${Math.floor(dur/60000)}:${pad(Math.floor(dur/1000)%60)}</div></div>
+ <div class="card" style="--c:var(--accent-d)"><h3>XP</h3><div class="tnum">+${TO.gain}</div></div>
+ <div class="card" style="--c:var(--good)"><h3>TERBAIK</h3><div class="tnum">${best}</div></div></div>
+ ${TO.justMet?'<div class="met-banner">Target harian tercapai!</div>':''}
+ <div class="actions"><button class="btn" id="tRev" style="--b:var(--ink);--bd:var(--muted);color:var(--bg)">Lihat pembahasan</button><button class="btn good" id="tAgain">Ulangi TO ${SUBN[s]}</button><button class="btn ghost" id="tHome">Kembali ke beranda</button></div></main>`;
+ window.scrollTo(0,0);countUp(document.getElementById('tTot'),v,1000);
+ requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.sbar .track i').forEach(e=>e.style.width=e.dataset.w+'%'),80));
+ if(pass){sfx.win();setTimeout(()=>confetti(140),300)}
+ document.getElementById('tRev').onclick=()=>showReview('all');document.getElementById('tAnal').onclick=showAnalysis;document.getElementById('tHome').onclick=home;document.getElementById('tAgain').onclick=()=>beginTO(s)}
 function showReview(f){onCat=false;const st=(q,i)=>{const a=TO.ans[i];if(a==null)return 'skip';if(q._tkp)return q.p[a]===5?'ok':'part';return a===q.a?'ok':'no'};
  const items=TO.qs.map((q,i)=>({q,i,s:st(q,i)})).filter(({q,i,s})=>f==='all'||(f==='wrong'&&s!=='ok')||(f==='flag'&&TO.flag[i])||f===q._sub);
- const F=[['all','Semua'],['wrong','Salah / kosong'],['flag','Ragu-ragu'],['twk','TWK'],['tiu','TIU'],['tkp','TKP']];
+ const F=[['all','Semua'],['wrong','Salah / kosong'],['flag','Ragu-ragu']].concat(TO.sub?[]:[['twk','TWK'],['tiu','TIU'],['tkp','TKP']]);
  const lab={ok:'Benar',no:'Salah',skip:'Tidak dijawab',part:'Belum maksimal'};
  const card=({q,i,s})=>{const a=TO.ans[i],best=q._tkp?q.p.indexOf(5):q.a,ord=TO.ord[i];
   return `<article class="rv" style="--c:var(--${q._sub})"><div class="meta"><span>No. ${i+1} · ${SUBN[q._sub]} · ${esc(q._lt)}</span><span class="pill ${s}">${lab[s]}${q._tkp&&a!=null?` · ${q.p[a]} poin`:''}</span></div>
   ${q.ctx?`<div class="ctx"><b>Bacaan</b>${q.ctx}</div>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}<p class="qtext">${q.q}</p>
   <div class="rvopts ${q.html?'figopts':''}">${ord.map((k,m)=>`<div class="rvopt ${k===best?'right':k===a?'wrong':''}"><span class="k">${'ABCDE'[m]}</span><span>${q.html||q.rich?q.o[k]:esc(q.o[k])}</span>${q._tkp?`<span class="pts tnum">${q.p[k]}</span>`:''}</div>`).join('')}</div>
   <div class="ex">${q.ex}</div></article>`};
- app.innerHTML=`<main class="screen"><div class="rvhead"><div style="display:flex;align-items:center;gap:10px"><button class="x" id="rvBack" aria-label="Kembali">${I.x}</button><h2 style="font-size:22px">Pembahasan Try Out</h2><span class="tnum" style="margin-left:auto;color:var(--muted);font-weight:700">${TO.res.tot}/550</span></div>
+ app.innerHTML=`<main class="screen"><div class="rvhead"><div style="display:flex;align-items:center;gap:10px"><button class="x" id="rvBack" aria-label="Kembali">${I.x}</button><h2 style="font-size:22px">Pembahasan Try Out</h2><span class="tnum" style="margin-left:auto;color:var(--muted);font-weight:700">${TO.sub?TO.res.sc[TO.sub]+'/'+MAXS[TO.sub]:TO.res.tot+'/550'}</span></div>
  <div class="chips">${F.map(([k,t])=>`<button class="fchip ${k===f?'on':''}" data-f="${k}">${t}</button>`).join('')}</div></div>
  ${items.length?items.map(card).join(''):'<p class="foot-note">Tidak ada soal di kategori ini.</p>'}
  <div class="actions" style="margin-top:8px"><button class="btn" id="rvRes">Kembali ke hasil</button></div></main>`;
