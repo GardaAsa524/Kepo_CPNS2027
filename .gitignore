@@ -1,0 +1,4 @@
+# never commit premium secrets
+*.csv
+skb_src/
+codes*.txt
