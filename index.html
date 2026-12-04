@@ -758,6 +758,7 @@ const CTX_NILAI='Enam peserta tes, yaitu A, B, C, D, E, dan F, mendapat nilai ya
 const PARA_DIGI='Digitalisasi layanan publik membuat warga tidak perlu lagi antre berjam-jam di kantor pemerintahan. Pengurusan dokumen seperti KTP dan akta kelahiran kini bisa diajukan secara daring. Selain menghemat waktu, digitalisasi juga mengurangi peluang pungutan liar karena interaksi tatap muka berkurang. Meski demikian, pemerintah masih perlu memperluas akses internet di daerah terpencil agar manfaat ini dirasakan merata.';
 const PARA_SAMPAH='Sampah plastik menjadi masalah serius di banyak kota pesisir. Setiap musim hujan, saluran air tersumbat dan banjir datang lebih cepat. Nelayan pun mengeluh karena jaring mereka lebih sering menjaring plastik daripada ikan. Karena itu, sejumlah pemerintah daerah mulai membatasi kantong plastik sekali pakai dan menggandeng bank sampah untuk mengelola sampah warga.';
 
+const CK_O=['Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup','Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup','Kedua pernyataan bersama-sama cukup, tetapi masing-masing saja tidak cukup','Pernyataan (1) saja cukup dan (2) saja juga cukup','Kedua pernyataan bersama-sama pun tidak cukup'];
 const P={
  pancasila:[
   {q:'Rumusan Pancasila yang sah dan resmi tercantum di dalam ...',o:['Piagam Jakarta','Pidato Ir. Soekarno 1 Juni 1945','Pembukaan UUD 1945 alinea keempat','Batang tubuh UUD 1945 Pasal 1','Dekrit Presiden 5 Juli 1959'],a:2,ex:'Pancasila resmi ada di <b>Pembukaan UUD 1945 alinea ke-4</b>, disahkan PPKI 18 Agustus 1945. Piagam Jakarta masih rancangan.'},
@@ -887,6 +888,46 @@ const P={
   {q:'Jika Dina rajin belajar, ia lulus ujian. Jika Dina tidak rajin belajar, ia dimarahi ibu. Ternyata Dina tidak lulus ujian. Kesimpulannya ...',o:['Dina rajin belajar','Dina lulus ujian','Dina dimarahi ibu','Dina tidak dimarahi ibu','Dina mungkin rajin belajar'],a:2,ex:'Tidak lulus → berarti <b>tidak rajin</b> (modus tollens). Tidak rajin → <b>dimarahi ibu</b> (modus ponens). Dua langkah, tetap pasti.'},
   {q:'Semua dokter adalah lulusan perguruan tinggi. Sebagian dokter gemar menulis. Kesimpulan yang tepat adalah ...',o:['Semua lulusan perguruan tinggi gemar menulis','Sebagian lulusan perguruan tinggi gemar menulis','Semua yang gemar menulis adalah dokter','Sebagian dokter bukan lulusan perguruan tinggi','Tidak dapat disimpulkan'],a:1,ex:'Dokter yang gemar menulis pasti lulusan perguruan tinggi. Jadi <b>sebagian lulusan perguruan tinggi gemar menulis</b>.'}
  ],
+ cukup:[
+  {q:'Berapakah nilai x?<br>(1) 3x + 5 = 20<br>(2) x² = 25',o:CK_O,a:0,ex:'(1): 3x = 15, jadi x = 5 (pasti). (2): x bisa 5 atau −5, belum pasti.'},
+  {q:'Berapa umur Budi sekarang?<br>(1) Umur Budi dua kali umur Ani.<br>(2) Jumlah umur Budi dan Ani 36 tahun.',o:CK_O,a:2,ex:'Sendiri-sendiri, tiap pernyataan punya dua yang tidak diketahui. Digabung: B = 2A dan B + A = 36, jadi A = 12 dan <b>B = 24</b>.'},
+  {q:'n adalah bilangan bulat. Apakah n bilangan genap?<br>(1) n habis dibagi 4.<br>(2) n + 1 adalah bilangan ganjil.',o:CK_O,a:3,ex:'(1): kelipatan 4 pasti genap. (2): jika n + 1 ganjil, n pasti genap. Masing-masing sudah menjawab <b>ya</b>.'},
+  {q:'Berapa luas persegi panjang ABCD?<br>(1) Kelilingnya 30 cm.<br>(2) Panjangnya dua kali lebarnya.',o:CK_O,a:2,ex:'Digabung: 2(p + l) = 30 dan p = 2l, jadi l = 5, p = 10, luas = <b>50 cm²</b>. Sendiri-sendiri, ukurannya belum tertentu.'},
+  {q:'Berapa luas sebuah lingkaran?<br>(1) Diameternya 14 cm.<br>(2) Kelilingnya 44 cm.',o:CK_O,a:3,ex:'(1): r = 7. (2): 2πr = 44, jadi r = 7. Jari-jari dapat dicari dari masing-masing pernyataan, jadi luas (154 cm²) bisa dihitung.'},
+  {q:'Berapa harga satu buku?<br>(1) Harga 3 buku dan 2 pensil Rp27.000.<br>(2) Harga satu pensil Rp4.500.',o:CK_O,a:2,ex:'Digabung: 3b + 9.000 = 27.000, jadi b = <b>Rp6.000</b>. (1) saja masih dua variabel; (2) tidak menyebut buku.'},
+  {q:'Apakah x > y?<br>(1) x = 2y<br>(2) y > 0',o:CK_O,a:2,ex:'(1) saja: jika y = −3, x = −6 < y; jika y = 3, x = 6 > y. Belum pasti. Ditambah (2): y positif, maka 2y > y, jawabannya <b>ya</b>.'},
+  {q:'Berapa nilai rata-rata ujian 5 siswa?<br>(1) Jumlah nilai kelima siswa 400.<br>(2) Nilai tertinggi di antara mereka 95.',o:CK_O,a:0,ex:'Rata-rata = jumlah ÷ banyak data = 400 ÷ 5 = <b>80</b>. Nilai tertinggi tidak membantu.'},
+  {q:'Berapa banyak pegawai pria di kantor X?<br>(1) Jumlah seluruh pegawai 120 orang.<br>(2) 40% pegawai adalah wanita.',o:CK_O,a:2,ex:'Digabung: pria = 60% × 120 = <b>72 orang</b>. Masing-masing saja tidak cukup.'},
+  {q:'Berapa kecepatan rata-rata mobil itu?<br>(1) Mobil menempuh jarak 180 km.<br>(2) Mobil berangkat pukul 07.00 dan tiba pukul 10.00.',o:CK_O,a:2,ex:'v = jarak ÷ waktu. Butuh jarak (1) dan waktu 3 jam (2): 180 ÷ 3 = <b>60 km/jam</b>.'},
+  {q:'Berapakah nilai p?<br>(1) p + q = 10<br>(2) p − q = 4',o:CK_O,a:2,ex:'Dua persamaan, dua variabel. Dijumlah: 2p = 14, jadi <b>p = 7</b>.'},
+  {q:'Berapakah nilai p?<br>(1) 2p + 2q = 10<br>(2) p + q = 5',o:CK_O,a:4,ex:'Jebakan! (1) dibagi 2 menjadi p + q = 5, persis sama dengan (2). Hanya ada <b>satu persamaan</b> untuk dua variabel, jadi p tidak dapat ditentukan.'},
+  {q:'Apakah segitiga ABC siku-siku?<br>(1) Panjang sisinya 6 cm, 8 cm, dan 10 cm.<br>(2) Besar ∠A = 50° dan ∠B = 40°.',o:CK_O,a:3,ex:'(1): 6² + 8² = 100 = 10², berlaku Pythagoras. (2): ∠C = 180° − 90° = 90°. Masing-masing menjawab <b>ya</b>.'},
+  {q:'Berapa harga jual sebuah baju?<br>(1) Harga belinya Rp80.000.<br>(2) Pedagang mendapat untung 25% dari harga beli.',o:CK_O,a:2,ex:'Digabung: jual = 80.000 + 25% × 80.000 = <b>Rp100.000</b>.'},
+  {q:'Berapa jumlah siswa kelas A?<br>(1) Perbandingan siswa laki-laki dan perempuan 3 : 2.<br>(2) Banyak siswa perempuan 14 orang.',o:CK_O,a:2,ex:'Digabung: 2 bagian = 14, jadi 1 bagian = 7 dan total 5 bagian = <b>35 siswa</b>.'},
+  {q:'Berapakah nilai x?<br>(1) x adalah bilangan prima.<br>(2) 20 < x < 25',o:CK_O,a:2,ex:'Bilangan prima antara 20 dan 25 hanya <b>23</b>. Masing-masing saja punya banyak kemungkinan.'},
+  {q:'Berapakah nilai x?<br>(1) x adalah bilangan prima genap.<br>(2) x² = 4',o:CK_O,a:0,ex:'(1): satu-satunya prima genap adalah 2. (2): x bisa 2 atau −2.'},
+  {q:'Berapa volume sebuah kubus?<br>(1) Luas satu sisinya 36 cm².<br>(2) Panjang diagonal sisinya 6√2 cm.',o:CK_O,a:3,ex:'(1): s = 6. (2): s√2 = 6√2, jadi s = 6. Masing-masing memberi rusuk, volume = 216 cm³.'},
+  {q:'Di antara A, B, dan C, siapa yang paling tinggi?<br>(1) A lebih tinggi daripada B.<br>(2) C lebih pendek daripada B.',o:CK_O,a:2,ex:'Digabung: A > B > C, jadi <b>A</b> paling tinggi.'},
+  {q:'Di antara A, B, dan C, siapa yang paling tinggi?<br>(1) A lebih tinggi daripada B.<br>(2) C lebih tinggi daripada B.',o:CK_O,a:4,ex:'B paling pendek, tetapi A dan C <b>tidak pernah dibandingkan</b>. Yang tertinggi bisa A atau C.'},
+  {q:'Berapa umur Rina sekarang?<br>(1) Lima tahun lalu, umur Rina setengah dari umurnya 15 tahun yang akan datang.<br>(2) Rina 3 tahun lebih tua daripada Sinta.',o:CK_O,a:0,ex:'(1): r − 5 = (r + 15) ÷ 2 → 2r − 10 = r + 15 → <b>r = 25</b>. (2) memunculkan variabel baru.'},
+  {q:'Berapa sisa uang Andi?<br>(1) Uang Andi mula-mula Rp100.000.<br>(2) Andi membelanjakan 3/5 uangnya.',o:CK_O,a:2,ex:'Digabung: sisa = 2/5 × 100.000 = <b>Rp40.000</b>.'},
+  {q:'Berapa liter air di dalam bak sekarang?<br>(1) Kapasitas bak 200 liter.<br>(2) Bak terisi 3/4 bagian.',o:CK_O,a:2,ex:'Digabung: 3/4 × 200 = <b>150 liter</b>.'},
+  {q:'k adalah bilangan bulat. Apakah k habis dibagi 6?<br>(1) k habis dibagi 3.<br>(2) k habis dibagi 2.',o:CK_O,a:2,ex:'Habis dibagi 2 dan 3 berarti habis dibagi KPK(2, 3) = 6. Sendiri-sendiri belum pasti (contoh: 9 atau 4).'},
+  {q:'k adalah bilangan bulat. Apakah k habis dibagi 12?<br>(1) k habis dibagi 4.<br>(2) k habis dibagi 6.',o:CK_O,a:2,ex:'Digabung: k habis dibagi KPK(4, 6) = <b>12</b>, jawabannya ya. Sendiri: 8 (dibagi 4) atau 18 (dibagi 6) tidak habis dibagi 12.'},
+  {q:'k adalah bilangan bulat. Apakah k habis dibagi 24?<br>(1) k habis dibagi 4.<br>(2) k habis dibagi 6.',o:CK_O,a:4,ex:'Digabung hanya menjamin kelipatan KPK(4, 6) = 12. k = 12 → tidak, k = 24 → ya. <b>Belum pasti</b>.'},
+  {q:'Berapakah nilai a?<br>(1) a² − 9 = 0<br>(2) a > 0',o:CK_O,a:2,ex:'(1): a = 3 atau −3. Ditambah (2): <b>a = 3</b>.'},
+  {q:'Berapa hari pekerjaan selesai jika A dan B bekerja bersama?<br>(1) A sendirian menyelesaikannya dalam 6 hari.<br>(2) B sendirian menyelesaikannya dalam 12 hari.',o:CK_O,a:2,ex:'Digabung: 1/6 + 1/12 = 3/12 = 1/4, jadi <b>4 hari</b>.'},
+  {q:'Berapa persen kenaikan harga beras?<br>(1) Harga lama Rp12.000 per kg.<br>(2) Harga baru Rp13.200 per kg.',o:CK_O,a:2,ex:'Kenaikan = 1.200 ÷ 12.000 × 100% = <b>10%</b>. Butuh keduanya.'},
+  {q:'Berapa jarak rumah Dika ke kantor?<br>(1) Dengan sepeda berkecepatan 15 km/jam, Dika tiba dalam 40 menit.<br>(2) Dengan berjalan kaki, Dika tiba dalam 2 jam.',o:CK_O,a:0,ex:'(1): 15 × 40/60 = <b>10 km</b>. (2): kecepatan berjalan tidak diketahui.'},
+  {q:'Berapakah nilai x + y?<br>(1) 2x + 2y = 18<br>(2) x = 4',o:CK_O,a:0,ex:'Yang ditanya <b>x + y</b>, bukan x dan y masing-masing. (1): x + y = 9. (2) tidak memberi y.'},
+  {q:'Berapa banyak kelereng merah di dalam kotak?<br>(1) Jumlah kelereng di kotak lebih dari 25 butir.<br>(2) Kotak hanya berisi kelereng merah dan biru; 12 kelereng biru merupakan 40% dari seluruh kelereng.',o:CK_O,a:1,ex:'(2): total = 12 ÷ 0,4 = 30, merah = <b>18</b>. (1) hanya batas bawah.'},
+  {q:'Berapa gaji pokok Pak Dedi per bulan?<br>(1) Gaji pokok Pak Dedi lebih besar daripada gaji pokok Pak Eko.<br>(2) Tunjangan Pak Dedi Rp1.500.000, yaitu 30% dari gaji pokoknya.',o:CK_O,a:1,ex:'(2): gaji pokok = 1.500.000 ÷ 0,3 = <b>Rp5.000.000</b>. (1) hanya perbandingan.'},
+  {q:'Berapakah nilai m?<br>(1) m > 3<br>(2) 4m − 7 = 13',o:CK_O,a:1,ex:'(2): 4m = 20, <b>m = 5</b>. (1) hanya batas.'},
+  {q:'Berapa luas segitiga siku-siku PQR?<br>(1) Panjang sisi miringnya 13 cm.<br>(2) Kedua sisi siku-sikunya 5 cm dan 12 cm.',o:CK_O,a:1,ex:'(2): luas = ½ × 5 × 12 = <b>30 cm²</b>. (1): banyak pasangan sisi siku-siku dengan sisi miring 13.'},
+  {q:'Pada hari apa Sari lahir?<br>(1) Sari lahir pada tanggal 17 Agustus.<br>(2) Adik Sari lahir pada hari Senin.',o:CK_O,a:4,ex:'Tanpa tahun lahir, hari tidak bisa ditentukan; info adik tidak berhubungan.'},
+  {q:'Berapakah nilai 3x + 3y?<br>(1) x + y = 7<br>(2) x − y = 1',o:CK_O,a:0,ex:'Ingat: cukup data artinya pertanyaan <b>terjawab pasti</b>. (1): 3(x + y) = 21. (2) saja tidak cukup.'},
+  {q:'Berapa banyak peserta yang lulus tes?<br>(1) Peserta yang tidak lulus 45 orang.<br>(2) Persentase kelulusan 70%.',o:CK_O,a:2,ex:'Digabung: 30% = 45 orang, total 150, lulus = <b>105 orang</b>.'},
+  {q:'Apakah bilangan bulat positif w adalah bilangan ganjil?<br>(1) w² adalah bilangan ganjil.<br>(2) 3w adalah bilangan ganjil.',o:CK_O,a:3,ex:'Kuadrat ganjil hanya dari bilangan ganjil; 3w ganjil hanya jika w ganjil. Masing-masing menjawab <b>ya</b>.'}],
  analitis:[
   {ctx:CTX_ANTRE,q:'Siapa yang berdiri paling depan?',o:['P','Q','R','S','T'],a:4,ex:'S di posisi 5. T–P–R berurutan, Q bukan posisi 1, R bukan posisi 4. Susunannya <b>T – P – R – Q – S</b>.'},
   {ctx:CTX_ANTRE,q:'Siapa yang berdiri tepat di depan S?',o:['P','Q','R','T','Tidak dapat ditentukan'],a:1,ex:'Susunan <b>T – P – R – Q – S</b>, jadi tepat di depan S adalah <b>Q</b>.'},
@@ -1692,6 +1733,7 @@ const UNITS=[
   {k:'kosakata',lv:1,extra:1,title:'Kosakata Kilat',sub:'Pemanasan · di luar kisi-kisi 2026',gen:()=>G.vocab()},
   {k:'induktif',lv:2,baru:1,title:'Penalaran Induktif',sub:'Generalisasi, penjelasan, prediksi',pool:'induktif'},
   {k:'xy',lv:2,title:'Hubungan X dan Y',sub:'Perbandingan kuantitatif',gen:()=>G.xy(2)},
+  {k:'cukup',lv:2,baru:1,title:'Kecukupan Data',sub:'Cukup atau tidak cukup?',pool:'cukup'},
   {k:'kilat',lv:2,extra:1,title:'Hitung Kilat',sub:'Trik ×25, ×11, kuadrat, digit',gen:()=>G.kilat()},
   {k:'aritsos',lv:2,title:'Aritmetika Sosial',sub:'Diskon, untung, perbandingan',gen:G.aritsos},
   {k:'deret2',lv:2,title:'Deret Lanjut',sub:'Bertingkat & 2 larik',gen:()=>G.deret(2)},
@@ -2338,6 +2380,28 @@ MATERI.tiu=[
 <li>Persen: "a% dari b" = "b% dari a". 20% dari 75 = 75% dari 20.</li>
 <li>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>, jadi selalu lebih besar dari a<sup>2</sup> + b<sup>2</sup> untuk a, b positif.</li></ul>
 <div class="awas"><b>Awas jebakan</b>Persamaan kuadrat punya dua akar. x<sup>2</sup> = 25 berarti x = 5 <b>atau</b> −5. Kalau y = 5, hubungannya <b>tidak dapat ditentukan</b>, kecuali soal memberi syarat x &gt; 0. Sementara √25 selalu 5.</div>`},
+{id:'cukup',t:'Kecukupan Data',lesson:'cukup',kisi:'Menilai apakah data dari dua pernyataan sudah cukup untuk menjawab pertanyaan, tanpa harus menghitung jawabannya sampai selesai.',body:`
+<h4>Intinya</h4>
+<p>Soal memberi <b>satu pertanyaan</b> dan <b>dua pernyataan</b>. Tugasmu bukan mencari jawabannya, tetapi menilai apakah pernyataan itu <b>cukup</b> untuk mendapat satu jawaban yang pasti.</p>
+<div class="tw"><table><tr><th>Pilihan</th><th>Artinya</th></tr>
+<tr><td>(1) saja cukup</td><td>(1) menjawab pasti, (2) tidak</td></tr>
+<tr><td>(2) saja cukup</td><td>(2) menjawab pasti, (1) tidak</td></tr>
+<tr><td>Bersama cukup</td><td>Sendiri-sendiri gagal, digabung berhasil</td></tr>
+<tr><td>Masing-masing cukup</td><td>(1) sendiri bisa, (2) sendiri juga bisa</td></tr>
+<tr><td>Tidak cukup</td><td>Digabung pun belum pasti</td></tr></table></div>
+<h4>Langkah menjawab</h4>
+<ol><li>Pahami dulu <b>apa yang ditanya</b>: satu nilai (berapa?) atau ya/tidak (apakah?).</li>
+<li>Uji pernyataan (1) <b>sendirian</b>. Lupakan isi (2).</li>
+<li>Uji pernyataan (2) <b>sendirian</b>. Lupakan isi (1).</li>
+<li>Hanya jika keduanya gagal, uji <b>gabungan</b> (1) + (2).</li></ol>
+<h4>Jebakan yang sering muncul</h4>
+<ul><li><b>Kuadrat</b>: x² = 25 memberi x = 5 atau −5, jadi belum pasti, kecuali ada syarat x &gt; 0.</li>
+<li><b>Persamaan kembar</b>: 2p + 2q = 10 dan p + q = 5 sebenarnya satu persamaan, jadi tidak cukup.</li>
+<li><b>Yang ditanya gabungan</b>: jika ditanya x + y, cukup tahu x + y = 9 tanpa tahu x dan y masing-masing.</li>
+<li><b>Tanda bilangan</b>: x = 2y tidak menjamin x &gt; y, karena y bisa negatif.</li>
+<li><b>Pertanyaan ya/tidak</b>: jawaban "tidak" yang pasti juga dihitung <b>cukup</b>.</li></ul>
+<h4>Tips cepat</h4>
+<p>Untuk dua variabel, biasanya perlu <b>dua persamaan yang berbeda</b>. Untuk persen atau perbandingan, perlu satu angka nyata sebagai patokan. Jangan buang waktu menghitung hasil akhir. Cukup pastikan hasilnya <b>tunggal</b>.</p>`},
 {id:'perbandingan',t:'Perbandingan Senilai, Berbalik & Skala',lesson:'aritsos',kisi:'Menyelesaikan soal perbandingan senilai, berbalik nilai, perbandingan umur/jumlah, dan skala peta.',body:`
 <h4>Senilai vs berbalik nilai</h4>
 <div class="tw"><table><tr><th>Jenis</th><th>Ciri</th><th>Cara</th></tr>
