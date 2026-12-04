@@ -35,6 +35,16 @@ const css=document.createElement('style');css.textContent=`
 .kuota{color:var(--tkp-d);font-weight:800}
 .skbinst{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}.skbinst .ih{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.skbinst .ih span{flex:none;font-size:12.5px;font-weight:800;color:var(--muted)}
 .skbinst .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pchip{font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:10px;background:var(--tkp-bg);color:var(--tkp-d)}.pchip small{opacity:.75;font-weight:700}.skbinst .none{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
+.mcard.skbread{border-color:var(--accent);box-shadow:0 5px 0 var(--accent-d)}.mcard.skbread .qi{background:color-mix(in srgb,var(--accent) 22%,var(--surface));color:var(--accent-d)}
+.reading .rh{font-size:17px;margin:18px 0 8px}.rnote{color:var(--muted);font-size:12px;margin:4px 0 0}
+.jinfo{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}.jinfo .jh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.jinfo .jh span{flex:none;font-size:12.5px;font-weight:800;color:var(--tkp-d)}
+.jinfo p{font-size:13.5px;line-height:1.5;margin:6px 0;color:var(--ink)}.jmeta{display:flex;flex-wrap:wrap;gap:6px}.jmeta span{font-size:12px;font-weight:700;background:var(--tkp-bg);color:var(--tkp-d);border-radius:8px;padding:4px 8px}
+.rtoc{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}.rtoc a{color:var(--tkp-d);font-weight:700;font-size:14px;text-decoration:none;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rsec{border-top:2px solid var(--line);padding-top:14px;margin-top:16px;scroll-margin-top:12px}.rsec h2{font-size:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.rn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--tkp);color:#fff;font-size:15px;flex:none}
+.rsum{font-size:15px;line-height:1.65}
+.rsec details{margin-top:12px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}.rsec summary{cursor:pointer;padding:12px 14px;font-weight:800;color:var(--tkp-d)}
+.kcards{margin:0;padding:0 14px 6px 34px}.kcards li{margin:0 0 14px;font-size:14px;line-height:1.5}.kq{margin:0 0 4px;font-weight:600}.kq mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:4px;padding:0 3px;font-weight:800}.kans{display:block;margin-top:4px}.kex{color:var(--muted);font-size:13.5px}
+.ract{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.ract .pbtn{flex:1 1 150px}.pbtn.go{background:var(--tkp);border-color:var(--tkp-d);box-shadow:0 4px 0 var(--tkp-d);color:#fff}
 .skbt{border-collapse:collapse;font-size:14px;width:100%}.skbt th,.skbt td{border:1px solid var(--line);padding:5px 8px;text-align:center}.skbt th{background:var(--tkp-bg)}
 `;document.head.appendChild(css);
 
@@ -85,7 +95,7 @@ function payModal(){
  mbox.classList.add('pay');
  mbox.innerHTML=`<div style="display:flex;gap:12px;align-items:center">${kepo(56,'happy')}<div><h2>Premium SKB</h2><small style="color:var(--muted);font-weight:700">Semua paket formasi, satu kode</small></div></div>
  <div class="price">${PRICE} <small style="font-size:14px;color:var(--muted)">sekali bayar</small></div>
- <ul><li><b>Kemenhut</b>: Polisi Kehutanan, Manggala Agni, Pengendali Ekosistem Hutan, Perawat Satwa Liar, Penyuluh Kehutanan</li><li><b>KKP</b>: perikanan tangkap, akuakultur, mutu hasil perikanan, pesisir & konservasi laut</li><li><b>Lainnya</b>: Statistisi (BPS), Pemasyarakatan & Imigrasi, Analis Perkara (MA), Jaksa, Analis Hukum & Perancang Peraturan (Kemenkum), Analis HAM, Auditor (BPKP/BPK), Bea Cukai, Nakes, Dosen, Formasi Umum</li><li>Pembahasan lengkap + soal hitung yang selalu baru</li><li>Peta formasi dari SSCASN 2026 per instansi</li></ul>
+ <ul><li><b>Kemenhut</b>: Polisi Kehutanan, Manggala Agni, Pengendali Ekosistem Hutan, Perawat Satwa Liar, Penyuluh Kehutanan</li><li><b>KKP</b>: perikanan tangkap, akuakultur, mutu hasil perikanan, pesisir & konservasi laut</li><li><b>Lainnya</b>: Statistisi (BPS), Pemasyarakatan & Imigrasi, Analis Perkara (MA), Jaksa, Analis Hukum & Perancang Peraturan (Kemenkum), Analis HAM, Auditor (BPKP/BPK), Bea Cukai, Nakes, Dosen, Formasi Umum</li><li><b>Materi bacaan SKB</b>: ringkasan tiap materi, kartu konsep kunci, dan gambaran jabatan (tugas, kualifikasi, penghasilan) dari SSCASN</li><li>Pembahasan lengkap + soal hitung yang selalu baru</li><li>Peta formasi dari SSCASN 2026 per instansi</li></ul>
  <ol class="steps"><li>Scan QRIS di bawah dengan GoPay, OVO, DANA, ShopeePay atau m-banking, bayar <b>${PRICE}</b>.</li>
  <li>Kirim bukti bayar ke WhatsApp <b>${WA_SHOW}</b>.</li><li>Admin membalas dengan <b>kode akses</b>. Masukkan di bawah.</li></ol>
  <img class="qris" src="assets/qris.jpg" alt="QRIS GoPay Merchant Garda Asa Muhammad, Digital & Kreatif" loading="lazy">
@@ -138,12 +148,41 @@ function skbScreen(fid){onCat=false;scrReset&&scrReset();
  const nQ=F.lessons.reduce((s,L)=>s+L.qs.length,0);
  app.innerHTML=`<main class="screen"><div class="skbhead"><button class="back" id="sBack" aria-label="Kembali">${BACK}</button><div><h1>SKB ${esc(F.name)}</h1><small>${esc(F.inst)} · Premium</small></div></div>
  <div class="skbhero">${kepo(44,'happy')} <b>Kompetensi teknis</b> untuk formasi ${esc(F.name)}. ${nQ}+ soal dengan pembahasan, ${F.lessons.some(L=>L.gen)?'plus soal hitung yang selalu baru. ':''}Tiap sesi 10 soal acak.</div>
+ <button class="mcard skbread" id="sRead"><span class="qi">${I.book||'📖'}</span><span><b>Materi Bacaan SKB <em class="pbadge on">BARU</em></b><small>Gambaran jabatan dari SSCASN, ringkasan ${F.lessons.length} materi, dan kartu konsep kunci</small></span></button>
  ${F.lessons.map((L,i)=>`<button class="mcard skbl" data-k="${L.k}"><span class="qi">${i+1}</span><span><b>${esc(L.title)}</b><small>${esc(L.sub)} · ${L.qs.length}${L.gen?'+':''} soal${L.hard?' · HOTS':''}</small></span>${PS.done[F.id+'-'+L.k]?`<span class="dn">×${PS.done[F.id+'-'+L.k]}</span>`:''}</button>`).join('')}
  <button class="mcard skbl" data-k="__to"><span class="qi">${I.trophy||'★'}</span><span><b>Try Out Mini SKB</b><small>${Math.min(20,nQ)} soal campuran semua materi formasi ini</small></span>${PS.done[F.id+'-__to']?`<span class="dn">×${PS.done[F.id+'-__to']}</span>`:''}</button>
  <p style="color:var(--muted);font-size:13px;text-align:center;margin:14px 0 4px">Kode aktif: <b>${esc(PS.code)}</b></p></main>`;
  document.getElementById('sBack').onclick=()=>{sfx.tap();skbHome()};
  app.querySelectorAll('.skbl').forEach(b=>b.onclick=()=>startSkb(F.id,b.dataset.k));
+ document.getElementById('sRead').onclick=()=>{sfx.tap();skbRead(F.id)};
  scrollTo(0,0)}
+
+/* ---------- reading material ---------- */
+const rp=n=>n?'Rp'+Math.round(n).toLocaleString('id-ID'):'-';
+function qCard(q){const ans=q.o[q.a];const parts=ans.split(/;\s*/);let t=q.q,c=(t.match(/\.\.\./g)||[]).length;
+ if(c&&c===parts.length&&c>1){parts.forEach(pt=>{t=t.replace('...',`<mark>${pt}</mark>`)})}
+ else if(c===1&&!q.ctx){t=t.replace('...',`<mark>${ans}</mark>`)}
+ else t=`${t}<br><span class="kans">Jawaban: <mark>${ans}</mark></span>`;
+ return `<li><p class="kq">${t}</p><div class="kex">${q.ex}</div></li>`}
+function skbRead(fid,open){onCat=false;scrReset&&scrReset();
+ const F=BANK.formasi.find(f=>f.id===fid);PS.read=PS.read||{};
+ const info=(F.info||[]).map(j=>`<div class="jinfo"><div class="jh"><b>${esc(j.j)}</b><span>${fnum(j.n)} formasi</span></div>
+  ${j.d?`<p>${esc(j.d)}${j.d.length>=420?'…':''}</p>`:''}<div class="jmeta">${j.p?`<span>🎓 ${esc(j.p)}</span>`:''}${j.g&&j.g[0]?`<span>💰 ${rp(j.g[0])} – ${rp(j.g[1])}/bulan</span>`:''}${j.u?`<span>🎂 usia maks. ${j.u[0]===j.u[1]?j.u[0]:j.u[0]+'–'+j.u[1]} th</span>`:''}</div></div>`).join('');
+ const secs=F.lessons.map((L,i)=>{const rd=PS.read[F.id+'-'+L.k];
+  const qs=L.qs.filter(q=>!q.fig);
+  return `<section class="rsec" id="r-${L.k}"><h2><span class="rn">${i+1}</span>${esc(L.title)}${rd?' <em class="pbadge on">DIBACA</em>':''}</h2>
+  <div class="rsum">${L.sum||''}</div>
+  <details ${open===L.k?'open':''}><summary>Kartu konsep kunci (${qs.length})</summary><ol class="kcards">${qs.map(qCard).join('')}</ol></details>
+  <div class="ract"><button class="pbtn" data-done="${L.k}">${rd?'Sudah dibaca ✓':'Tandai sudah dibaca'}</button><button class="pbtn go" data-go="${L.k}">Latihan materi ini →</button></div></section>`}).join('');
+ app.innerHTML=`<main class="screen reading"><div class="skbhead"><button class="back" id="rBack" aria-label="Kembali">${BACK}</button><div><h1>Materi SKB ${esc(F.name)}</h1><small>${esc(F.inst)}</small></div></div>
+ ${info?`<h3 class="rh">Gambaran jabatan (SSCASN 2026)</h3>${info}<p class="rnote">Uraian tugas, kualifikasi, dan penghasilan diringkas dari data formasi SSCASN. Rincian per lokasi bisa berbeda; cek pengumuman resmi instansi.</p>`:''}
+ <h3 class="rh">Ringkasan materi</h3><nav class="rtoc">${F.lessons.map((L,i)=>`<a href="#r-${L.k}" data-j="${L.k}">${i+1}. ${esc(L.title)}</a>`).join('')}</nav>
+ ${secs}</main>`;
+ document.getElementById('rBack').onclick=()=>{sfx.tap();skbScreen(F.id)};
+ app.querySelectorAll('.rtoc a').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('r-'+a.dataset.j);el&&el.scrollIntoView({behavior:'smooth',block:'start'})});
+ app.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const k=F.id+'-'+b.dataset.done;PS.read[k]=PS.read[k]?0:Date.now();psave();b.textContent=PS.read[k]?'Sudah dibaca ✓':'Tandai sudah dibaca';sfx.tap()});
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>startSkb(F.id,b.dataset.go));
+ if(open){const el=document.getElementById('r-'+open);el&&el.scrollIntoView()}else scrollTo(0,0)}
 
 function startSkb(fid,k){if(!heartsGate())return;
  const F=BANK.formasi.find(f=>f.id===fid);const to=k==='__to';
@@ -166,8 +205,8 @@ window.finish=function(){const tag=LS&&LS._skb;const r=_finish.apply(this,argume
 
 /* ---------- generators ---------- */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const r1=x=>Math.round(x*10)/10;
-const fmt=x=>String(r1(x)).replace('.',',');
+const r1=x=>{const a=Math.abs(x),d=a>=10?1:a>=1?2:3,m=10**d;return Math.round(x*m)/m};
+const fmt=x=>r1(x).toLocaleString('id-ID',{maximumFractionDigits:3});
 function opts(ans,unit,spread){const s=new Set([fmt(ans)]);const o=[fmt(ans)+unit];
  const cands=spread.map(f=>f(ans)).concat([ans*1.5,ans*0.5,ans+10,ans-5,ans*2,ans*0.25]);
  for(const c of cands){if(o.length>=5)break;if(!(c>0))continue;const t=fmt(c);if(s.has(t))continue;s.add(t);o.push(t+unit)}
@@ -176,7 +215,7 @@ function opts(ans,unit,spread){const s=new Set([fmt(ans)]);const o=[fmt(ans)+uni
 const SP=['Shorea leprosula','Dipterocarpus sp.','Macaranga gigantea','Ficus benjamina','Schima wallichii','Litsea sp.','Syzygium sp.','Artocarpus elasticus'];
 const GEN={veg(){
  const np=pick([5,10,20]),plot=pick([[20,'20 × 20 m',0.04],[10,'10 × 10 m',0.01]]),sp=shuffle(SP).slice(0,3);
- const n=sp.map(()=>ri(4,30)),f=sp.map(()=>ri(1,np)),tot=n.reduce((a,b)=>a+b,0),ftot=f.reduce((a,b)=>a+b,0),T=ri(0,2);
+ const n=sp.map(()=>ri(4,30)),f=n.map(v=>ri(1,Math.min(np,v))),tot=n.reduce((a,b)=>a+b,0),ftot=f.reduce((a,b)=>a+b,0),T=ri(0,2);
  const table=`<table class="skbt"><tr><th>Jenis</th><th>Jumlah individu</th><th>Petak ditemukan</th></tr>${sp.map((s,i)=>`<tr><td><i>${s}</i></td><td>${n[i]}</td><td>${f[i]}</td></tr>`).join('')}</table>`;
  const intro='';const fig=`<p style="margin:0 0 8px;font-size:14px">Analisis vegetasi memakai <b>${np} petak</b> berukuran <b>${plot[1]}</b> (${fmt(plot[2]*10000)} m² per petak). Datanya:</p>`+table;
  const kind=ri(0,3),s=sp[T];
