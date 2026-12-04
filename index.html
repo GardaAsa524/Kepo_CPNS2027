@@ -619,6 +619,52 @@ G.hitung=()=>{const T=pick(['persen','pecahan','desimal','pangkat']);
  const k=R(6,15),p=R(2,4),m=R(2,5),ans=k*k===0?0:k+2**p*m;
  return {q:`√${k*k} + 2<sup>${p}</sup> × ${m} = ...`,o:mk(ans,[(k+2**p)*m,k+2*p*m,k*k+2**p*m,ans+2,ans-m]),a:0,ex:`√${k*k} = ${k}, dan 2<sup>${p}</sup> = ${2**p}. Kali dulu: ${2**p} × ${m} = ${2**p*m}. Jadi ${k} + ${2**p*m} = <b>${ans}</b>.`}};
 
+/* ================= GENERATOR TAMBAHAN: AKAR, BANGUN, STATISTIKA ================= */
+G.akar=()=>{const T=pick(['pkt','akr','sed','kpk','fpb','kpkc']);
+ if(T==='pkt'){const b=pick([2,3,5]),m=R(2,6),n=R(2,5),k=R(1,m+n-1),e=m+n-k;
+  return {q:`(${b}<sup>${m}</sup> × ${b}<sup>${n}</sup>) ÷ ${b}<sup>${k}</sup> = ...`,o:mk(b**e,[b**(m*n-k),b**(m+n),b**(e+1),b**(e-1),e*b]),a:0,ex:`Sifat pangkat: kali → pangkat <b>dijumlah</b>, bagi → pangkat <b>dikurang</b>. ${m} + ${n} − ${k} = ${e}, jadi ${b}<sup>${e}</sup> = <b>${fmtN(b**e)}</b>.`}}
+ if(T==='akr'){const s=pick([2,3,5]),a=R(2,6),b=R(2,6),c=R(1,4),A=a*a*s,B=b*b*s,C=c*c*s,ans=a+b-c;
+  return {q:`√${A} + √${B} − √${C} = ...`,o:mk(`${ans}√${s}`,[`${a+b+c}√${s}`,`${ans+1}√${s}`,`${ans-1}√${s}`,`${ans}√${s*2}`,`√${A+B-C}`,`${ans*s}`]),a:0,ex:`Sederhanakan dulu: √${A} = ${a}√${s}, √${B} = ${b}√${s}, √${C} = ${c}√${s}. Akar sejenis dijumlah seperti biasa: ${a} + ${b} − ${c} = <b>${ans}√${s}</b>.`}}
+ if(T==='sed'){const k=pick([4,9,16,25,36,49]),r=pick([2,3,5,6,7]),N=k*r,rt=Math.sqrt(k);
+  return {q:`Bentuk paling sederhana dari √${N} adalah ...`,o:mk(`${rt}√${r}`,[`${r}√${rt}`,`${k}√${r}`,`${rt+1}√${r}`,`${rt}√${r+1}`,`${rt*2}√${r}`,`${rt}√${r+2}`,`${N/2}`,`${rt+2}√${r}`]),a:0,ex:`Cari faktor kuadrat terbesar: ${N} = ${k} × ${r}. √${N} = √${k} × √${r} = <b>${rt}√${r}</b>.`}}
+ const pairs=[[12,18],[16,24],[15,20],[18,24],[20,30],[24,36],[14,21],[30,45],[28,42],[36,48],[40,60],[16,40]];
+ const [x,y]=pick(pairs),g=gcd(x,y),l=x*y/g;
+ if(T==='kpk')return {q:`KPK dari ${x} dan ${y} adalah ...`,o:mk(l,[g,x*y,l*2,l/2,x+y]),a:0,ex:`KPK = ${x} × ${y} ÷ FPB. FPB(${x}, ${y}) = ${g}, jadi KPK = ${x*y} ÷ ${g} = <b>${l}</b>.`};
+ if(T==='fpb'){const n1=x/g,n2=y/g;return {q:`Ada ${x} buku dan ${y} pensil yang akan dibagikan sama banyak ke beberapa anak tanpa sisa. Paling banyak berapa anak yang bisa menerima?`,o:mk(g,[l,g+1,g*2,x/g+y/g,Math.min(x,y)]),a:0,ex:`"Paling banyak dibagi rata" = <b>FPB</b>. FPB(${x}, ${y}) = <b>${g}</b> anak, masing-masing mendapat ${n1} buku dan ${n2} pensil.`}}
+ const p=pick([[4,6],[6,8],[5,6],[3,4],[6,10],[4,10],[8,12],[6,9]]),L=p[0]*p[1]/gcd(p[0],p[1]),h=pick(['07.00','08.00','06.30']);
+ const [hh,mm]=h.split('.').map(Number),t=hh*60+mm+L,ans=`${String(Math.floor(t/60)).padStart(2,'0')}.${String(t%60).padStart(2,'0')}`;
+ const alt=d=>{const z=hh*60+mm+d;return `${String(Math.floor(z/60)).padStart(2,'0')}.${String(z%60).padStart(2,'0')}`};
+ return {q:`Bus A berangkat tiap ${p[0]} menit dan bus B tiap ${p[1]} menit. Keduanya berangkat bersama pukul ${h}. Pukul berapa mereka berangkat bersama lagi untuk pertama kalinya?`,o:mk(ans,[alt(p[0]*p[1]),alt(p[0]+p[1]),alt(L*2),alt(gcd(p[0],p[1])),alt(L+5)]),a:0,ex:`"Bersama lagi" = <b>KPK</b>. KPK(${p[0]}, ${p[1]}) = ${L} menit. ${h} + ${L} menit = <b>${ans}</b>.`}};
+
+G.geo=()=>{const T=pick(['trap','ling','balok','tabung','kubus','sat','sat2','pyth']);
+ if(T==='trap'){const a=R(4,12)*2,b=a+R(2,8)*2,t=R(3,10),L=(a+b)*t/2;return {q:`Trapesium memiliki sisi sejajar ${a} cm dan ${b} cm serta tinggi ${t} cm. Luasnya adalah ...`,o:mk(L,[(a+b)*t,a*b*t/2,L+t,(a+b)/2+t,a*t],fmtN),a:0,ex:`Luas trapesium = ½ × (jumlah sisi sejajar) × tinggi = ½ × ${a+b} × ${t} = <b>${fmtN(L)} cm²</b>.`}}
+ if(T==='ling'){const r=pick([7,14,21,28]),K=2*22/7*r,Lu=22/7*r*r,ask=Math.random()<.5;return ask?{q:`Keliling lingkaran berjari-jari ${r} cm adalah ... (π = 22/7)`,o:mk(K,[Lu,K/2,K*2,K+r,22/7*r],fmtN),a:0,ex:`K = 2πr = 2 × 22/7 × ${r} = <b>${K} cm</b>.`}:{q:`Luas lingkaran berdiameter ${2*r} cm adalah ... (π = 22/7)`,o:mk(Lu,[K,Lu*4,Lu/2,22/7*2*r*2*r/2,Lu+r],fmtN),a:0,ex:`Jari-jari = ${2*r} ÷ 2 = ${r}. L = πr² = 22/7 × ${r} × ${r} = <b>${fmtN(Lu)} cm²</b>. Jebakan: jangan langsung memakai diameter.`}}
+ if(T==='balok'){const p=R(5,15),l=R(3,10),t=R(2,8),V=p*l*t,Lp=2*(p*l+p*t+l*t);return Math.random()<.5?{q:`Volume balok berukuran ${p} cm × ${l} cm × ${t} cm adalah ...`,o:mk(V,[Lp,p*l+t,V/2,V+p,(p+l)*t],fmtN),a:0,ex:`V = p × l × t = ${p} × ${l} × ${t} = <b>${fmtN(V)} cm³</b>.`}:{q:`Luas permukaan balok berukuran ${p} cm × ${l} cm × ${t} cm adalah ...`,o:mk(Lp,[V,Lp/2,p*l*2+t,Lp+2*p*l,4*(p+l+t)],fmtN),a:0,ex:`L = 2(pl + pt + lt) = 2(${p*l} + ${p*t} + ${l*t}) = <b>${fmtN(Lp)} cm²</b>.`}}
+ if(T==='tabung'){const r=pick([7,14]),t=R(2,10)*5,V=22/7*r*r*t;return {q:`Sebuah tabung berjari-jari ${r} cm dan tinggi ${t} cm. Volumenya adalah ... (π = 22/7)`,o:mk(V,[V/3,2*22/7*r*t,V*2,22/7*r*t,V+t],fmtN),a:0,ex:`V = πr²t = 22/7 × ${r*r} × ${t} = <b>${fmtN(V)} cm³</b>. Kerucut = ⅓ dari tabung yang sama.`}}
+ if(T==='kubus'){const s=R(3,12),V=s**3;return {q:`Volume sebuah kubus ${V} cm³. Luas permukaannya adalah ...`,o:mk(6*s*s,[s*s,4*s*s,12*s,5*s*s,6*s],fmtN),a:0,ex:`Rusuk = ∛${V} = ${s} cm. Luas permukaan = 6s² = 6 × ${s*s} = <b>${fmtN(6*s*s)} cm²</b>.`}}
+ if(T==='sat'){const a=R(2,9),b=R(1,9)*50,c=R(1,9)*10,ans=a*1000+b*10+c/10*1;// km + dam + dm → m
+  const tot=a*1000+b*10+c/10;return {q:`${a} km + ${b} dam + ${c} dm = ... m`,o:mk(tot,[a*1000+b+c,a*100+b*10+c,a*1000+b*100+c/10,a*1000+b*10+c,tot+100],fmtN),a:0,ex:`Ubah ke meter: ${a} km = ${a*1000} m, ${b} dam = ${b*10} m, ${c} dm = ${fmtN(c/10)} m. Jumlah = <b>${fmtN(tot)} m</b>. Ingat tangga: km–hm–dam–m–dm–cm–mm (×10 tiap turun).`}}
+ if(T==='sat2'){const l=R(2,9)*500,m=R(1,6)*30,deb=l/m;return Number.isInteger(deb)?{q:`Bak berisi ${fmtN(l)} liter air dikuras habis dalam ${m} menit. Debit pengurasannya adalah ... liter/detik`,o:mk(Math.round(l/(m*60)*1000)/1000,[deb,l/m/6,deb*60,Math.round(l/(m*60)*100)/10,l/(m*60)*2],fmtN),a:0,ex:`Debit = volume ÷ waktu. ${m} menit = ${m*60} detik. ${fmtN(l)} ÷ ${m*60} = <b>${fmtN(Math.round(l/(m*60)*1000)/1000)} liter/detik</b>. Jebakan: ${fmtN(deb)} adalah liter/<i>menit</i>.`}:G.geo()}
+ const tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15]]),k=pick([1,2]),[a,b,c]=tr.map(v=>v*k);
+ return {q:`Sebuah tangga sepanjang ${c} m disandarkan ke dinding. Kaki tangga berjarak ${a} m dari dinding. Tinggi ujung tangga dari lantai adalah ...`,o:mk(b,[c-a,c+a,Math.round(Math.sqrt(c*c+a*a)*10)/10,b+1,b-1],fmtN),a:0,ex:`Pythagoras: tinggi = √(${c}² − ${a}²) = √(${c*c} − ${a*a}) = √${b*b} = <b>${b} m</b>. Hafalkan tripel: 3-4-5, 5-12-13, 8-15-17, 7-24-25.`}};
+
+G.stat=()=>{const T=pick(['mean','med','mod','meanadd','dadu','kel','himp','himp2']);
+ if(T==='mean'||T==='med'||T==='mod'){let d;for(;;){d=Array.from({length:R(6,9)},()=>R(4,10));const c={};d.forEach(v=>c[v]=(c[v]||0)+1);const mx=Math.max(...Object.values(c));if(Object.values(c).filter(v=>v===mx).length===1)break}
+  const s=[...d].sort((a,b)=>a-b),n=s.length,mean=Math.round(d.reduce((a,b)=>a+b,0)/n*100)/100,med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;const c={};d.forEach(v=>c[v]=(c[v]||0)+1);const mod=+Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+  const data=d.join(', ');
+  if(T==='mean')return {q:`Rata-rata dari data ${data} adalah ...`,o:mk(mean,[med,mod,mean+0.5,mean-0.5,Math.round(d.reduce((a,b)=>a+b,0)/(n-1)*100)/100],fmtN),a:0,ex:`Rata-rata = jumlah ÷ banyak data = ${d.reduce((a,b)=>a+b,0)} ÷ ${n} = <b>${fmtN(mean)}</b>.`};
+  if(T==='med')return {q:`Median dari data ${data} adalah ...`,o:mk(med,[mean,mod,d[Math.floor(n/2)],s[0]+(s[n-1]-s[0])/2,med+1],fmtN),a:0,ex:`<b>Urutkan dulu</b>: ${s.join(', ')}. ${n%2?`Data ganjil (${n}), median = data ke-${(n+1)/2} = <b>${fmtN(med)}</b>.`:`Data genap (${n}), median = rata-rata data ke-${n/2} dan ke-${n/2+1} = (${s[n/2-1]} + ${s[n/2]}) ÷ 2 = <b>${fmtN(med)}</b>.`}`};
+  return {q:`Modus dari data ${data} adalah ...`,o:mk(mod,[mean,med,s[0],s[n-1],mod+1,mod-1],fmtN),a:0,ex:`Modus = nilai yang <b>paling sering muncul</b>. ${mod} muncul ${c[mod]} kali, jadi modusnya <b>${mod}</b>.`}}
+ if(T==='meanadd'){const n=pick([5,8,10,20]),m=R(60,80),x=R(85,99),nm=(n*m+x)/(n+1);if(!Number.isInteger(nm*10))return G.stat();
+  return {q:`Rata-rata nilai ${n} siswa adalah ${m}. Setelah satu siswa baru masuk, rata-ratanya menjadi ${fmtN(nm)}. Nilai siswa baru itu adalah ...`,o:mk(x,[Math.round(nm),x+n,x-n,m+x-Math.round(nm),Math.round((nm-m)*n)],fmtN),a:0,ex:`Jumlah lama = ${n} × ${m} = ${n*m}. Jumlah baru = ${n+1} × ${fmtN(nm)} = ${fmtN(nm*(n+1))}. Selisihnya = <b>${x}</b>.`}}
+ if(T==='dadu'){const t=R(4,10),w=[];for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===t)w.push(`(${i},${j})`);const k=w.length,g=gcd(k,36);
+  return {q:`Dua dadu dilempar bersamaan. Peluang muncul mata dadu berjumlah ${t} adalah ...`,o:mk(`${k/g}/${36/g}`,[`${k}/12`,`${k+1}/36`,`${k}/6`,`1/${t}`,`${k-1>0?k-1:k+2}/36`,`1/6`]),a:0,ex:`Ruang sampel 6 × 6 = 36. Pasangan berjumlah ${t}: ${w.join(' ')} → ${k} kejadian. Peluang = ${k}/36 = <b>${k/g}/${36/g}</b>.`}}
+ if(T==='kel'){const m=R(3,8),b=R(2,7),h=R(1,5),N=m+b+h,c=x=>x*(x-1)/2,f=c(m),tot=c(N),g=gcd(f,tot);
+  return {q:`Sebuah kotak berisi ${m} kelereng merah, ${b} biru, dan ${h} hijau. Diambil 2 kelereng sekaligus secara acak. Peluang keduanya merah adalah ...`,o:mk(`${f/g}/${tot/g}`,[`${m}/${N}`,`${m*m}/${N*N}`,`${m-1}/${N-1}`,`${2*m}/${N}`,`${f+1}/${tot}`]),a:0,ex:`Pakai kombinasi. Cara ambil 2 merah = C(${m},2) = ${f}. Semua cara = C(${N},2) = ${tot}. Peluang = ${f}/${tot} = <b>${f/g}/${tot/g}</b>.`}}
+ const N=R(8,16)*5,A=R(Math.floor(N*0.4),Math.floor(N*0.7)),B=R(Math.floor(N*0.3),Math.floor(N*0.6)),none=R(0,6),both=A+B+none-N;if(both<=0||both>Math.min(A,B))return G.stat();
+ if(T==='himp')return {q:`Dari ${N} peserta pelatihan, ${A} orang menguasai Excel, ${B} orang menguasai desain grafis, dan ${none} orang tidak menguasai keduanya. Banyak peserta yang menguasai keduanya adalah ...`,o:mk(both,[A+B-N,A-both,B-both,both+none,N-A]),a:0,ex:`n(A ∪ B) = ${N} − ${none} = ${N-none}. n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = ${A} + ${B} − ${N-none} = <b>${both}</b>.`};
+ return {q:`Dari ${N} pegawai, ${A} orang ikut senam pagi, ${B} orang ikut futsal, dan ${both} orang ikut keduanya. Banyak pegawai yang hanya ikut senam pagi adalah ...`,o:mk(A-both,[A,B-both,none,A+B-both,both]),a:0,ex:`"Hanya senam" = n(senam) − n(keduanya) = ${A} − ${both} = <b>${A-both}</b>. Gambar diagram Venn agar tidak terjebak.`}};
+
 const XYO=['x > y','x < y','x = y','x dan y tidak dapat ditentukan','x = 2y'];
 G.xy=lv=>{for(let tries=0;tries<50;tries++){const T=pick(lv>=3?['tak','per','frac','kuad','tak']:['per','frac','kuad','tak']);let x,y,q,ex,rel;
  if(T==='per'){const P=[10,15,20,25,30,40,50,60,75],p=pick(P),pp=pick(P),A=40*R(2,25),B=40*R(2,25);x=p*A/100;y=pp*B/100;q=`x = ${p}% dari ${fmtN(A)}<br>y = ${pp}% dari ${fmtN(B)}`;ex=`x = <b>${fmtN(x)}</b>, y = <b>${fmtN(y)}</b>.`}
@@ -928,6 +974,27 @@ const P={
   {q:'Berapakah nilai 3x + 3y?<br>(1) x + y = 7<br>(2) x − y = 1',o:CK_O,a:0,ex:'Ingat: cukup data artinya pertanyaan <b>terjawab pasti</b>. (1): 3(x + y) = 21. (2) saja tidak cukup.'},
   {q:'Berapa banyak peserta yang lulus tes?<br>(1) Peserta yang tidak lulus 45 orang.<br>(2) Persentase kelulusan 70%.',o:CK_O,a:2,ex:'Digabung: 30% = 45 orang, total 150, lulus = <b>105 orang</b>.'},
   {q:'Apakah bilangan bulat positif w adalah bilangan ganjil?<br>(1) w² adalah bilangan ganjil.<br>(2) 3w adalah bilangan ganjil.',o:CK_O,a:3,ex:'Kuadrat ganjil hanya dari bilangan ganjil; 3w ganjil hanya jika w ganjil. Masing-masing menjawab <b>ya</b>.'}],
+ kalimat:[
+  {q:'Kalimat berikut yang efektif adalah ...',o:['Para hadirin dimohon untuk berdiri.','Hadirin dimohon berdiri.','Para hadirin-hadirin dimohon berdiri.','Kepada hadirin dimohon untuk berdiri.','Bagi para hadirin dimohon berdiri.'],a:1,ex:'<b>Hadirin</b> sudah bermakna jamak, jadi tidak perlu <i>para</i>. Kata <i>kepada/bagi</i> di awal kalimat membuat subjek hilang.'},
+  {q:'Kalimat yang tidak efektif karena pemborosan kata adalah ...',o:['Ia naik ke atas panggung.','Ia naik panggung.','Ia turun dari panggung.','Ia berdiri di panggung.','Ia memasuki panggung.'],a:0,ex:'<b>Naik</b> sudah pasti ke atas. "Naik ke atas" adalah pleonasme (makna berlebih).'},
+  {q:'Kalimat berikut yang menggunakan kata hubung secara tepat adalah ...',o:['Meskipun hujan deras, tetapi rapat tetap berlangsung.','Walaupun hujan deras, rapat tetap berlangsung.','Walaupun hujan deras, namun rapat tetap berlangsung.','Hujan deras sehingga namun rapat berlangsung.','Biarpun hujan deras tetapi namun rapat berlangsung.'],a:1,ex:'Konjungsi berpasangan yang salah: <i>meskipun … tetapi</i>, <i>walaupun … namun</i>. Cukup satu konjungsi saja.'},
+  {q:'Kalimat yang memiliki subjek jelas adalah ...',o:['Dalam rapat itu membahas anggaran tahun depan.','Di kantor kami sedang menerapkan layanan daring.','Rapat itu membahas anggaran tahun depan.','Bagi pegawai yang terlambat akan diberi teguran.','Menurut kepala dinas mengatakan bahwa layanan dibuka.'],a:2,ex:'Kata depan <i>dalam, di, bagi, menurut</i> di awal kalimat membuat unsur itu menjadi keterangan, sehingga kalimat <b>tidak bersubjek</b>. Pilihan C bersubjek "rapat itu".'},
+  {q:'Penulisan kalimat berikut yang sesuai kaidah adalah ...',o:['Kami akan membahas tentang perubahan jadwal.','Kami akan membahas perubahan jadwal.','Kami akan membahas mengenai perubahan jadwal.','Kami akan membahaskan perubahan jadwal.','Kami akan bahas tentang perubahan jadwal.'],a:1,ex:'<b>Membahas</b> adalah verba transitif yang langsung diikuti objek, tanpa <i>tentang/mengenai</i>.'},
+  {q:'Kalimat yang paralel (sejajar) adalah ...',o:['Tugasnya mengetik surat, menerima tamu, dan pengarsipan dokumen.','Tugasnya mengetik surat, menerima tamu, dan mengarsipkan dokumen.','Tugasnya pengetikan surat, menerima tamu, dan mengarsip dokumen.','Tugasnya mengetik surat, penerimaan tamu, dan arsip dokumen.','Tugasnya ketik surat, menerima tamu, dan pengarsipan.'],a:1,ex:'Kalimat paralel memakai <b>bentuk kata yang sama</b> untuk unsur yang setara: mengetik, menerima, mengarsipkan (semua verba me-).'},
+  {q:'Kalimat berikut yang logis adalah ...',o:['Waktu dan tempat kami persilakan.','Bapak kepala dinas kami persilakan memberi sambutan.','Mobil itu rusak karena kehabisan pengemudi.','Kepada bapak camat, waktu dipersilakan.','Untuk menyingkat waktu, kita lanjutkan acara.'],a:1,ex:'"Waktu dan tempat dipersilakan" tidak logis, karena yang dipersilakan adalah orang. Pilihan B jelas siapa yang dipersilakan.'},
+  {q:'Kata yang baku adalah ...',o:['Analisa','Praktek','Kualitas','Resiko','Jadual'],a:2,ex:'Bentuk baku: <b>analisis, praktik, kualitas, risiko, jadwal</b>.'},
+  {q:'Kelompok kata baku yang benar adalah ...',o:['Apotek, sistem, efektif','Apotik, sistim, efektif','Apotek, sistim, efektip','Apotik, sistem, efektip','Apoteker, sistim, efektif'],a:0,ex:'Baku: <b>apotek</b>, <b>sistem</b>, <b>efektif</b>.'},
+  {q:'Pola kalimat "Pemerintah menyalurkan bantuan kepada korban banjir kemarin" adalah ...',o:['S-P-O-K-K','S-P-O-Pel-K','S-P-K-O-K','S-P-Pel-K','S-P-O-K'],a:0,ex:'Pemerintah (S), menyalurkan (P), bantuan (O), kepada korban banjir (K tujuan), kemarin (K waktu).'},
+  {q:'Fungsi frasa "di ruang rapat" dalam kalimat "Para pegawai berdiskusi di ruang rapat" adalah ...',o:['Subjek','Predikat','Objek','Pelengkap','Keterangan tempat'],a:4,ex:'Frasa berawalan kata depan <i>di</i> yang menunjukkan lokasi adalah <b>keterangan tempat</b>.'},
+  {q:'Kalimat yang memiliki pelengkap (bukan objek) adalah ...',o:['Ibu membeli sayur.','Adik menulis surat.','Ayah menjadi ketua RT.','Kakak membaca koran.','Paman memperbaiki atap.'],a:2,ex:'<b>Menjadi</b> diikuti pelengkap (ketua RT). Pelengkap tidak bisa menjadi subjek kalimat pasif: "ketua RT dijadikan ayah" tidak bisa.'},
+  {q:'Bacalah paragraf berikut.<br><i>Sampah plastik sulit terurai hingga ratusan tahun. Sebagian besar berakhir di sungai dan laut. Di sana, plastik terpecah menjadi mikroplastik yang termakan ikan. Akhirnya, zat itu masuk ke tubuh manusia melalui makanan.</i><br>Gagasan utama paragraf tersebut adalah ...',o:['Plastik terurai dalam ratusan tahun','Ikan memakan mikroplastik','Sampah plastik berdampak panjang hingga ke tubuh manusia','Sungai dan laut tercemar plastik','Manusia mengonsumsi ikan'],a:2,ex:'Gagasan utama merangkum <b>seluruh</b> kalimat: alur dampak plastik dari laut sampai manusia. Pilihan lain hanya detail.'},
+  {q:'Bacalah paragraf berikut.<br><i>Banyak desa kini memiliki BUMDes. Ada yang mengelola wisata, air bersih, hingga simpan pinjam. Keuntungannya dipakai untuk membangun fasilitas desa. Dengan demikian, BUMDes menjadi penggerak ekonomi desa.</i><br>Letak kalimat utama paragraf tersebut adalah ...',o:['Awal paragraf','Akhir paragraf','Awal dan akhir paragraf','Tengah paragraf','Tersebar di seluruh paragraf'],a:1,ex:'Kalimat bertanda <b>"Dengan demikian"</b> menyimpulkan isi paragraf, jadi paragraf ini <b>induktif</b> dan kalimat utamanya di akhir.'},
+  {q:'Kalimat penjelas yang tidak padu dengan gagasan "manfaat olahraga pagi" adalah ...',o:['Olahraga pagi melancarkan peredaran darah.','Sinar matahari pagi membantu pembentukan vitamin D.','Udara pagi relatif lebih segar.','Harga sepatu olahraga terus naik setiap tahun.','Tubuh menjadi lebih bugar saat mulai bekerja.'],a:3,ex:'Harga sepatu <b>tidak berkaitan</b> dengan manfaat olahraga pagi, sehingga merusak kepaduan paragraf.'},
+  {q:'Penulisan huruf kapital yang tepat adalah ...',o:['Ia tinggal di jalan Merdeka.','Kami berangkat pada hari Senin.','Pertemuan dengan Bapak Gubernur Jawa barat.','Ia lulusan universitas Gadjah Mada.','Saya membeli Sepatu baru.'],a:1,ex:'Nama hari ditulis kapital: <b>Senin</b>. Yang benar untuk lainnya: Jalan Merdeka, Jawa Barat, Universitas Gadjah Mada, sepatu.'},
+  {q:'Penggunaan tanda baca yang tepat adalah ...',o:['Saya membeli: beras, gula, dan minyak.','Saya membeli beras, gula, dan minyak.','Saya membeli beras gula, dan minyak.','Saya membeli, beras, gula dan minyak.','Saya membeli beras; gula; minyak.'],a:1,ex:'Titik dua tidak dipakai jika rincian merupakan <b>objek langsung</b> verba. Rincian dipisah koma.'},
+  {q:'Kalimat yang tidak ambigu adalah ...',o:['Istri kapten yang cantik itu datang.','Mobil baru kepala desa itu dipamerkan.','Kapten yang cantik itu didampingi istrinya.','Ibu kepala sekolah sedang rapat.','Rumah sakit ibu dan anak swasta itu penuh.'],a:2,ex:'Pilihan A: siapa yang cantik, istri atau kapten? Pilihan C hanya bermakna satu: kaptennya yang cantik.'},
+  {q:'Kalimat berikut yang menggunakan kata serapan secara benar adalah ...',o:['Kepala dinas meng-update data.','Hasil survei sudah dianalisa.','Tim menyusun rekomendasi berdasarkan hasil survei.','Ia melakukan konfirmasi ulang lagi.','Dokumen sudah diprint.'],a:2,ex:'Rekomendasi dan survei adalah serapan baku. Lainnya: memperbarui, dianalisis, konfirmasi ulang (tanpa <i>lagi</i>), dicetak.'},
+  {q:'Bacalah teks berikut.<br><i>Program makan bergizi di sekolah menaikkan kehadiran siswa. Namun, beberapa sekolah melaporkan keterlambatan distribusi dan menu yang kurang bervariasi.</i><br>Simpulan yang tepat adalah ...',o:['Program gagal total','Program memberi manfaat, tetapi pelaksanaannya perlu dibenahi','Siswa tidak menyukai menu','Kehadiran siswa menurun','Distribusi selalu tepat waktu'],a:1,ex:'Teks memuat sisi <b>positif</b> (kehadiran naik) dan <b>catatan</b> (distribusi, menu). Simpulan harus mencakup keduanya.'}],
  analitis:[
   {ctx:CTX_ANTRE,q:'Siapa yang berdiri paling depan?',o:['P','Q','R','S','T'],a:4,ex:'S di posisi 5. T–P–R berurutan, Q bukan posisi 1, R bukan posisi 4. Susunannya <b>T – P – R – Q – S</b>.'},
   {ctx:CTX_ANTRE,q:'Siapa yang berdiri tepat di depan S?',o:['P','Q','R','T','Tidak dapat ditentukan'],a:1,ex:'Susunan <b>T – P – R – Q – S</b>, jadi tepat di depan S adalah <b>Q</b>.'},
@@ -1717,6 +1784,7 @@ const UNITS=[
   {k:'sejarah',lv:1,title:'Sejarah',sub:'Pergerakan & proklamasi',pool:'sejarah'},
   {k:'sejarah2',lv:2,extra:1,title:'Sejarah Lanjut',sub:'Kerajaan sampai Reformasi',pool:'sejarah2'},
   {k:'bahasa',lv:1,title:'Bahasa Negara',sub:'Kata baku & kalimat efektif',pool:'bahasa'},
+  {k:'kalimat',lv:1,baru:1,title:'Kalimat & Paragraf',sub:'Efektif, baku, SPOK, gagasan utama',pool:'kalimat'},
   {k:'nasionalisme',lv:2,title:'Nasionalisme',sub:'Studi kasus',pool:'nasionalisme'},
   {k:'integritas',lv:2,title:'Integritas',sub:'Antikorupsi & BerAKHLAK',pool:'integritas'},
   {k:'belanegara',lv:2,title:'Bela Negara',sub:'Ancaman & wawasan nusantara',pool:'belanegara'},
@@ -1728,6 +1796,7 @@ const UNITS=[
   {k:'silog',lv:1,title:'Silogisme',sub:'Penalaran deduktif',pool:'silog'},
   {k:'deret1',lv:1,title:'Deret Dasar',sub:'Pola bilangan',gen:()=>G.deret(1)},
   {k:'hitung',lv:1,title:'Hitung Cepat',sub:'Persen, pecahan, desimal',gen:G.hitung},
+  {k:'akar',lv:1,baru:1,title:'Pangkat, Akar, KPK',sub:'Bentuk akar, KPK & FPB',gen:G.akar},
   {k:'fig1',lv:1,title:'Figural Serial',sub:'Rotasi, jumlah, pergeseran',gen:()=>{const r=Math.random();return r<.3?G.figRot(1):r<.5?G.figCount():r<.7?G.figCells():r<.85?G.figAlt():G.figRot(2)}},
   {k:'sinant',lv:1,extra:1,title:'Sinonim & Antonim',sub:'Pemanasan · di luar kisi-kisi 2026',pool:'sinant'},
   {k:'kosakata',lv:1,extra:1,title:'Kosakata Kilat',sub:'Pemanasan · di luar kisi-kisi 2026',gen:()=>G.vocab()},
@@ -1736,6 +1805,7 @@ const UNITS=[
   {k:'cukup',lv:2,baru:1,title:'Kecukupan Data',sub:'Cukup atau tidak cukup?',pool:'cukup'},
   {k:'kilat',lv:2,extra:1,title:'Hitung Kilat',sub:'Trik ×25, ×11, kuadrat, digit',gen:()=>G.kilat()},
   {k:'aritsos',lv:2,title:'Aritmetika Sosial',sub:'Diskon, untung, perbandingan',gen:G.aritsos},
+  {k:'geostat',lv:2,baru:1,title:'Bangun & Statistika',sub:'Luas, volume, satuan, peluang, himpunan',gen:()=>Math.random()<.5?G.geo():G.stat()},
   {k:'deret2',lv:2,title:'Deret Lanjut',sub:'Bertingkat & 2 larik',gen:()=>G.deret(2)},
   {k:'fig2',lv:2,title:'Figural Analogi',sub:'A : B = C : ?',gen:G.figAna},
   {k:'analogi',lv:2,extra:1,title:'Analogi Kata',sub:'Pemanasan · di luar kisi-kisi 2026',pool:'analogi'},
@@ -2212,7 +2282,7 @@ MATERI.twk=[
 <h4>Langkah menjawab</h4>
 <ol><li>Baca kalimat pertama dan terakhir dulu.</li><li>Tanyakan: "Paragraf ini sebenarnya membahas apa?"</li><li>Coret opsi yang hanya berisi satu detail.</li><li>Coret opsi yang terlalu luas atau menambah informasi di luar bacaan.</li></ol>
 <div class="awas"><b>Awas jebakan</b>Opsi yang kalimatnya persis sama dengan salah satu kalimat bacaan belum tentu gagasan utama. Seringnya itu hanya detail pendukung.</div>`},
-{id:'kalimat',t:'Bahasa: Kalimat Efektif & Ejaan',lesson:'bahasa',kisi:'Menentukan kalimat efektif, penulisan kata baku, penggunaan huruf kapital, tanda baca, kata depan, dan imbuhan sesuai EYD Edisi V.',body:`
+{id:'kalimat',t:'Bahasa: Kalimat Efektif & Ejaan',lesson:'kalimat',kisi:'Menentukan kalimat efektif, penulisan kata baku, penggunaan huruf kapital, tanda baca, kata depan, dan imbuhan sesuai EYD Edisi V.',body:`
 <h4>Ciri kalimat efektif</h4>
 <ul><li><b>Lengkap strukturnya</b>: minimal ada subjek dan predikat. Hindari "Dalam rapat itu membahas..." (subjek hilang karena diawali kata depan).</li>
 <li><b>Hemat</b>: tidak ada pleonasme, seperti "naik ke atas", "para peserta-peserta", "sangat ... sekali", "agar supaya", "sejak dari".</li>
@@ -2362,6 +2432,22 @@ MATERI.tiu=[
 <h4>KPK dan FPB</h4>
 <p>KPK untuk soal "bersamaan lagi" (lampu berkedip, jadwal bertemu). FPB untuk soal "dibagi rata sebanyak-banyaknya" (membagi kue ke kantong).</p>
 <div class="trik"><b>Trik cepat</b>Kalau opsi jawabannya berjauhan, cukup perkirakan. 24,8% × 401 ≈ ¼ × 400 = 100. Cari opsi yang paling dekat.</div>`},
+{id:'akar',t:'Pangkat, Akar, KPK & FPB',lesson:'akar',kisi:'Mengoperasikan bilangan berpangkat dan bentuk akar, serta memakai KPK dan FPB dalam soal cerita.',body:`
+<h4>Sifat pangkat</h4>
+<div class="tw"><table><tr><th>Aturan</th><th>Contoh</th></tr>
+<tr><td>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></td><td>2<sup>3</sup> × 2<sup>4</sup> = 2<sup>7</sup> = 128</td></tr>
+<tr><td>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></td><td>3<sup>5</sup> ÷ 3<sup>2</sup> = 3<sup>3</sup> = 27</td></tr>
+<tr><td>(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup></td><td>(5<sup>2</sup>)<sup>3</sup> = 5<sup>6</sup></td></tr>
+<tr><td>a<sup>0</sup> = 1, a<sup>−n</sup> = 1/a<sup>n</sup></td><td>2<sup>−3</sup> = 1/8</td></tr></table></div>
+<h4>Bentuk akar</h4>
+<ol><li><b>Sederhanakan</b> dengan faktor kuadrat terbesar: √72 = √(36 × 2) = 6√2.</li>
+<li>Akar <b>sejenis</b> bisa dijumlah: 3√2 + 5√2 = 8√2. Akar tidak sejenis (√2 + √3) tidak bisa.</li>
+<li>√a × √b = √(ab). Contoh √3 × √12 = √36 = 6.</li></ol>
+<p>Hafalkan kuadrat 11² sampai 25² (121, 144, 169, 196, 225, 256, 289, 324, 361, 400, 441, 484, 529, 576, 625) agar cepat.</p>
+<h4>KPK atau FPB?</h4>
+<ul><li><b>KPK</b> (kelipatan persekutuan terkecil): kata kunci <i>bersamaan lagi</i>, <i>bertemu lagi</i>, <i>serentak</i>. Contoh: lampu A menyala tiap 6 detik, B tiap 8 detik → menyala bersama tiap KPK = 24 detik.</li>
+<li><b>FPB</b> (faktor persekutuan terbesar): kata kunci <i>dibagi rata sebanyak-banyaknya</i>, <i>paling banyak kantong</i>. Contoh: 24 apel dan 36 jeruk dibagi rata → paling banyak FPB = 12 kantong.</li>
+<li>Rumus cepat: <b>KPK × FPB = a × b</b>.</li></ul>`},
 {id:'deret',t:'Pola Bilangan & Deret',lesson:'deret1',kisi:'Menemukan pola deret angka atau huruf (aritmetika, geometri, bertingkat, Fibonacci, dua larik, kuadrat) dan menentukan suku berikutnya.',body:`
 <h4>Urutan memeriksa pola</h4>
 <ol><li><b>Selisih</b> antarsuku (tambah/kurang tetap?).</li><li><b>Rasio</b> (dikali/dibagi tetap?).</li><li><b>Selisih tingkat dua</b> (selisihnya membentuk pola?).</li><li>Angka naik-turun tidak jelas → <b>dua larik</b>: pisahkan posisi ganjil dan genap.</li><li><b>Fibonacci</b>: suku = jumlah dua suku sebelumnya.</li><li>Bilangan khusus: kuadrat (1, 4, 9, 16), pangkat tiga (1, 8, 27), prima (2, 3, 5, 7, 11).</li><li>Operasi bergantian: +2, ×2, +2, ×2.</li></ol>
@@ -2433,7 +2519,7 @@ MATERI.tiu=[
 <p class="rumus">Jumlah data = rata-rata × banyak data</p>
 <p>Data baru bergabung: nilai baru = jumlah setelah − jumlah sebelum.</p>
 `},
-{id:'satuan',t:'Satuan, Bangun, Himpunan & Statistika',lesson:'tabel',kisi:'Mengonversi satuan, menghitung luas dan volume bangun, menyelesaikan soal himpunan, serta menghitung rata-rata, median, modus, dan peluang sederhana.',body:`
+{id:'satuan',t:'Satuan, Bangun, Himpunan & Statistika',lesson:'geostat',kisi:'Mengonversi satuan, menghitung luas dan volume bangun, menyelesaikan soal himpunan, serta menghitung rata-rata, median, modus, dan peluang sederhana.',body:`
 <h4>Konversi satuan</h4>
 <ul><li>Panjang: km–hm–dam–m–dm–cm–mm, tiap turun satu tangga <b>×10</b>.</li>
 <li>Luas: tiap tangga <b>×100</b> (m² → dm² ×100). 1 hektare = 10.000 m², 1 are = 100 m².</li>
