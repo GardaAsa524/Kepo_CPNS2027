@@ -31,6 +31,10 @@ const css=document.createElement('style');css.textContent=`
 .perr{color:var(--bad,#d33);font-size:13px;font-weight:700;min-height:18px;margin:0 0 8px}
 .pay .mute{color:var(--muted);font-size:12.5px;line-height:1.4;margin:10px 0 0}
 .mbox.pay{max-height:92vh;overflow:auto}
+.skbtabs{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:14px;margin:0 0 14px}.skbtabs button{flex:1;padding:9px;border-radius:10px;font-weight:800;font-size:14px;color:var(--muted)}.skbtabs button.on{background:var(--surface);color:var(--ink)}
+.kuota{color:var(--tkp-d);font-weight:800}
+.skbinst{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}.skbinst .ih{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.skbinst .ih span{flex:none;font-size:12.5px;font-weight:800;color:var(--muted)}
+.skbinst .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pchip{font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:10px;background:var(--tkp-bg);color:var(--tkp-d)}.pchip small{opacity:.75;font-weight:700}.skbinst .none{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
 .skbt{border-collapse:collapse;font-size:14px;width:100%}.skbt th,.skbt td{border:1px solid var(--line);padding:5px 8px;text-align:center}.skbt th{background:var(--tkp-bg)}
 `;document.head.appendChild(css);
 
@@ -57,9 +61,12 @@ async function unlock(code){
   return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}
 const fmtCode=c=>{const n=norm(c);return n.length===14?`${n.slice(0,4)}-${n.slice(4,9)}-${n.slice(9)}`:c};
 
+/* ---------- public catalog (SSCASN 2026, Seleksi CASN Nasional) ---------- */
+const CAT={"names":{"polhut":"Polisi Kehutanan","magni":"Manggala Agni","peh":"Pengendali Ekosistem Hutan","satwa":"Pelatih & Perawat Satwa Liar","pkh":"Penyuluh Kehutanan","statistisi":"Statistisi","pas":"Pemasyarakatan","imigrasi":"Keimigrasian","app":"Analis Perkara Peradilan","auditor":"Auditor & Pemeriksa","beacukai":"Bea Cukai (Lalu Lintas Barang)","jaksa":"Jaksa","nakes":"Tenaga Medis & Kesehatan","dosen":"Dosen","umum":"Formasi Umum Lintas Instansi"},"inst":[{"n":"Kementerian Kehutanan","t":70000,"p":[["polhut",60000],["magni",5465],["pkh",1147],["peh",1136],["satwa",1000],["umum",180],["auditor",51]]},{"n":"Kementerian Kesehatan","t":12612,"p":[["nakes",12612]]},{"n":"Kementerian Imigrasi dan Pemasyarakatan","t":10629,"p":[["pas",4395],["imigrasi",1322],["umum",1179],["statistisi",266],["auditor",9]]},{"n":"Badan Pusat Statistik","t":7285,"p":[["statistisi",7002],["umum",283]]},{"n":"Kementerian Agama","t":5840,"p":[["dosen",5840]]},{"n":"Mahkamah Agung RI","t":4430,"p":[["umum",1756],["app",1600]]},{"n":"Kementerian Pendidikan Dasar dan Menengah","t":3187,"p":[["umum",1091],["auditor",49],["statistisi",1]]},{"n":"Kementerian Pertanian","t":2364,"p":[["umum",701],["auditor",15],["statistisi",7]]},{"n":"Kementerian Kelautan dan Perikanan","t":2132,"p":[["umum",67],["auditor",56],["statistisi",32]]},{"n":"Badan Pengawasan Keuangan dan Pembangunan","t":2007,"p":[["auditor",1500],["umum",368],["statistisi",8]]},{"n":"Kementerian Keuangan","t":1915,"p":[["umum",1108],["beacukai",568]]},{"n":"Kejaksaan Republik Indonesia","t":1660,"p":[["jaksa",600],["umum",520]]},{"n":"Badan Gizi Nasional","t":1618,"p":[["umum",1355],["auditor",72],["statistisi",8]]},{"n":"Kementerian Hukum","t":1297,"p":[["umum",663]]},{"n":"Kemendukbangga/BKKBN","t":1049,"p":[["umum",27],["auditor",3]]},{"n":"Kementerian Hak Asasi Manusia","t":1000,"p":[["umum",273],["auditor",30]]},{"n":"Kementerian Koperasi","t":986,"p":[["umum",200],["statistisi",15],["auditor",11]]},{"n":"Badan Pemeriksa Keuangan","t":952,"p":[["auditor",570],["umum",313]]},{"n":"Kepolisian Negara","t":750,"p":[["umum",297],["auditor",3],["statistisi",3]]},{"n":"Badan Intelijen Negara","t":300,"p":[]},{"n":"Kementerian Luar Negeri","t":285,"p":[["umum",30],["auditor",16]]},{"n":"Badan Siber dan Sandi Negara","t":200,"p":[["umum",200]]}]};
+const fnum=n=>n.toLocaleString('id-ID');
 /* ---------- home card ---------- */
 function cardHTML(){const on=!!PS.code;
- return `<button class="mcard skb" id="bSkb"><span class="qi">${LEAF}</span><span><b>SKB Kemenhut <em class="pbadge ${on?'on':''}">${on?'PREMIUM AKTIF':'PREMIUM'}</em></b><small>Latihan soal SKB formasi Pengendali Ekosistem Hutan (PEH)${on?'':` · buka dengan kode akses, ${PRICE}`}</small></span></button>`}
+ return `<button class="mcard skb" id="bSkb"><span class="qi">${LEAF}</span><span><b>SKB Kementerian & Lembaga <em class="pbadge ${on?'on':''}">${on?'PREMIUM AKTIF':'PREMIUM'}</em></b><small>15 paket SKB untuk instansi di SSCASN 2026: Polhut, Manggala Agni, PEH, Statistisi, Pemasyarakatan, Imigrasi, Auditor, dll.${on?'':` · ${PRICE} buka semua`}</small></span></button>`}
 const _home=window.home;
 window.home=function(){const r=_home.apply(this,arguments);try{
  const anchor=document.getElementById('toCard')||document.getElementById('bQuick');
@@ -67,18 +74,18 @@ window.home=function(){const r=_home.apply(this,arguments);try{
 
 async function openSkb(){sfx.tap();
  if(!PS.code)return payModal();
- if(BANK)return skbScreen();
+ if(BANK)return skbHome();
  toast('Membuka materi premium…');
- try{const b=await unlock(PS.code);if(!b){toast('Kode tidak berlaku lagi. Hubungi admin.');delete PS.code;psave();return payModal()}BANK=b;skbScreen()}
+ try{const b=await unlock(PS.code);if(!b){toast('Kode tidak berlaku lagi. Hubungi admin.');delete PS.code;psave();return payModal()}BANK=b;skbHome()}
  catch(e){toast('Gagal memuat. Periksa koneksi internet lalu coba lagi.')}}
 
 /* ---------- payment / code modal ---------- */
 function payModal(){
- const msg=encodeURIComponent('Halo Admin Kepo CPNS, saya sudah transfer Rp25.000 via QRIS untuk membuka Premium SKB Kemenhut (Pengendali Ekosistem Hutan).\nNama: \nBukti transfer saya lampirkan. Mohon kirim kode aksesnya. Terima kasih!');
+ const msg=encodeURIComponent('Halo Admin Kepo CPNS, saya sudah transfer Rp25.000 via QRIS untuk membuka Premium SKB Kepo CPNS (semua formasi).\nNama: \nBukti transfer saya lampirkan. Mohon kirim kode aksesnya. Terima kasih!');
  mbox.classList.add('pay');
- mbox.innerHTML=`<div style="display:flex;gap:12px;align-items:center">${kepo(56,'happy')}<div><h2>Premium SKB Kemenhut</h2><small style="color:var(--muted);font-weight:700">Formasi Pengendali Ekosistem Hutan</small></div></div>
+ mbox.innerHTML=`<div style="display:flex;gap:12px;align-items:center">${kepo(56,'happy')}<div><h2>Premium SKB</h2><small style="color:var(--muted);font-weight:700">Semua paket formasi, satu kode</small></div></div>
  <div class="price">${PRICE} <small style="font-size:14px;color:var(--muted)">sekali bayar</small></div>
- <ul><li>Soal SKB teknis PEH: konservasi, kehati, analisis vegetasi, karhutla, perhutanan sosial</li><li>Studi kasus lapangan (HOTS) + pembahasan lengkap</li><li>Soal hitung analisis vegetasi selalu baru</li><li>Update formasi Kemenhut lain menyusul</li></ul>
+ <ul><li><b>Kemenhut</b>: Polisi Kehutanan, Manggala Agni, Pengendali Ekosistem Hutan, Perawat Satwa Liar, Penyuluh Kehutanan</li><li><b>Lainnya</b>: Statistisi (BPS), Pemasyarakatan & Imigrasi, Analis Perkara (MA), Auditor (BPKP/BPK), Bea Cukai, Jaksa, Nakes, Dosen, Formasi Umum</li><li>Pembahasan lengkap + soal hitung yang selalu baru</li><li>Peta formasi dari SSCASN 2026 per instansi</li></ul>
  <ol class="steps"><li>Scan QRIS di bawah dengan GoPay, OVO, DANA, ShopeePay atau m-banking, bayar <b>${PRICE}</b>.</li>
  <li>Kirim bukti bayar ke WhatsApp <b>${WA_SHOW}</b>.</li><li>Admin membalas dengan <b>kode akses</b>. Masukkan di bawah.</li></ol>
  <img class="qris" src="assets/qris.jpg" alt="QRIS GoPay Merchant Garda Asa Muhammad, Digital & Kreatif" loading="lazy">
@@ -100,10 +107,29 @@ function payModal(){
   ok.disabled=true;ok.textContent='Memeriksa kode…';
   try{const b=await unlock(v);
    if(!b){err.textContent='Kode tidak valid. Periksa lagi atau hubungi admin.';sfx.bad&&sfx.bad();ok.disabled=false;ok.textContent='Buka Premium';return}
-   BANK=b;PS.code=fmtCode(v);PS.since=PS.since||Date.now();psave();close();sfx.win&&sfx.win();toast('Premium aktif! Selamat belajar.');confetti&&confetti(160);skbScreen()}
+   BANK=b;PS.code=fmtCode(v);PS.since=PS.since||Date.now();psave();close();sfx.win&&sfx.win();toast('Premium aktif! Selamat belajar.');confetti&&confetti(160);skbHome()}
   catch(e){err.textContent='Gagal memuat. Periksa koneksi internet.';ok.disabled=false;ok.textContent='Buka Premium'}};
  setTimeout(()=>{},0)}
 const _mclick=modal.onclick;modal.onclick=e=>{if(e.target===modal&&mbox.classList.contains('pay')){modal.hidden=true;mbox.classList.remove('pay');return}_mclick&&_mclick(e)};
+
+/* ---------- SKB catalog ---------- */
+let skbTab='paket';
+function skbHome(){onCat=false;scrReset&&scrReset();PS.done=PS.done||{};
+ const have=new Set(BANK.formasi.map(f=>f.id));
+ const pk={};CAT.inst.forEach(o=>o.p.forEach(([k,v])=>{pk[k]=(pk[k]||0)+v}));
+ const packs=BANK.formasi.slice().sort((a,b)=>(pk[b.id]||0)-(pk[a.id]||0));
+ const tabs=`<div class="skbtabs"><button data-t="paket" class="${skbTab==='paket'?'on':''}">Paket formasi</button><button data-t="inst" class="${skbTab==='inst'?'on':''}">Per instansi</button></div>`;
+ const packHTML=packs.map(f=>{const n=f.lessons.reduce((s,L)=>s+L.qs.length,0),d=f.lessons.reduce((s,L)=>s+(PS.done[f.id+'-'+L.k]||0),0);
+  return `<button class="mcard skbp" data-f="${f.id}"><span class="qi">${LEAF}</span><span><b>${esc(f.name)}</b><small>${esc(f.inst)} · ${n}+ soal${pk[f.id]?` · <span class="kuota">${fnum(pk[f.id])} formasi</span>`:''}</small></span>${d?`<span class="dn">${d}×</span>`:''}</button>`}).join('');
+ const instHTML=CAT.inst.map(o=>`<div class="skbinst"><div class="ih"><b>${esc(o.n)}</b><span>${fnum(o.t)} formasi</span></div>${o.p.length?`<div class="chips">${o.p.filter(([k])=>have.has(k)).map(([k,v])=>`<button class="pchip" data-f="${k}">${esc(CAT.names[k]||k)} <small>${fnum(v)}</small></button>`).join('')}</div>`:'<small class="none">Paket khusus menyusul</small>'}</div>`).join('');
+ app.innerHTML=`<main class="screen"><div class="skbhead"><button class="back" id="sBack" aria-label="Kembali">${BACK}</button><div><h1>SKB Premium</h1><small>Kode aktif ${esc(PS.code)}</small></div></div>
+ <div class="skbhero">${kepo(44,'happy')} Data formasi dari <b>SSCASN · Seleksi CASN Nasional 2026</b>: ${fnum(CAT.inst.reduce((s,o)=>s+o.t,0))} formasi di ${CAT.inst.length} instansi. Pilih paket sesuai formasi incaranmu.</div>
+ ${tabs}<div id="skbList">${skbTab==='paket'?packHTML:instHTML}</div>
+ <p style="color:var(--muted);font-size:12.5px;text-align:center;margin:14px 0 4px">Angka formasi = jumlah kebutuhan di SSCASN 2026 dan bisa berubah. Pantau pengumuman resmi BKN.</p></main>`;
+ document.getElementById('sBack').onclick=()=>{sfx.tap();home()};
+ app.querySelectorAll('.skbtabs button').forEach(b=>b.onclick=()=>{skbTab=b.dataset.t;sfx.tap();skbHome()});
+ app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{sfx.tap();skbScreen(b.dataset.f)});
+ scrollTo(0,0)}
 
 /* ---------- SKB screen ---------- */
 let curF=null;
@@ -111,11 +137,11 @@ function skbScreen(fid){onCat=false;scrReset&&scrReset();
  const F=curF=BANK.formasi.find(f=>f.id===(fid||(curF&&curF.id)))||BANK.formasi[0];PS.done=PS.done||{};
  const nQ=F.lessons.reduce((s,L)=>s+L.qs.length,0);
  app.innerHTML=`<main class="screen"><div class="skbhead"><button class="back" id="sBack" aria-label="Kembali">${BACK}</button><div><h1>SKB ${esc(F.name)}</h1><small>${esc(F.inst)} · Premium</small></div></div>
- <div class="skbhero">${kepo(44,'happy')} <b>Kompetensi teknis</b> untuk formasi ${esc(F.name)}. ${nQ}+ soal dengan pembahasan, plus soal hitung analisis vegetasi yang selalu baru. Tiap sesi 10 soal acak.</div>
+ <div class="skbhero">${kepo(44,'happy')} <b>Kompetensi teknis</b> untuk formasi ${esc(F.name)}. ${nQ}+ soal dengan pembahasan, ${F.lessons.some(L=>L.gen)?'plus soal hitung yang selalu baru. ':''}Tiap sesi 10 soal acak.</div>
  ${F.lessons.map((L,i)=>`<button class="mcard skbl" data-k="${L.k}"><span class="qi">${i+1}</span><span><b>${esc(L.title)}</b><small>${esc(L.sub)} · ${L.qs.length}${L.gen?'+':''} soal${L.hard?' · HOTS':''}</small></span>${PS.done[F.id+'-'+L.k]?`<span class="dn">×${PS.done[F.id+'-'+L.k]}</span>`:''}</button>`).join('')}
- <button class="mcard skbl" data-k="__to"><span class="qi">${I.trophy||'★'}</span><span><b>Try Out Mini SKB</b><small>20 soal campuran semua materi PEH</small></span>${PS.done[F.id+'-__to']?`<span class="dn">×${PS.done[F.id+'-__to']}</span>`:''}</button>
- <p style="color:var(--muted);font-size:13px;text-align:center;margin:14px 0 4px">Kode aktif: <b>${esc(PS.code)}</b><br>Formasi Kemenhut lain menyusul lewat update.</p></main>`;
- document.getElementById('sBack').onclick=()=>{sfx.tap();home()};
+ <button class="mcard skbl" data-k="__to"><span class="qi">${I.trophy||'★'}</span><span><b>Try Out Mini SKB</b><small>${Math.min(20,nQ)} soal campuran semua materi formasi ini</small></span>${PS.done[F.id+'-__to']?`<span class="dn">×${PS.done[F.id+'-__to']}</span>`:''}</button>
+ <p style="color:var(--muted);font-size:13px;text-align:center;margin:14px 0 4px">Kode aktif: <b>${esc(PS.code)}</b></p></main>`;
+ document.getElementById('sBack').onclick=()=>{sfx.tap();skbHome()};
  app.querySelectorAll('.skbl').forEach(b=>b.onclick=()=>startSkb(F.id,b.dataset.k));
  scrollTo(0,0)}
 
@@ -124,9 +150,9 @@ function startSkb(fid,k){if(!heartsGate())return;
  const lessons=to?F.lessons:[F.lessons.find(L=>L.k===k)];const N=to?20:10;
  let pool=[];lessons.forEach(L=>L.qs.forEach(q=>pool.push([L,q])));pool=shuffle(pool);
  const items=[];const gens=lessons.filter(L=>L.gen);
- const nGen=gens.length?(to?2:3):0;
+ const nGen=gens.length?(to?2:3):0;const N2=Math.min(N,pool.length+nGen);
  for(let i=0;i<nGen;i++){const L=gens[i%gens.length];const q=GEN[L.gen]&&GEN[L.gen]();if(q)items.push([L,q])}
- for(const p of pool){if(items.length>=N)break;items.push(p)}
+ for(const p of pool){if(items.length>=N2)break;items.push(p)}
  const qs=shuffle(items).map(([L,q])=>Object.assign({},q,{_tkp:false,_c:'tkp',_tag:`SKB ${F.id.toUpperCase()} · ${L.title.toUpperCase()}`}));
  begin(qs,{id:null,lv:to?3:2,c:'tkp',title:to?'Try Out Mini SKB':lessons[0].title,_skb:fid+'|'+k})}
 
@@ -163,6 +189,26 @@ const GEN={veg(){
  const KR=n[T]/tot*100,FR=f[T]/ftot*100,DR=ri(80,450)/10,INP=KR+FR+DR;const O=opts(INP,'%',[x=>KR+FR,x=>x/3,x=>KR+DR,x=>x+DR]);
  return {q:`Jika dominansi relatif (DR) <i>${s}</i> = ${fmt(DR)}%, berapa Indeks Nilai Penting (INP) tingkat pohon jenis ini?`,fig:fig,o:O.o,a:O.a,rich:1,ex:`KR = ${n[T]}/${tot} × 100% = ${fmt(KR)}%. FR = ${f[T]}/${ftot} × 100% = ${fmt(FR)}%. INP pohon = KR + FR + DR = ${fmt(KR)} + ${fmt(FR)} + ${fmt(DR)} = <b>${fmt(INP)}%</b>.`}}};
 
+const mk=(q,ans,unit,spread,ex,fig)=>{const O=opts(ans,unit,spread);return Object.assign({q,o:O.o,a:O.a,rich:1,ex},fig?{fig}:{})};
+Object.assign(GEN,{
+nav(){const t=ri(0,2);
+ if(t===0){const az=ri(1,359),back=(az+180)%360||360;return mk(`Regu patroli berjalan dengan azimut <b>${az}°</b> menuju lokasi temuan. Berapa azimut balik (back azimuth) untuk kembali ke titik awal?`,back,'°',[x=>az,x=>360-az,x=>(az+90)%360,x=>Math.abs(az-90)],`Azimut balik = azimut ± 180°. Karena ${az}° ${az<180?'&lt; 180°, ditambah':'≥ 180°, dikurangi'} 180°: <b>${back}°</b>.`)}
+ const sc=pick([25000,50000,10000]),cm=ri(2,18)+pick([0,0.5]),km=cm*sc/100000;
+ if(t===1)return mk(`Pada peta topografi skala <b>1:${sc.toLocaleString('id-ID')}</b>, jarak dua titik patroli terukur <b>${fmt(cm)} cm</b>. Berapa jarak sebenarnya?`,km,' km',[x=>x*10,x=>x/10,x=>cm*sc/1000,x=>x*2],`Jarak sebenarnya = jarak peta × penyebut skala = ${fmt(cm)} × ${sc.toLocaleString('id-ID')} cm = ${(cm*sc).toLocaleString('id-ID')} cm = <b>${fmt(km)} km</b> (1 km = 100.000 cm).`);
+ const v=pick([2,2.5,3,4]),d=ri(3,15);const h=d/v;return mk(`Regu harus menempuh <b>${d} km</b> jalur hutan dengan kecepatan rata-rata <b>${fmt(v)} km/jam</b>. Berapa lama waktu tempuhnya?`,h,' jam',[x=>d*v,x=>x*60/100,x=>x+1,x=>v/d*10],`Waktu = jarak ÷ kecepatan = ${d} ÷ ${fmt(v)} = <b>${fmt(h)} jam</b>.`)},
+pompa(){const t=ri(0,1),tank=pick([400,600,800,1000,1200]),fl=pick([50,80,100,120,150,200]);
+ if(t===0){const m=tank/fl;return mk(`Tangki air portabel berisi <b>${tank} liter</b> dipakai pompa jinjing dengan debit <b>${fl} liter/menit</b>. Berapa menit air habis jika pompa terus bekerja?`,m,' menit',[x=>tank*fl/1000,x=>fl/tank*100,x=>x*2,x=>x+5],`Waktu = volume ÷ debit = ${tank} ÷ ${fl} = <b>${fmt(m)} menit</b>.`)}
+ const min=ri(10,45),vol=fl*min;return mk(`Pompa jinjing dengan debit <b>${fl} liter/menit</b> menyemprot titik api gambut selama <b>${min} menit</b>. Berapa liter air yang terpakai?`,vol,' liter',[x=>x/10,x=>fl+min,x=>x*2,x=>x/60],`Volume = debit × waktu = ${fl} × ${min} = <b>${vol.toLocaleString('id-ID')} liter</b>.`)},
+stat(){const t=ri(0,3);
+ if(t<2){const n=pick([5,6,7]),xs=Array.from({length:n},()=>ri(2,30));const srt=xs.slice().sort((a,b)=>a-b);
+  if(t===0){const m=xs.reduce((a,b)=>a+b,0)/n;return mk(`Data jumlah responden per blok sensus: <b>${xs.join(', ')}</b>. Berapa rata-ratanya?`,m,'',[x=>srt[Math.floor(n/2)],x=>x+1,x=>x*n/10,x=>srt[n-1]-srt[0]],`Rata-rata = jumlah ÷ banyak data = ${xs.reduce((a,b)=>a+b,0)} ÷ ${n} = <b>${fmt(m)}</b>.`)}
+  const med=n%2?srt[(n-1)/2]:(srt[n/2-1]+srt[n/2])/2;return mk(`Data: <b>${xs.join(', ')}</b>. Berapa median data tersebut?`,med,'',[x=>xs[Math.floor(n/2)],x=>xs.reduce((a,b)=>a+b,0)/n,x=>srt[n-1]-srt[0],x=>x+2],`Urutkan: ${srt.join(', ')}. ${n%2?`Banyak data ganjil, median = data ke-${(n+1)/2}`:`Banyak data genap, median = rata-rata data ke-${n/2} dan ke-${n/2+1}`} = <b>${fmt(med)}</b>.`)}
+ if(t===2){const ak=ri(800,4000),pg=ri(30,350),tpt=pg/ak*100;return mk(`Di suatu kecamatan, angkatan kerja berjumlah <b>${ak.toLocaleString('id-ID')} orang</b>, dan <b>${pg} orang</b> di antaranya pengangguran. Berapa Tingkat Pengangguran Terbuka (TPT)?`,tpt,'%',[x=>pg/(ak-pg)*100,x=>100-x,x=>x*10,x=>x/2],`TPT = pengangguran ÷ angkatan kerja × 100% = ${pg} ÷ ${ak.toLocaleString('id-ID')} × 100% = <b>${fmt(tpt)}%</b>.`)}
+ const a=ri(100,900)*10,g=ri(2,15)*(Math.random()<.25?-1:1),b=Math.round(a*(1+g/100));const gr=(b-a)/a*100;return mk(`Produksi suatu komoditas naik dari <b>${a.toLocaleString('id-ID')} ton</b> menjadi <b>${b.toLocaleString('id-ID')} ton</b>. Berapa persen pertumbuhannya?`,Math.abs(gr),'%',[x=>(b-a)/b*100,x=>x*10,x=>x+5,x=>x/2],`Pertumbuhan = (baru − lama) ÷ lama × 100% = (${b.toLocaleString('id-ID')} − ${a.toLocaleString('id-ID')}) ÷ ${a.toLocaleString('id-ID')} × 100% = <b>${gr<0?'−':''}${fmt(Math.abs(gr))}%</b>${gr<0?' (turun)':''}.`)},
+akt(){const t=ri(0,1);
+ if(t===0){const h=ri(20,90)*1e6,r=pick([0,0,5,10])*1e6,u=pick([4,5,8,10]),dep=(h-r)/u/1e6;return mk(`Pemerintah daerah membeli peralatan senilai <b>Rp${(h/1e6)} juta</b> dengan masa manfaat <b>${u} tahun</b>${r?` dan nilai sisa Rp${r/1e6} juta`:' tanpa nilai sisa'}. Berapa penyusutan per tahun metode garis lurus?`,dep,' juta',[x=>h/1e6/u,x=>(h+r)/u/1e6,x=>x*u/2,x=>x+1],`Penyusutan garis lurus = (harga perolehan − nilai sisa) ÷ masa manfaat = (${h/1e6} − ${r/1e6}) ÷ ${u} = <b>Rp${fmt(dep)} juta</b> per tahun.`)}
+ const as=ri(200,900),kw=ri(50,as-50),ek=as-kw;return mk(`Neraca suatu entitas menunjukkan total aset <b>Rp${as} miliar</b> dan total kewajiban <b>Rp${kw} miliar</b>. Berapa ekuitasnya?`,ek,' miliar',[x=>as+kw,x=>kw,x=>x/2,x=>as],`Persamaan akuntansi: Aset = Kewajiban + Ekuitas, sehingga Ekuitas = ${as} − ${kw} = <b>Rp${ek} miliar</b>.`)}
+});
 /* refresh home so the card appears on first load */
 try{if(!LS&&document.querySelector('.home'))home()}catch(e){}
 window.__kepoPremium={unlock,GEN};
