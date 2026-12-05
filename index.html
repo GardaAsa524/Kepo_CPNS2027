@@ -529,6 +529,7 @@ mark{background:color-mix(in srgb,var(--accent) 55%,transparent);color:inherit;b
 .jkd{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:var(--bad)}
 .jkr.ok .jkd{background:var(--good)}.jkd svg{width:14px;height:14px}
 .jktab .foot-note{margin:6px 0 0}
+.dtbl.nmat{max-width:240px;margin:0 auto}.dtbl.nmat td{text-align:center;font-weight:800;font-size:18px;padding:10px 14px;border:2px solid var(--line)}
 .tosubs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tosub{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--cbg);color:var(--ink);font:inherit;cursor:pointer;text-align:left}.tosub b{color:var(--c);font-size:16px}.tosub small{color:var(--muted);font-size:12px}.tosub:hover{border-color:var(--c)}
 </style>
 </head><body>
@@ -665,6 +666,43 @@ G.stat=()=>{const T=pick(['mean','med','mod','meanadd','dadu','kel','himp','himp
  const N=R(8,16)*5,A=R(Math.floor(N*0.4),Math.floor(N*0.7)),B=R(Math.floor(N*0.3),Math.floor(N*0.6)),none=R(0,6),both=A+B+none-N;if(both<=0||both>Math.min(A,B))return G.stat();
  if(T==='himp')return {q:`Dari ${N} peserta pelatihan, ${A} orang menguasai Excel, ${B} orang menguasai desain grafis, dan ${none} orang tidak menguasai keduanya. Banyak peserta yang menguasai keduanya adalah ...`,o:mk(both,[A+B-N,A-both,B-both,both+none,N-A]),a:0,ex:`n(A ∪ B) = ${N} − ${none} = ${N-none}. n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = ${A} + ${B} − ${N-none} = <b>${both}</b>.`};
  return {q:`Dari ${N} pegawai, ${A} orang ikut senam pagi, ${B} orang ikut futsal, dan ${both} orang ikut keduanya. Banyak pegawai yang hanya ikut senam pagi adalah ...`,o:mk(A-both,[A,B-both,none,A+B-both,both]),a:0,ex:`"Hanya senam" = n(senam) − n(keduanya) = ${A} − ${both} = <b>${A-both}</b>. Gambar diagram Venn agar tidak terjebak.`}};
+
+/* ================= GENERATOR KISI-KISI 2026: setara, deret matriks/tabel, soal cerita tabel ================= */
+const dtbl=(cap,head,rows)=>`<div class="tblwrap"><table class="dtbl">${cap?`<caption>${cap}</caption>`:''}<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+G.setara=()=>{const T=pick(['kali','kali','bagi','campur']);
+ if(T==='kali'){const pairs=[[24,15],[36,25],[48,25],[18,35],[45,16],[32,25],[28,15],[64,25],[72,15],[56,25]];const [a,b]=pick(pairs),P=a*b;
+  const ds=[];for(let d=2;d<=99;d++)if(P%d===0&&d!==a&&d!==b&&P/d!==a&&P/d!==b&&P/d<=999)ds.push(d);const c=pick(ds),x=P/c;
+  return {q:`${a} × ${b} = ${c} × ...`,o:mk(x,[x+c,x-b,Math.round(P/(c+1)),x*2,x+5,a+b-c]),a:0,ex:`Hasil kedua ruas harus sama. ${a} × ${b} = ${fmtN(P)}. Jadi ... = ${fmtN(P)} ÷ ${c} = <b>${fmtN(x)}</b>. Trik: faktorkan, misal ${a} × ${b} = ${c} × ${fmtN(x)} karena keduanya ${fmtN(P)}.`}}
+ if(T==='bagi'){const k=pick([2,3,4,5,6,8]),b=pick([3,4,6,8,9,12]),q=R(3,15),a=b*q,c=b*k,x=q*c;
+  return {q:`${a} ÷ ${b} = ... ÷ ${c}`,o:mk(x,[a*k+b,q*b,a+c,x+c,x-k]),a:0,ex:`Ruas kiri = ${q}. Supaya ... ÷ ${c} juga ${q}, maka ... = ${q} × ${c} = <b>${x}</b>.`}}
+ const a=R(4,12)*5,b=pick([4,6,8,12]),c=pick([2,3,4].filter(v=>b%v===0)),P=a*b,x=P/c;
+ return {q:`${a} × ${b} = ... × ${c}`,o:mk(x,[a*c,x+b,P+c,x/2,a+b+c]),a:0,ex:`${a} × ${b} = ${P}. Maka ... = ${P} ÷ ${c} = <b>${fmtN(x)}</b>. Cara cepat: karena ${b} = ${c} × ${b/c}, cukup ${a} × ${b/c}.`}};
+G.deretMat=()=>{const T=pick(['kali','jml','kolom','tabel']);
+ const box=(g,mask)=>`<div class="tblwrap"><table class="dtbl nmat">${g.map((r,i)=>`<tr>${r.map((v,j)=>`<td>${i===mask[0]&&j===mask[1]?'<b>?</b>':fmtN(v)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ if(T==='kali'||T==='jml'){const g=[];for(let i=0;i<3;i++){const a=R(2,9),b=R(2,9);g.push([a,b,T==='kali'?a*b:a+b+R(0,0)])}
+  if(T==='jml'){const k=R(1,3);g.forEach(r=>r[2]=(r[0]+r[1])*k)}
+  const ans=g[2][2],rule=T==='kali'?'kolom 3 = kolom 1 × kolom 2':`kolom 3 = (kolom 1 + kolom 2) × ${g[0][2]/(g[0][0]+g[0][1])}`;
+  return {q:'Bilangan yang tepat untuk mengganti tanda tanya pada kotak angka berikut adalah ...',fig:box(g,[2,2]),o:mk(ans,[g[2][0]+g[2][1],ans+g[2][0],ans-1,g[2][0]*g[2][1]+1,ans+2]),a:0,ex:`Cek baris 1 dan 2: ${rule}. Baris 3: <b>${ans}</b>.`}}
+ if(T==='kolom'){const d=R(2,6),s=R(1,9),g=[[s,s+d,s+2*d],[0,0,0],[0,0,0]];const m=R(2,3);for(let j=0;j<3;j++){g[1][j]=g[0][j]*m;g[2][j]=g[1][j]+g[0][j]}
+  return {q:'Perhatikan kotak angka berikut. Bilangan yang tepat menggantikan tanda tanya adalah ...',fig:box(g,[2,1]),o:mk(g[2][1],[g[1][1]+d,g[2][0]+d,g[2][2]-d,g[1][1]*2,g[2][1]+m]),a:0,ex:`Tiap <b>kolom</b>: baris 2 = baris 1 × ${m}, baris 3 = baris 1 + baris 2. Kolom 2: ${g[0][1]} + ${g[1][1]} = <b>${g[2][1]}</b>.`}}
+ const st=R(2,9),d1=R(2,5),inc=R(1,3),vals=[st];let d=d1;for(let i=1;i<6;i++){vals.push(vals[i-1]+d);d+=inc}const ans=vals[5];
+ return {q:'Tabel berikut menunjukkan pola bilangan. Nilai pada urutan ke-6 adalah ...',fig:dtbl('',['Urutan','1','2','3','4','5','6'],[['Nilai',...vals.slice(0,5).map(fmtN),'?']]),o:mk(ans,[vals[4]+d1,ans+inc,ans-inc,vals[4]*2-vals[3],ans+d1]),a:0,ex:`Selisih: ${vals.slice(1,5).map((v,i)=>v-vals[i]).join(', ')} → selisihnya bertambah ${inc}. Selisih berikutnya ${ans-vals[4]}, jadi ${vals[4]} + ${ans-vals[4]} = <b>${ans}</b>.`}};
+G.tabBenar=()=>{for(;;){const nm=shuffle(['Arjuna','Bima','Citra','Dewi','Elang']).slice(0,4),a=nm.map(()=>R(12,40)*10),b=a.map(v=>v+R(-8,15)*10),up=b.map((v,i)=>v-a[i]);
+ const mx=Math.max(...up),bm=Math.max(...b);if(up.filter(u=>u===mx).length>1||b.filter(v=>v===bm).length>1)continue;
+ const tot=b.reduce((x,y)=>x+y,0),imax=up.indexOf(mx),bmax=b.indexOf(bm),S=[];
+ nm.forEach((n,i)=>{S.push([`Kenaikan peserta terbesar terjadi di Kec. ${n}`,i===imax]);S.push([`Peserta Juni terbanyak ada di Kec. ${n}`,i===bmax]);S.push([`Peserta di Kec. ${n} turun dari Mei ke Juni`,up[i]<0])});
+ S.push([`Jumlah peserta Juni seluruh wilayah ${fmtN(tot)} orang`,true]);for(const d of [-30,-20,20,40])S.push([`Jumlah peserta Juni seluruh wilayah ${fmtN(tot+d)} orang`,false]);
+ for(let k=0;k<3;k++){const [x,y]=shuffle([0,1,2,3]);S.push([`Peserta Juni di Kec. ${nm[x]} lebih banyak daripada di Kec. ${nm[y]}`,b[x]>b[y]])}
+ const T=shuffle(S.filter(z=>z[1])),F=shuffle([...new Map(S.filter(z=>!z[1]).map(z=>[z[0],z])).values()]);if(!T.length||F.length<4)continue;
+ const truth=T[0][0];
+ return {q:'Berdasarkan tabel, pernyataan yang benar adalah ...',fig:dtbl('Peserta vaksinasi (orang)',['Wilayah','Mei','Juni'],nm.map((n,i)=>['Kec. '+n,fmtN(a[i]),fmtN(b[i])])),o:[truth,...F.slice(0,4).map(z=>z[0])],a:0,
+  ex:`Hitung dulu yang dibutuhkan, lalu cek tiap pernyataan. Perubahan Mei→Juni: ${nm.map((n,i)=>`${n} ${up[i]>0?'+':''}${up[i]}`).join(', ')}. Total Juni = ${fmtN(tot)}. Yang benar: <b>${truth}</b>.`}}};
+G.kombi=()=>{const items=[['Paket A',R(2,4)],['Paket B',R(5,7)],['Paket C',R(9,12)]];const price=items.map(([,n])=>n*R(9,12)*1000-R(0,3)*1000);
+ const need=R(14,30);let best=null;const combos=[];for(let x=0;x<=15;x++)for(let y=0;y<=8;y++)for(let z=0;z<=5;z++){const n=x*items[0][1]+y*items[1][1]+z*items[2][1];if(n>=need&&n<=need+12){const c=x*price[0]+y*price[1]+z*price[2];combos.push({x,y,z,c,n});if(!best||c<best.c)best={x,y,z,c,n}}}
+ if(combos.filter(c=>c.c===best.c).length>1)return G.kombi();
+ const lab=c=>[c.x&&`${c.x} Paket A`,c.y&&`${c.y} Paket B`,c.z&&`${c.z} Paket C`].filter(Boolean).join(' + ');
+ const others=shuffle(combos.filter(c=>c.c>best.c)).sort((a,b)=>a.c-b.c).slice(0,8);const opts=[...new Set([lab(best),...shuffle(others).map(lab)])].slice(0,5);if(opts.length<5)return G.kombi();
+ return {q:`Kantor membutuhkan sedikitnya <b>${need} rim kertas</b>. Kombinasi pembelian dengan biaya <b>termurah</b> adalah ...`,fig:dtbl('Pilihan paket',['Paket','Isi (rim)','Harga'],items.map(([n,k],i)=>[n,k,'Rp'+fmtN(price[i])])),o:opts,a:0,rich:true,ex:`Bandingkan harga per rim: ${items.map(([n,k],i)=>`${n.replace('Paket ','')} ≈ Rp${fmtN(Math.round(price[i]/k))}`).join(', ')}. Hitung total tiap opsi yang memenuhi ≥ ${need} rim. Termurah: <b>${lab(best)}</b> = Rp${fmtN(best.c)} (${best.n} rim).`}};
 
 const XYO=['x > y','x < y','x = y','x dan y tidak dapat ditentukan','x = 2y'];
 G.xy=lv=>{for(let tries=0;tries<50;tries++){const T=pick(lv>=3?['tak','per','frac','kuad','tak']:['per','frac','kuad','tak']);let x,y,q,ex,rel;
@@ -1803,38 +1841,33 @@ const UNITS=[
   {k:'uud',lv:1,title:'UUD 1945',sub:'Pasal & lembaga',pool:'uud'},
   {k:'sejarah',lv:1,title:'Sejarah',sub:'Pergerakan & proklamasi',pool:'sejarah'},
   {k:'sejarah2',lv:2,extra:1,title:'Sejarah Lanjut',sub:'Kerajaan sampai Reformasi',pool:'sejarah2'},
-  {k:'bahasa',lv:1,title:'Bahasa Negara',sub:'Kata baku & kalimat efektif',pool:'bahasa'},
-  {k:'kalimat',lv:1,baru:1,title:'Kalimat & Paragraf',sub:'Efektif, baku, SPOK, gagasan utama',pool:'kalimat'},
+  {k:'bahasa',lv:1,title:'Bahasa Indonesia',sub:'Kata baku, ejaan & tanda baca',pool:'bahasa'},
+  {k:'kalimat',lv:1,baru:1,title:'Kalimat & Paragraf',sub:'Gagasan utama & kalimat efektif',pool:'kalimat'},
   {k:'nasionalisme',lv:2,title:'Nasionalisme',sub:'Studi kasus',pool:'nasionalisme'},
   {k:'integritas',lv:2,title:'Integritas',sub:'Antikorupsi & BerAKHLAK',pool:'integritas'},
   {k:'belanegara',lv:2,title:'Bela Negara',sub:'Ancaman & wawasan nusantara',pool:'belanegara'},
-  {k:'nkri',lv:2,title:'Pilar NKRI',sub:'Negara hukum & demokrasi',pool:'nkri'},
-  {k:'konsensus',lv:2,baru:1,title:'Empat Konsensus',sub:'Pancasila, UUD, NKRI, Bhinneka',pool:'konsensus'},
+  {k:'nkri',lv:2,title:'NKRI & Bhinneka',sub:'Konsensus: bentuk negara & demokrasi',pool:'nkri'},
+  {k:'konsensus',lv:2,baru:1,title:'Empat Konsensus Kebangsaan',sub:'Pengganti "Pilar Negara"',pool:'konsensus'},
   {k:'literasi',lv:2,baru:1,title:'Literasi Bacaan',sub:'Memahami sampai merefleksi',pool:'literasi'},
   {k:'hots',lv:3,title:'Kasus HOTS',sub:'Analisis berita',pool:'hotsTWK'}]},
  {id:'tiu',tag:'UNIT 2 · TIU',name:'Intelegensia Umum',desc:'Verbal (silogisme, induktif, analitis), numerik, figural (serial, analogi, matriks)',exam:'35 soal',c:'tiu',lessons:[
   {k:'silog',lv:1,title:'Silogisme',sub:'Penalaran deduktif',pool:'silog'},
   {k:'deret1',lv:1,title:'Deret Dasar',sub:'Pola bilangan',gen:()=>G.deret(1)},
-  {k:'hitung',lv:1,title:'Hitung Cepat',sub:'Persen, pecahan, desimal',gen:G.hitung},
+  {k:'hitung',lv:1,title:'Hitung Cepat',sub:'Pecahan, persen, perkalian setara',gen:()=>Math.random()<.35?G.setara():G.hitung()},
   {k:'akar',lv:1,baru:1,title:'Pangkat, Akar, KPK',sub:'Bentuk akar, KPK & FPB',gen:G.akar},
   {k:'fig1',lv:1,title:'Figural Serial',sub:'Rotasi, jumlah, pergeseran',gen:()=>{const r=Math.random();return r<.3?G.figRot(1):r<.5?G.figCount():r<.7?G.figCells():r<.85?G.figAlt():G.figRot(2)}},
-  {k:'sinant',lv:1,extra:1,title:'Sinonim & Antonim',sub:'Pemanasan · di luar kisi-kisi 2026',pool:'sinant'},
-  {k:'kosakata',lv:1,extra:1,title:'Kosakata Kilat',sub:'Pemanasan · di luar kisi-kisi 2026',gen:()=>G.vocab()},
   {k:'induktif',lv:2,baru:1,title:'Penalaran Induktif',sub:'Generalisasi, penjelasan, prediksi',pool:'induktif'},
-  {k:'xy',lv:2,title:'Hubungan X dan Y',sub:'Perbandingan kuantitatif',gen:()=>G.xy(2)},
-  {k:'cukup',lv:2,baru:1,title:'Kecukupan Data',sub:'Cukup atau tidak cukup?',pool:'cukup'},
+  {k:'cukup',lv:2,baru:1,title:'Kecukupan Data',sub:'Pengganti perbandingan kuantitatif',pool:'cukup'},
   {k:'kilat',lv:2,extra:1,title:'Hitung Kilat',sub:'Trik ×25, ×11, kuadrat, digit',gen:()=>G.kilat()},
   {k:'aritsos',lv:2,title:'Aritmetika Sosial',sub:'Diskon, untung, perbandingan',gen:G.aritsos},
-  {k:'geostat',lv:2,baru:1,title:'Bangun & Statistika',sub:'Luas, volume, satuan, peluang, himpunan',gen:()=>Math.random()<.5?G.geo():G.stat()},
-  {k:'deret2',lv:2,title:'Deret Lanjut',sub:'Bertingkat & 2 larik',gen:()=>G.deret(2)},
+  {k:'geostat',lv:2,extra:1,title:'Bangun & Statistika',sub:'Pendukung soal cerita · tidak masuk TO',gen:()=>Math.random()<.5?G.geo():G.stat()},
+  {k:'deret2',lv:2,title:'Deret Lanjut',sub:'Bertingkat, kotak angka & tabel',gen:()=>Math.random()<.4?G.deretMat():G.deret(2)},
   {k:'fig2',lv:2,title:'Figural Analogi',sub:'A : B = C : ?',gen:G.figAna},
-  {k:'analogi',lv:2,extra:1,title:'Analogi Kata',sub:'Pemanasan · di luar kisi-kisi 2026',pool:'analogi'},
-  {k:'figodd',lv:2,extra:1,title:'Ketidaksamaan Gambar',sub:'Pemanasan · di luar kisi-kisi 2026',gen:G.figOdd},
   {k:'analitis',lv:3,title:'Penalaran Analitis',sub:'Urutan & jadwal',pool:'analitis'},
-  {k:'cerita',lv:3,title:'Soal Cerita',sub:'Kecepatan, kerja, KPK',gen:G.cerita},
+  {k:'cerita',lv:3,title:'Soal Cerita',sub:'Cerita, tabel & kombinasi terbaik',gen:()=>{const r=Math.random();return r<.2?G.tabBenar():r<.4?G.kombi():G.cerita()}},
   {k:'deret3',lv:3,title:'Deret HOTS',sub:'Fibonacci & bertingkat dua',gen:()=>G.deret(3)},
   {k:'fig3',lv:3,title:'Penalaran Matriks',sub:'9 kotak, gabung & hapus',gen:()=>Math.random()<.5?G.figNine():G.figMat()},
-  {k:'tabel',lv:3,title:'Tabel Data',sub:'Interpretasi & persentase',gen:()=>Math.random()<.7?G.tabel():G.xy(3)}]},
+  {k:'tabel',lv:3,title:'Tabel Data',sub:'Interpretasi & persentase',gen:()=>Math.random()<.5?G.tabel():G.tabBenar()}]},
  {id:'tkp',tag:'UNIT 3 · TKP',name:'Karakteristik Pribadi',desc:'Enam aspek TKP, dari pelayanan sampai anti-radikalisme',exam:'45 soal',c:'tkp',lessons:[
   {k:'pelayanan',lv:1,title:'Pelayanan Publik',sub:'Melayani warga',pool:'pelayanan',tkp:1},
   {k:'profesional',lv:1,title:'Profesionalisme',sub:'Tanggung jawab & integritas',pool:'profesional',tkp:1},
@@ -2214,7 +2247,7 @@ MATERI.twk=[
 <li>Bahasa Indonesia wajib dipakai untuk nama bangunan, jalan, permukiman, dan nota kesepahaman dengan pihak asing.</li>
 <li>Lambang Garuda Pancasila dirancang Sultan Hamid II.</li></ul>
 <div class="trik"><b>Trik cepat</b>Opsi yang membela Indonesia sambil merendahkan bangsa lain hampir selalu salah. Jawaban terbaik biasanya yang konstruktif: berprestasi, melestarikan, mempromosikan dengan santun.</div>`},
-{id:'nkri',t:'Pilar NKRI & Bhinneka Tunggal Ika',lesson:'nkri',kisi:'Memahami empat konsensus dasar (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), bentuk negara, sistem pemerintahan, demokrasi, negara hukum, dan sikap menjaga keutuhan bangsa.',body:`
+{id:'nkri',t:'Konsensus: NKRI & Bhinneka Tunggal Ika',lesson:'nkri',kisi:'Memahami empat konsensus dasar (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), bentuk negara, sistem pemerintahan, demokrasi, negara hukum, dan sikap menjaga keutuhan bangsa.',body:`
 <h4>Empat konsensus dasar berbangsa</h4>
 <p><b>Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika.</b> Dulu populer disebut "empat pilar".</p>
 <h4>NKRI</h4>
@@ -2306,6 +2339,16 @@ MATERI.twk=[
 <h4>Langkah menjawab</h4>
 <ol><li>Baca kalimat pertama dan terakhir dulu.</li><li>Tanyakan: "Paragraf ini sebenarnya membahas apa?"</li><li>Coret opsi yang hanya berisi satu detail.</li><li>Coret opsi yang terlalu luas atau menambah informasi di luar bacaan.</li></ol>
 <div class="awas"><b>Awas jebakan</b>Opsi yang kalimatnya persis sama dengan salah satu kalimat bacaan belum tentu gagasan utama. Seringnya itu hanya detail pendukung.</div>`},
+{id:'pola',t:'Bahasa: Pola Kalimat (SPOK)',lesson:'kalimat',kisi:'Mengenali unsur kalimat (subjek, predikat, objek, pelengkap, keterangan) dan menentukan kalimat yang polanya sama.',body:`
+<h4>Unsur kalimat</h4>
+<ul><li><b>Subjek (S)</b>: yang dibicarakan, menjawab "siapa/apa".</li>
+<li><b>Predikat (P)</b>: yang dilakukan atau keadaan subjek.</li>
+<li><b>Objek (O)</b>: dikenai tindakan; bisa menjadi subjek saat kalimat dipasifkan.</li>
+<li><b>Pelengkap (Pel)</b>: melengkapi predikat, tetapi <b>tidak bisa</b> dipasifkan. Contoh: "Ia belajar <i>menari</i>."</li>
+<li><b>Keterangan (K)</b>: waktu, tempat, cara, alat, tujuan. Posisinya bisa dipindah-pindah.</li></ul>
+<h4>Pola yang sering diuji</h4>
+<p>SP, SPO, SPK, SPOK, SPPel, SPOPel, SPPelK.</p>
+<div class="trik"><b>Trik cepat</b>Bedakan objek dan pelengkap dengan uji pasif: "Adik membaca <u>buku</u>" → "Buku dibaca adik" ✓ (objek). "Ayah menjadi <u>guru</u>" → tidak bisa dipasifkan (pelengkap).</div>`},
 {id:'kalimat',t:'Bahasa: Kalimat Efektif & Ejaan',lesson:'kalimat',kisi:'Menentukan kalimat efektif, penulisan kata baku, penggunaan huruf kapital, tanda baca, kata depan, dan imbuhan sesuai EYD Edisi V.',body:`
 <h4>Ciri kalimat efektif</h4>
 <ul><li><b>Lengkap strukturnya</b>: minimal ada subjek dan predikat. Hindari "Dalam rapat itu membahas..." (subjek hilang karena diawali kata depan).</li>
@@ -2347,61 +2390,6 @@ MATERI.twk=[
 ];
 
 MATERI.tiu=[
-{id:'sinant',t:'Sinonim & Antonim',lesson:'sinant',kisi:'Menentukan persamaan kata (sinonim) dan lawan kata (antonim), termasuk kata serapan dan istilah yang jarang dipakai sehari-hari.',body:`
-<h4>Intinya</h4>
-<p>Sinonim = kata yang artinya sama atau mirip. Antonim = kata yang artinya berlawanan. Soal SKD sering memakai kata serapan dan kata "jarang pakai", jadi kuncinya adalah <b>memperkaya kosakata</b>.</p>
-<h4>Langkah menjawab</h4>
-<ol><li>Masukkan kata soal ke dalam kalimat sederhana, lalu ganti dengan tiap opsi.</li>
-<li>Untuk kata serapan, ingat kata Inggrisnya: konklusi (<i>conclusion</i>) = kesimpulan, rekognisi (<i>recognition</i>) = pengakuan.</li>
-<li>Untuk antonim, coret dulu opsi yang justru sinonim. Pembuat soal sering menyelipkannya.</li></ol>
-<h4>Kosakata yang sering muncul</h4>
-<div class="tw"><table><tr><th>Kata</th><th>Sinonim</th><th>Antonim</th></tr>
-<tr><td>nisbi</td><td>relatif</td><td>mutlak</td></tr>
-<tr><td>mangkus / sangkil</td><td>efektif / efisien</td><td>-</td></tr>
-<tr><td>konkret</td><td>nyata</td><td>abstrak</td></tr>
-<tr><td>eksplisit</td><td>tersurat</td><td>implisit (tersirat)</td></tr>
-<tr><td>sporadis</td><td>kadang-kadang</td><td>terus-menerus</td></tr>
-<tr><td>friksi</td><td>perselisihan</td><td>kerukunan</td></tr>
-<tr><td>apatis</td><td>acuh tak acuh</td><td>peduli</td></tr>
-<tr><td>stagnan</td><td>mandek</td><td>berkembang</td></tr>
-<tr><td>permanen</td><td>tetap</td><td>temporer</td></tr>
-<tr><td>progresif</td><td>maju</td><td>konservatif</td></tr>
-<tr><td>defisit</td><td>kekurangan</td><td>surplus</td></tr>
-<tr><td>eksklusif</td><td>khusus/terpisah</td><td>inklusif</td></tr>
-<tr><td>otonom</td><td>berdiri sendiri</td><td>bergantung</td></tr>
-<tr><td>kredibel</td><td>dapat dipercaya</td><td>-</td></tr>
-<tr><td>elaborasi</td><td>penjabaran terperinci</td><td>penyederhanaan</td></tr>
-<tr><td>kontemporer</td><td>masa kini</td><td>kuno</td></tr></table></div>
-<div class="awas"><b>Awas jebakan</b>Kata yang bunyinya mirip artinya bisa jauh berbeda: elaborasi vs kolaborasi, kompatibel vs kompetitif, otonom vs otomatis, temporer vs kontemporer.</div>`},
-{id:'analogi',t:'Analogi Kata & Kalimat',lesson:'analogi',kisi:'Menemukan hubungan antara dua kata atau dua pernyataan, lalu memilih pasangan lain yang hubungannya sama.',body:`
-<h4>Intinya</h4>
-<p>Buat <b>kalimat penghubung</b> untuk pasangan pertama, lalu uji kalimat yang sama ke setiap opsi. Yang lolos dengan urutan yang sama adalah jawabannya.</p>
-<p>Contoh: PILOT : PESAWAT → "Pilot <i>mengemudikan</i> pesawat." Uji: "Nakhoda mengemudikan kapal" ✓, "Masinis mengemudikan rel" ✗.</p>
-<h4>Pola hubungan yang sering keluar</h4>
-<div class="tw"><table><tr><th>Pola</th><th>Contoh</th></tr>
-<tr><td>Profesi : alat</td><td>Petani : cangkul, Nelayan : jala</td></tr>
-<tr><td>Profesi : tempat kerja</td><td>Guru : sekolah, Dokter : rumah sakit</td></tr>
-<tr><td>Alat : fungsi</td><td>Pena : menulis, Gunting : memotong</td></tr>
-<tr><td>Alat ukur : besaran</td><td>Termometer : suhu, Barometer : tekanan udara</td></tr>
-<tr><td>Bahan : hasil olahan</td><td>Kedelai : tahu, Susu : mentega</td></tr>
-<tr><td>Sebab : akibat</td><td>Hujan : banjir, Kemarau : kekeringan</td></tr>
-<tr><td>Keadaan : cara mengatasi</td><td>Lapar : makan, Haus : minum</td></tr>
-<tr><td>Anggota : kelompok</td><td>Paus : mamalia, Merah : warna</td></tr>
-<tr><td>Bagian : keseluruhan</td><td>Roda : mobil, Baling-baling : helikopter</td></tr>
-<tr><td>Hewan : hasil</td><td>Lebah : madu, Ulat : sutra</td></tr></table></div>
-<h4>Analogi dua bagian kosong</h4>
-<p>Bentuknya "KUAS : .... = .... : PENULIS". Isi tiap opsi ke kedua titik, lalu baca utuh. Kuas : <b>pelukis</b> = <b>pena</b> : penulis.</p>
-<div class="awas"><b>Awas jebakan</b>Urutan harus sama. "Ulat : sutra" (penghasil : hasil) tidak sama dengan "Madu : lebah" (hasil : penghasil).</div>`},
-{id:'pola',t:'Pola Kalimat (SPOK)',lesson:'analogi',kisi:'Mengenali unsur kalimat (subjek, predikat, objek, pelengkap, keterangan) dan menentukan kalimat yang polanya sama.',body:`
-<h4>Unsur kalimat</h4>
-<ul><li><b>Subjek (S)</b>: yang dibicarakan, menjawab "siapa/apa".</li>
-<li><b>Predikat (P)</b>: yang dilakukan atau keadaan subjek.</li>
-<li><b>Objek (O)</b>: dikenai tindakan; bisa menjadi subjek saat kalimat dipasifkan.</li>
-<li><b>Pelengkap (Pel)</b>: melengkapi predikat, tetapi <b>tidak bisa</b> dipasifkan. Contoh: "Ia belajar <i>menari</i>."</li>
-<li><b>Keterangan (K)</b>: waktu, tempat, cara, alat, tujuan. Posisinya bisa dipindah-pindah.</li></ul>
-<h4>Pola yang sering diuji</h4>
-<p>SP, SPO, SPK, SPOK, SPPel, SPOPel, SPPelK.</p>
-<div class="trik"><b>Trik cepat</b>Bedakan objek dan pelengkap dengan uji pasif: "Adik membaca <u>buku</u>" → "Buku dibaca adik" ✓ (objek). "Ayah menjadi <u>guru</u>" → tidak bisa dipasifkan (pelengkap).</div>`},
 {id:'silog',t:'Silogisme & Logika',lesson:'silog',kisi:'Menarik kesimpulan yang sah dari dua atau lebih pernyataan, serta menentukan ingkaran dan pernyataan yang setara.',body:`
 <h4>Rumus kesimpulan</h4>
 <div class="tw"><table><tr><th>Nama</th><th>Premis</th><th>Kesimpulan</th></tr>
@@ -2481,15 +2469,6 @@ MATERI.tiu=[
 <h4>Rumus deret (jika ditanya suku jauh)</h4>
 <p class="rumus">Aritmetika: U<sub>n</sub> = a + (n−1)b<br>Geometri: U<sub>n</sub> = a · r<sup>n−1</sup></p>
 <div class="trik"><b>Trik cepat</b>Kalau ditanya dua suku sekaligus ("..., ..."), hampir pasti deret dua larik.</div>`},
-{id:'xy',t:'Hubungan X dan Y',lesson:'xy',kisi:'Membandingkan dua nilai x dan y hasil perhitungan, lalu menentukan x > y, x < y, x = y, atau tidak dapat ditentukan.',body:`
-<h4>Intinya</h4>
-<p>Hitung x dan y sampai bisa dibandingkan. Tidak perlu selalu sampai angka akhir; cukup sampai jelas mana yang lebih besar.</p>
-<h4>Teknik cepat</h4>
-<ul><li><b>Coret yang sama</b> di kedua ruas. Contoh: x = 37 × 49, y = 37 × 51 → bandingkan 49 dan 51 saja.</li>
-<li>Pecahan vs desimal: ubah ke bentuk yang sama.</li>
-<li>Persen: "a% dari b" = "b% dari a". 20% dari 75 = 75% dari 20.</li>
-<li>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>, jadi selalu lebih besar dari a<sup>2</sup> + b<sup>2</sup> untuk a, b positif.</li></ul>
-<div class="awas"><b>Awas jebakan</b>Persamaan kuadrat punya dua akar. x<sup>2</sup> = 25 berarti x = 5 <b>atau</b> −5. Kalau y = 5, hubungannya <b>tidak dapat ditentukan</b>, kecuali soal memberi syarat x &gt; 0. Sementara √25 selalu 5.</div>`},
 {id:'cukup',t:'Kecukupan Data',lesson:'cukup',kisi:'Menilai apakah data dari dua pernyataan sudah cukup untuk menjawab pertanyaan, tanpa harus menghitung jawabannya sampai selesai.',body:`
 <h4>Intinya</h4>
 <p>Soal memberi <b>satu pertanyaan</b> dan <b>dua pernyataan</b>. Tugasmu bukan mencari jawabannya, tetapi menilai apakah pernyataan itu <b>cukup</b> untuk mendapat satu jawaban yang pasti.</p>
@@ -2571,7 +2550,7 @@ MATERI.tiu=[
 <ol><li>Baca judul, satuan, dan tahun setiap kolom.</li><li>Tentukan data yang benar-benar diperlukan; abaikan sisanya.</li><li>Hitung secukupnya. Sering cukup perkiraan.</li></ol>
 <p class="rumus">% kenaikan = (baru − lama)/lama × 100%</p>
 <div class="awas"><b>Awas jebakan</b>Kenaikan terbesar dalam angka (ton, rupiah) belum tentu kenaikan terbesar dalam persen. Persentase selalu dibagi data <b>awal</b>.</div>`},
-{id:'figural',t:'Figural: Analogi, Ketidaksamaan, Serial',lesson:'fig2',kisi:'Menemukan pola perubahan gambar (rotasi, cermin, jumlah, posisi, warna) pada analogi gambar, gambar yang berbeda, dan seri gambar.',body:`
+{id:'figural',t:'Figural: Serial & Analogi',lesson:'fig2',kisi:'Menemukan pola perubahan gambar (rotasi, cermin, jumlah, posisi, warna) pada analogi gambar, gambar yang berbeda, dan seri gambar.',body:`
 <h4>Hal yang perlu dicek (urut dari yang paling sering)</h4>
 <ol><li><b>Rotasi</b>: berputar 45°, 90°, atau 180°? Searah atau berlawanan jarum jam?</li>
 <li><b>Pencerminan</b>: dibalik kiri-kanan atau atas-bawah.</li>
@@ -2864,22 +2843,6 @@ ${CS('Beberapa mahasiswa menjadi guru les. Tidak ada guru les yang menjadi penya
 <h4>Analitis: cek dari opsi</h4>
 <p>Untuk soal "susunan yang mungkin", tidak perlu menyusun sendiri. Uji satu syarat ke semua opsi, coret yang melanggar, lalu lanjut ke syarat berikutnya.</p>
 ${CS('Lima buku P, Q, R, S, dan T disusun berjajar. P harus bersebelahan dengan Q, dan S harus bersebelahan dengan T. Susunan yang memenuhi adalah ...',['P, R, Q, S, T','S, P, T, Q, R','R, Q, P, T, S','Q, S, P, T, R','T, P, S, Q, R'],2,'<p>Uji syarat "P bersebelahan Q": hanya opsi C (Q, P) yang lolos. Syarat kedua (T, S bersebelahan) juga terpenuhi. Jawabannya <b>R, Q, P, T, S</b>.</p>',{keep:true})}`},
-{id:'c-verbal',u:'tiu',t:'Verbal Kilat',lesson:'kosakata',kisi:'Menebak arti kata sulit dari imbuhan asing dan akar kata, serta trik cepat soal antonim dan analogi.',body:`
-<h4>Imbuhan asing yang sering muncul</h4>
-<div class="tw"><table><tr><th>Imbuhan</th><th>Arti</th><th>Contoh</th></tr>
-<tr><td>a-, in-, im-, il-, ir-, non-, nir-</td><td>tidak</td><td>apolitis, inefisien, ilegal, irasional, nirlaba</td></tr>
-<tr><td>anti-, kontra-</td><td>melawan</td><td>antipati, kontradiksi</td></tr>
-<tr><td>dis-, de-</td><td>kebalikan/menghilangkan</td><td>disharmoni, devaluasi</td></tr>
-<tr><td>re-</td><td>kembali</td><td>reboisasi, rekonstruksi</td></tr>
-<tr><td>pre-, pra-</td><td>sebelum</td><td>prasejarah, preventif</td></tr>
-<tr><td>pasca-, post-</td><td>sesudah</td><td>pascapanen, postmodern</td></tr>
-<tr><td>trans-</td><td>melintas</td><td>transmigrasi, transnasional</td></tr>
-<tr><td>sub-</td><td>bawah</td><td>subordinat, subsektor</td></tr>
-<tr><td>-isme</td><td>paham</td><td>hedonisme, heroisme</td></tr></table></div>
-<ul><li><b>Antonim</b>: coret dulu opsi yang merupakan sinonim. Biasanya tersisa dua, pilih yang benar-benar berlawanan.</li>
-<li><b>Analogi</b>: buat kalimat penghubung pendek, lalu uji ke opsi dengan urutan yang sama.</li></ul>
-${CS('ANTIPATI = ...',['Simpati','Empati','Rasa tidak suka','Rasa iba','Acuh tak acuh'],2,'<p>"Anti-" berarti melawan, "pati" dari <i>pathos</i> (perasaan). Antipati = perasaan menentang, <b>rasa tidak suka</b>. Simpati dan empati justru kebalikannya.</p>',{keep:true})}
-${CS('SPORADIS &gt;&lt; ...',['Jarang','Kadang-kadang','Terus-menerus','Acak','Sesekali'],2,'<p>Sporadis = muncul sesekali. Coret sinonimnya (jarang, kadang-kadang, sesekali, acak). Yang tersisa dan berlawanan: <b>terus-menerus</b>.</p>',{keep:true})}`},
 {id:'c-figural',u:'tiu',t:'Figural Kilat',lesson:'fig2',kisi:'Daftar periksa cepat untuk menemukan aturan perubahan gambar.',body:`
 <h4>Periksa dengan urutan ini (berhenti begitu ketemu)</h4>
 <ol><li>Arah atau putaran (rotasi 45°/90°/180°).</li><li>Cermin (bentuk terbalik).</li><li>Jumlah elemen (titik, garis, sisi).</li><li>Posisi elemen bergeser.</li><li>Warna atau arsiran berpindah/bergantian.</li><li>Gabungan dua gambar atau bagian yang sama dihilangkan.</li></ol>
@@ -2908,7 +2871,10 @@ const KEPREF='KepmenPAN-RB Nomor 674 Tahun 2026';
  setK(MATERI.tiu,'analitis','Kisi-kisi 2026 (verbal): mengurai informasi kompleks, memetakan hubungan antarvariabel, serta menyusun atau mengevaluasi kombinasi keputusan yang valid berdasarkan syarat dan batasan.');
  setK(MATERI.tiu,'bilangan','Kisi-kisi 2026 (numerik, berhitung): kemampuan hitung sederhana, yaitu pecahan, desimal, persen, akar, dan pangkat.');
  setK(MATERI.tiu,'deret','Kisi-kisi 2026 (numerik, deret angka): melihat pola hubungan angka.');
- setK(MATERI.tiu,'xy','Kisi-kisi 2026 (numerik, perbandingan kuantitatif): menarik kesimpulan dari dua atau tiga data kuantitatif.');
+ setK(MATERI.tiu,'cukup','Kisi-kisi 2026 (numerik): kecukupan data menggantikan perbandingan kuantitatif. Soal aljabar dan bilangan, juga dalam bentuk cerita: apakah informasinya sudah cukup untuk menjawab?');
+ {const t=F(MATERI.tiu,'bilangan');if(t)t.body+=`<h4>Bentuk baru 2026: perkalian dan pembagian setara</h4><p>Dua operasi hitung yang hasilnya sama, misalnya <b>24 × 15 = 36 × ...</b>. Hitung ruas yang lengkap (360), lalu bagi dengan angka yang diketahui (360 ÷ 36 = <b>10</b>). Untuk pembagian, <b>84 ÷ 7 = ... ÷ 21</b>: ruas kiri 12, jadi ... = 12 × 21 = 252.</p><p>Cara cepat: cari faktor bersama. 24 × 15 = (12 × 2) × 15 = 12 × 30, jadi kalau ruas kanan 36 × ..., cukup lihat 360 = 36 × 10.</p>`}
+ {const t=F(MATERI.tiu,'deret');if(t)t.body+=`<h4>Bentuk baru 2026: kotak angka dan tabel</h4><p>Deret kini juga muncul sebagai <b>matriks angka</b> (3 × 3). Cek dulu <b>per baris</b> (misal kolom 3 = kolom 1 × kolom 2), lalu <b>per kolom</b> (misal baris 3 = baris 1 + baris 2). Aturan yang sama harus berlaku di semua baris atau kolom yang lengkap.</p><p>Untuk <b>pola dalam tabel</b> (urutan 1, 2, 3, ...), tulis selisih antarsuku di bawah tabel. Selisih yang bertambah tetap berarti deret bertingkat.</p>`}
+ {const t=F(MATERI.tiu,'cerita');if(t)t.body+=`<h4>Bentuk baru 2026: soal cerita dengan tabel</h4><ul><li><b>Kebenaran pernyataan</b>: hitung dulu besaran yang sering ditanya (selisih, total, terbesar), lalu cek tiap opsi. Jangan percaya opsi yang hanya "terlihat" benar.</li><li><b>Kombinasi terbaik</b>: hitung harga per satuan tiap paket untuk tahu paket paling hemat, lalu cek kombinasi yang memenuhi kebutuhan minimum. Kadang membeli sedikit lebih banyak justru lebih murah.</li><li><b>Kecukupan data bentuk cerita</b>: lihat pelajaran Kecukupan Data.</li></ul>`}
  setK(MATERI.tiu,'cerita','Kisi-kisi 2026 (numerik, soal cerita): melakukan analisis kuantitatif dari informasi yang diberikan.');
  for(const id of ['sinant','analogi','pola']){const t=F(MATERI.tiu,id);if(t)t.kisi='Catatan 2026: sinonim, antonim, dan analogi kata tidak lagi disebut dalam kisi-kisi TIU. Kosakata tetap membantu memahami soal literasi TWK dan silogisme, tetapi jangan prioritaskan topik ini. '+t.kisi}
  const fg=F(MATERI.tiu,'figural');if(fg){fg.t='Figural: Serial & Analogi';fg.kisi='Kisi-kisi 2026 (figural): serial = melihat pola hubungan dalam deret gambar; analogi = menemukan hubungan dua gambar lalu menerapkannya pada situasi lain. Ketidaksamaan gambar tidak lagi disebut, tetapi trik cek cermin di sini tetap terpakai.';fg.lesson='fig1'}
@@ -2991,14 +2957,14 @@ ${CS('Jumlah pengguna aplikasi: Januari 1.000, Februari 2.000, Maret 4.000, Apri
 <tr><td>Nasionalisme</td><td>Cinta tanah air, kesadaran berbangsa, menghargai keberagaman, menjaga persatuan, identitas nasional</td><td>Nasionalisme, Sejarah</td></tr>
 <tr><td>Integritas</td><td>Selaras pikiran, perkataan, dan tindakan; jujur, bertanggung jawab, konsisten</td><td>Integritas</td></tr>
 <tr><td>Bela negara</td><td>Lima nilai dasar bela negara dan kemampuan awal bela negara</td><td>Bela Negara</td></tr>
-<tr><td>Empat konsensus kebangsaan</td><td>Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika</td><td>Pancasila, UUD 1945, Pilar NKRI, Empat Konsensus</td></tr>
-<tr><td>Bahasa Indonesia</td><td>Kebahasaan, serta memahami, menggunakan, mengevaluasi, dan merefleksi informasi</td><td>Bahasa Negara, Literasi Bacaan</td></tr></table></div>
+<tr><td>Empat konsensus kebangsaan</td><td>Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika</td><td>Pancasila, UUD 1945, NKRI & Bhinneka, Empat Konsensus</td></tr>
+<tr><td>Bahasa Indonesia</td><td>Kebahasaan, serta memahami, menggunakan, mengevaluasi, dan merefleksi informasi</td><td>Bahasa Indonesia, Kalimat & Paragraf, Literasi Bacaan</td></tr></table></div>
 <h4>TIU: 35 soal, 3 kemampuan</h4>
 <div class="tw"><table><tr><th>Kemampuan</th><th>Sub-aspek</th><th>Latihan di Kepo</th></tr>
 <tr><td>Verbal</td><td>Silogisme, <b>penalaran induktif</b>, analitis</td><td>Silogisme, Penalaran Induktif, Penalaran Analitis</td></tr>
-<tr><td>Numerik</td><td>Berhitung, deret angka, perbandingan kuantitatif, soal cerita</td><td>Hitung Cepat, Hitung Kilat, Deret, Hubungan X dan Y, Soal Cerita, Aritmetika Sosial, Tabel Data</td></tr>
+<tr><td>Numerik</td><td>Berhitung (termasuk perkalian/pembagian setara), deret angka (termasuk kotak angka dan tabel), <b>kecukupan data</b>, soal cerita (lebih banyak tabel)</td><td>Hitung Cepat, Pangkat-Akar-KPK, Deret, Kecukupan Data, Soal Cerita, Aritmetika Sosial, Tabel Data</td></tr>
 <tr><td>Figural</td><td>Serial, analogi, <b>penalaran matriks</b></td><td>Figural Serial, Figural Analogi, Penalaran Matriks</td></tr></table></div>
-<div class="awas"><b>Yang berubah dibanding kebiasaan lama</b>Sinonim, antonim, analogi kata, dan ketidaksamaan gambar <b>tidak disebut</b> dalam kisi-kisi 2026. Penalaran induktif dan penalaran matriks <b>disebut eksplisit</b>. Di Kepo, pelajaran lama tetap tersedia sebagai pemanasan, tetapi tidak lagi masuk Try Out.</div>
+<div class="awas"><b>Yang berubah dibanding kebiasaan lama</b><b>Dihapus</b>: analogi verbal (termasuk sinonim/antonim) dan ketidaksamaan gambar. <b>Ganti format</b>: perbandingan kuantitatif menjadi kecukupan data. <b>Materi baru</b>: penalaran induktif, dan penalaran matriks kini berdiri sendiri. <b>Bentuk soal bertambah</b>: silogisme, deret angka, berhitung, dan soal cerita. Di TWK, "Pilar Negara" menjadi Empat Konsensus Kebangsaan dan "Bahasa Negara" menjadi Bahasa Indonesia; isinya tetap. Pelajaran yang dihapus sudah dikeluarkan dari Kepo.</div>
 <h4>TKP: 45 soal, 6 aspek</h4>
 <p>Pelayanan publik, jejaring kerja, sosial budaya, adaptasi teknologi informasi dan komunikasi, profesionalisme, dan anti-radikalisme. Definisi tiap aspek ada di kotak kisi-kisi tiap topik TKP.</p>
 <p class="foot-note">Pembagian jumlah soal per aspek tidak diatur dalam kepmen. Try Out Kepo membaginya kira-kira merata menurut aspek di atas.</p>`},
@@ -3098,7 +3064,7 @@ const JK={umum:{n:'Kebutuhan umum',d:'TWK ≥ 65, TIU ≥ 80, TKP ≥ 166',ok:r=
 const jkOf=t=>JK[(t&&t.jk)||'umum']||JK.umum;
 const TO_PLAN={
  twk:[['nasionalisme',3],['integritas',5],['belanegara',4],['pancasila',3],['uud',3],['nkri',2],['konsensus',2],['sejarah',1],['bahasa',1],['kalimat',1],['literasi',3],['hots',2]],
- tiu:[['silog',4],['induktif',3],['analitis',3],['hitung',2],['akar',1],['deret1',2],['deret2',2],['deret3',1],['xy',2],['cukup',1],['cerita',2],['aritsos',1],['geostat',1],['tabel',1],['fig1',4],['fig2',3],['fig3',2]],
+ tiu:[['silog',4],['induktif',4],['analitis',4],['hitung',3],['akar',1],['deret1',1],['deret2',2],['deret3',1],['cukup',3],['cerita',3],['aritsos',1],['tabel',1],['fig1',3],['fig2',2],['fig3',2]],
  tkp:[['pelayanan',8],['jejaring',7],['sosbud',7],['tik',7],['profesional',8],['antirad',8]]};
 /* TO per subtes: jumlah soal resmi, waktu proporsional 100 menit / 110 soal */
 const SUBT={twk:27,tiu:32,tkp:41};
@@ -3239,10 +3205,9 @@ const METODE=[
  {id:'hafal',n:'Materi hafalan',sub:'twk',keys:['pancasila','uud','sejarah','sejarah2','bahasa','konsensus'],how:'Pakai <b>ingat aktif</b>: baca satu topik 10 menit, tutup, lalu tulis ulang 5 poin terpenting dari ingatan. Ulangi besok, 3 hari lagi, dan seminggu lagi (<b>jeda berulang</b>). Membaca ulang saja tanpa mengingat jauh kurang efektif.'},
  {id:'kasus',n:'Soal kasus TWK',sub:'twk',keys:['nasionalisme','integritas','belanegara','nkri','hots'],how:'Latih cara membaca kasus: garis bawahi masalah intinya, hubungkan ke sila, pasal, atau nilai, lalu cocokkan dengan pembahasan. Fokus pada <b>alasan opsi lain salah</b>, karena opsi pengecoh di soal kasus biasanya terdengar benar.'},
  {id:'literasi',n:'Literasi bacaan',sub:'twk',keys:['literasi'],how:'Latih <b>membaca aktif</b>: baca pertanyaan dulu, tandai kata kunci (angka, "namun", "karena"), lalu cari buktinya di teks. Setiap salah, tulis jenis soalnya (memahami, menggunakan, mengevaluasi, merefleksi) agar ketahuan pola kelemahanmu.'},
- {id:'verbal',n:'Verbal',sub:'tiu',keys:['sinant','kosakata','analogi'],how:'Topik ini di luar kisi-kisi 2026, jadi jangan dijadikan prioritas. Kumpulkan 10 kata sulit per hari, pelajari imbuhan asing di tab Cara Cepat, dan ulangi kosakata kemarin sebelum menambah yang baru. Untuk analogi, biasakan membuat kalimat penghubung.'},
  {id:'logika',n:'Logika',sub:'tiu',keys:['silog','analitis','induktif'],how:'Selalu <b>gambar</b>: panah untuk silogisme, kotak atau tabel untuk analitis. Untuk induktif, coret opsi bermakna mutlak (pasti, semua, satu-satunya) lalu cari yang paling didukung data. Kerjakan tanpa timer sampai konsisten benar, baru tambahkan batas waktu.'},
- {id:'numerik',n:'Numerik',sub:'tiu',keys:['deret1','deret2','deret3','hitung','kilat','xy','aritsos','cerita','tabel'],how:'Latihan singkat bertimer: 5 soal dengan target 60–75 detik per soal. Pelajari trik di tab Cara Cepat, dan tulis rumus yang sering lupa di kertas kecil untuk dibaca setiap pagi.'},
- {id:'figural',n:'Figural',sub:'tiu',keys:['fig1','fig2','fig3','figodd'],how:'Pakai daftar periksa 6 atribut (rotasi, cermin, jumlah, posisi, warna, gabungan) dan fokus pada satu elemen paling mencolok. Latih 10 soal singkat per hari agar mata terbiasa.'},
+ {id:'numerik',n:'Numerik',sub:'tiu',keys:['deret1','deret2','deret3','hitung','kilat','akar','cukup','geostat','aritsos','cerita','tabel'],how:'Latihan singkat bertimer: 5 soal dengan target 60–75 detik per soal. Pelajari trik di tab Cara Cepat, dan tulis rumus yang sering lupa di kertas kecil untuk dibaca setiap pagi.'},
+ {id:'figural',n:'Figural',sub:'tiu',keys:['fig1','fig2','fig3'],how:'Pakai daftar periksa 6 atribut (rotasi, cermin, jumlah, posisi, warna, gabungan) dan fokus pada satu elemen paling mencolok. Latih 10 soal singkat per hari agar mata terbiasa.'},
  {id:'tkp',n:'TKP',sub:'tkp',keys:null,how:'Baca ulang ciri opsi bernilai 5, lalu setiap soal tanyakan: opsi mana yang <b>paling proaktif, menyelesaikan akar masalah, dan tetap sesuai aturan</b>? Bandingkan pilihanmu dengan pembahasan, terutama soal yang hanya dapat 3–4 poin.'}];
 const metodeOf=(sub,k)=>METODE.find(m=>m.sub===sub&&(!m.keys||m.keys.includes(k)))||METODE[0];
 function lessonKey(q){if(q._k)return q._k;const U=UNITS.find(u=>u.id===q._sub),L=U&&U.lessons.find(l=>l.title===q._lt);return L?L.k:'?'}
